@@ -1,9 +1,7 @@
 # The wiki mirrors the repository's Markdown: README.md is Home, each file
 # under docs/ and the other root Markdown files are one page each, with a
 # sidebar by folder (scripts/sync-wiki.py). It runs on every push to main that
-# touches Markdown, and by hand. A relative link to a file that does not exist
-# fails the build step, before anything is pushed (this repository has no
-# verify workflow to catch it earlier). The repository is the source: an edit made in
+# touches Markdown, and by hand. The repository is the source: an edit made in
 # the wiki is overwritten by the next run, so the wiki's settings should
 # restrict editing to collaborators.
 #
