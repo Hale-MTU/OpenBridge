@@ -7,7 +7,7 @@ with the same scripts under other names; when one learns something, the others s
 
 | Event | Workflow | What it does |
 | --- | --- | --- |
-| A pull request, a push to `main` | `verify.yml` | The gate: unit tests, the debug build, the documents' links; lint on a push to `main`. Locally: `./gradlew verifyCi`. |
+| A pull request, a push to `main` | `verify.yml` | The gate: unit tests and the debug build; lint on a push to `main`. Locally: `./gradlew verifyCi`. |
 | 01:00 UTC every day, or a manual run with target `nightly` | `release.yml` | A nightly: signs the APK, the debug APK and the app bundle once, moves the `nightly` tag, and replaces the assets of the `nightly` GitHub prerelease. A scheduled run with nothing new since the last nightly or release does nothing. |
 | A pushed `vX.Y.Z` tag | `release.yml` | A version: the same one build, a GitHub prerelease, then a wait for the `production` environment's approval. Approved, the prerelease becomes the stable release and the notes go to Zulip. |
 | A manual run with target `production`, started from a tag | `release.yml` | The fallback for a tag whose run is gone: it takes the app bundle from the tag's prerelease, checks its sha256, and continues at the approval. |

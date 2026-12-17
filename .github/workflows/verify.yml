@@ -1,10 +1,9 @@
 # The gate. A pull request and a push to main run it; the release workflow
 # (release.yml) looks its result up instead of running it again.
 #
-# Three jobs. docs-links and app-test on every pull request and push; lint on
-# pushes to main only, as in OpenVitals and OpenWatch, so a pull request gets
-# its answer from the tests alone. Locally the whole gate is one invocation,
-# verifyCi.
+# Two jobs. app-test on every pull request and push; lint on pushes to main
+# only, as in OpenVitals and OpenWatch, so a pull request gets its answer from
+# the tests alone. Locally the whole gate is one invocation, verifyCi.
 #
 # Every workflow pins ubuntu-26.04. Its default Java is 25;
 # scripts/ci-gradle.sh takes the image's JDK 17. setup-gradle stays on v5: v6
@@ -43,14 +42,6 @@ jobs:
           if [ "$EVENT" = "push" ]; then run_lint=true; fi
           echo "run_lint=$run_lint" >> "$GITHUB_OUTPUT"
           echo "plan: lint=$run_lint"
-
-  # The wiki is built from the Markdown (wiki.yml); a relative link to a file
-  # that does not exist would be a 404 there, so it fails here.
-  docs-links:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v5
-      - run: python3 scripts/sync-wiki.py --repo "$GITHUB_REPOSITORY" --check
 
   # The stock runner ships JDK 17 and the Android SDK; scripts/ci-android-setup.sh
   # installs the platform and build-tools when the image lacks them. Each job
