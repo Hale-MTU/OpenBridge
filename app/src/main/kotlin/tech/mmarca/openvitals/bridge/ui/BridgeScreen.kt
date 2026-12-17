@@ -32,7 +32,8 @@ class BridgeActions(
     val onRead: (OpenVitalsGroup) -> Unit,
     val onReadAll: () -> Unit,
     val onOpenSharingSettings: () -> Unit,
-    val onOpenVertMatch: () -> Unit,
+    /** Null in a build without VertMatch (no client id): the screen then shows no services. */
+    val onOpenVertMatch: (() -> Unit)?,
 )
 
 @Composable
@@ -43,7 +44,7 @@ fun BridgeScreen(state: BridgeUiState, actions: BridgeActions) {
         modifier = Modifier.fillMaxWidth(),
     ) {
         item { Header(state, actions) }
-        item { ServicesCard(actions) }
+        actions.onOpenVertMatch?.let { openVertMatch -> item { ServicesCard(openVertMatch) } }
         if (state.build != null) {
             items(state.groups, key = { it.group.name }) { group -> GroupCard(group, actions) }
         }
@@ -85,12 +86,12 @@ private fun Header(state: BridgeUiState, actions: BridgeActions) {
 
 /** The services the bridge can pass data on to. Each has a screen of its own. */
 @Composable
-private fun ServicesCard(actions: BridgeActions) {
+private fun ServicesCard(onOpenVertMatch: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text("Services", style = MaterialTheme.typography.titleMedium)
             Text("VertMatch: send a workout to your training, and see your training summary.")
-            OutlinedButton(onClick = actions.onOpenVertMatch) { Text("Open VertMatch") }
+            OutlinedButton(onClick = onOpenVertMatch) { Text("Open VertMatch") }
         }
     }
 }

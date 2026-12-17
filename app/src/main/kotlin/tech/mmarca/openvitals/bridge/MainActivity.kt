@@ -50,7 +50,11 @@ class MainActivity : ComponentActivity() {
                                 onRead = viewModel::readGroup,
                                 onReadAll = viewModel::readAll,
                                 onOpenSharingSettings = { openSharingSettings(state.build?.packageName) },
-                                onOpenVertMatch = { startActivity(Intent(this@MainActivity, VertMatchActivity::class.java)) },
+                                onOpenVertMatch = if (BuildConfig.VERTMATCH_ENABLED) {
+                                    { startActivity(Intent(this@MainActivity, VertMatchActivity::class.java)) }
+                                } else {
+                                    null
+                                },
                             ),
                         )
                     }

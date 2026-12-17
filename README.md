@@ -1,6 +1,6 @@
 # OpenBridge
 
-OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like OpenVitals, that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. The first service is [VertMatch](#vertmatch).
+OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like OpenVitals, that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. The first service is [VertMatch](#vertmatch), off for now: VertMatch has not approved the app yet.
 
 ## How it gets data
 
@@ -20,6 +20,8 @@ The bridge reads, per group:
 Every answer carries a status. `sharing_off` means the switch in OpenVitals is off. `background_read_missing` means OpenVitals may not read Health Connect while it is closed, so only its own data comes through. `partial` means some reads failed, but the rows that came back are right.
 
 ## VertMatch
+
+VertMatch is off in every build until VertMatch issues OpenBridge a client id ([Building with VertMatch](#building-with-vertmatch)). What follows is how it works once it is on.
 
 [VertMatch](https://vertmatch.run) is a training service for runners. Through its [partner API](https://vertmatch.run/developers), the bridge can send a workout to your VertMatch training and show your VertMatch training summary.
 
@@ -49,7 +51,7 @@ echo "openbridge.vertmatch.clientId=<client id>" >> local.properties
 export OPENBRIDGE_VERTMATCH_CLIENT_ID=<client id>
 ```
 
-Without one the app builds, VertMatch shows as "not set up" and nothing can connect. `openbridge.vertmatch.refreshTokens=true` asks for a refresh token, once VertMatch agreed them for the app; without it you sign in again when the access token expires.
+Without one the app builds without VertMatch: the first screen has no VertMatch button, and its screen, with the sign-in redirect, is turned off in the manifest. `openbridge.vertmatch.refreshTokens=true` asks for a refresh token, once VertMatch agreed them for the app; without it you sign in again when the access token expires.
 
 The sign-in comes back to `<application id>://vertmatch/callback`, so VertMatch registers one redirect for each build: `tech.mmarca.openvitals.bridge://vertmatch/callback` and `tech.mmarca.openvitals.bridge.debug://vertmatch/callback`.
 
@@ -74,7 +76,12 @@ Same toolchain as the [OpenVitals](https://github.com/Hale-MTU/OpenVitals) repos
 ```
 export JAVA_HOME=/opt/android-studio/jbr ANDROID_HOME=$HOME/Android/Sdk LC_ALL=en_US.utf8
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :vertmatch:test
+./gradlew verifyCi    # the whole gate: tests, the debug build, lint
 ```
+
+## Releases
+
+Nightly and versioned builds are signed and published to [GitHub releases](https://github.com/Hale-MTU/OpenBridge/releases) by the same pipeline as OpenVitals and OpenWatch: a gate on every pull request and push (`./gradlew verifyCi` locally), a nightly at 01:00 UTC, and a version for each `vX.Y.Z` tag, approved before it becomes the stable release. [docs/releasing.md](docs/releasing.md) has the steps, the version code counter, and the secrets and variables the repository needs.
 
 ## License
 
