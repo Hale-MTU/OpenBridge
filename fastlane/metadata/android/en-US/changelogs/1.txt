@@ -1,1 +1,0 @@
-First release. Ask for each kind of data OpenVitals shares, and see what it shares.

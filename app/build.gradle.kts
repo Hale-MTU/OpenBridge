@@ -37,7 +37,7 @@ val vertMatchRefreshTokens =
 // The version. scripts/release.sh rewrites these two lines, and the release pipeline reads
 // them (scripts/ci-release-context.sh). A nightly overrides both from the environment: its
 // versionCode is the next free one of the counter (scripts/version-code.sh).
-val baseVersionCode = 1
+val baseVersionCode = 2
 val baseVersionName = "0.1.0"
 val versionCodeOverride = providers.environmentVariable("OPENBRIDGE_VERSION_CODE")
     .map { it.toInt() }

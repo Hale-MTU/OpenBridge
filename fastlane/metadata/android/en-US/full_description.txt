@@ -1,4 +1,6 @@
-OpenBridge passes data from OpenVitals to a service you connect. OpenVitals is offline: it has no internet permission. OpenBridge is the separate app that can reach the internet, so OpenVitals never has to.
+OpenBridge passes data from OpenVitals to services you connect. OpenVitals is offline: it has no internet permission. OpenBridge is the separate app that can reach the internet, so OpenVitals never has to.
+
+This version has no service yet. It reads what OpenVitals shares and shows it, so you can check that sharing works, and sends nothing anywhere.
 
 Nothing is sent until you connect a service and tell OpenBridge to send. There is no OpenBridge account, no ads and no analytics.
 
@@ -6,7 +8,7 @@ How it works
 
 - In OpenVitals, turn on Settings, Share with other apps.
 - In OpenBridge, allow the kinds of data you want it to read. Android asks you about each one on its own: activity, workouts, workout routes, sleep, heart, vitals, body, nutrition, recovery, cycle and sexual activity.
-- Connect a service and choose what to send.
+- Once a service is available, connect it and choose what to send.
 
 Privacy
 

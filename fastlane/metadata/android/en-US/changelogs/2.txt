@@ -1,0 +1,1 @@
+First release. Ask for each kind of data OpenVitals shares, and see what it shares. It sends nothing anywhere yet: no service is on in this version. Needs OpenVitals 2.18.0 or later.
