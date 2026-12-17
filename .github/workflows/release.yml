@@ -29,8 +29,8 @@
 # *_PLAY_PAUSED, since their listings came first.)
 #
 # The VertMatch client id is the repository variable
-# OPENBRIDGE_VERTMATCH_CLIENT_ID; without it the build shows VertMatch as
-# "not set up".
+# OPENBRIDGE_VERTMATCH_CLIENT_ID; without it VertMatch is left out of the
+# build.
 #
 # scripts/ci-release-context.sh decides the release details from
 # OPENBRIDGE_RELEASE_EVENT and writes them to build/release-ci/, which the jobs

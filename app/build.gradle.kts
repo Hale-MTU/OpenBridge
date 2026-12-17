@@ -8,7 +8,7 @@ plugins {
 // The VertMatch client id, issued by VertMatch when it approves the app. Not a secret, but it
 // names the approved app, so it comes from the build and stays out of the repository: a fork then
 // cannot send traffic as OpenBridge. From -Popenbridge.vertmatch.clientId, else local.properties,
-// else the environment. Empty: VertMatch shows as "not set up" and nothing can connect.
+// else the environment. Empty: VertMatch is left out of the app (vertMatchEnabled below).
 val localProperties = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.isFile) file.inputStream().use(::load)
@@ -25,6 +25,10 @@ val vertMatchClientId = buildSetting("openbridge.vertmatch.clientId", "OPENBRIDG
         "openbridge.vertmatch.clientId may hold letters, digits, - and _ only"
     }
 }
+
+// VertMatch is in the app only with a client id: its button on the first screen, and its screen
+// with the sign-in redirect (android:enabled in the manifest). Without one, nothing of it shows.
+val vertMatchEnabled = vertMatchClientId.isNotEmpty()
 
 // Only once VertMatch agreed refresh tokens for the app: asks Auth0 for offline_access.
 val vertMatchRefreshTokens =
@@ -79,6 +83,8 @@ android {
         versionName = versionNameOverride.orElse(baseVersionName).get()
         buildConfigField("String", "VERTMATCH_CLIENT_ID", "\"$vertMatchClientId\"")
         buildConfigField("boolean", "VERTMATCH_REFRESH_TOKENS", vertMatchRefreshTokens.toString())
+        buildConfigField("boolean", "VERTMATCH_ENABLED", vertMatchEnabled.toString())
+        manifestPlaceholders["vertMatchEnabled"] = vertMatchEnabled.toString()
     }
 
     signingConfigs {

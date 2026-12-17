@@ -83,10 +83,12 @@
         <!--
             The VertMatch screen, and where its sign-in comes back: the browser returns to
             <applicationId>://vertmatch/callback. singleTask, so the redirect reaches the
-            running screen (onNewIntent) and not a second copy of it.
+            running screen (onNewIntent) and not a second copy of it. Off in a build without
+            a VertMatch client id (app/build.gradle.kts), so no link can open it.
         -->
         <activity
             android:name=".vertmatch.VertMatchActivity"
+            android:enabled="${vertMatchEnabled}"
             android:exported="true"
             android:launchMode="singleTask">
             <intent-filter>

@@ -58,8 +58,9 @@ base64 -w0 openbridge-release.p12
 
 **Variables**
 
-- `OPENBRIDGE_VERTMATCH_CLIENT_ID`: the client id VertMatch issued. Without it the build shows
-  VertMatch as "not set up". `OPENBRIDGE_VERTMATCH_REFRESH_TOKENS=true` once VertMatch agreed
+- `OPENBRIDGE_VERTMATCH_CLIENT_ID`: the client id VertMatch issued. Without it VertMatch is left
+  out of the build: no button, no screen. VertMatch has not issued one yet, so it stays unset
+  and VertMatch stays off. `OPENBRIDGE_VERTMATCH_REFRESH_TOKENS=true` once VertMatch agreed
   refresh tokens.
 - `OPENBRIDGE_PLAY_ENABLED=true`: turns the Google Play uploads on. See below.
 
