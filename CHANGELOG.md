@@ -5,6 +5,10 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 
 ## Unreleased
 
+- **Maps for OpenVitals:** pick a region, and OpenBridge downloads its Mapsforge map and the elevation
+  tiles it covers and hands them to OpenVitals, which has no internet access. Needs an OpenVitals
+  with the map hand-off: its nightly builds, and its releases after 2.22.2.
+
 ## 0.1.0 - 2026-12-17
 
 - **Reading OpenVitals:** the first screen asks for each data group and shows what OpenVitals

@@ -1,14 +1,18 @@
-OpenBridge passes data from OpenVitals to services you connect. OpenVitals is offline: it has no internet permission. OpenBridge is the separate app that can reach the internet, so OpenVitals never has to.
+OpenBridge reaches the internet for OpenVitals. OpenVitals is offline: it has no internet permission. OpenBridge is the separate app that can, so OpenVitals never has to.
 
-This version has no service yet. It reads what OpenVitals shares and shows it, so you can check that sharing works, and sends nothing anywhere.
+Maps for OpenVitals
 
-Nothing is sent until you connect a service and tell OpenBridge to send. There is no OpenBridge account, no ads and no analytics.
+Pick a region, a country or a part of one, and OpenBridge downloads its map and the elevation tiles it covers, then hands them to OpenVitals. OpenVitals asks before importing them, draws your routes on the map and corrects their altitude with the tiles. A newer download of the same region replaces the old map.
 
-How it works
+The maps are Mapsforge maps from the mirror of Hochschule Esslingen; map data © OpenStreetMap contributors. The mirror sees which files your phone downloads.
+
+What OpenVitals shares
 
 - In OpenVitals, turn on Settings, Share with other apps.
 - In OpenBridge, allow the kinds of data you want it to read. Android asks you about each one on its own: activity, workouts, workout routes, sleep, heart, vitals, body, nutrition, recovery, cycle and sexual activity.
-- Once a service is available, connect it and choose what to send.
+- OpenBridge shows what comes back, so you can check that sharing works. It sends none of it anywhere.
+
+There is no OpenBridge account, no ads and no analytics.
 
 Privacy
 
