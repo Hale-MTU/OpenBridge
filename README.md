@@ -36,7 +36,7 @@ How it behaves:
 - **The hand-off:** the bridge starts OpenVitals' import screen (`tech.mmarca.openvitals.action.IMPORT_OFFLINE_MAPS`) with the files as `content://` URIs of its own file provider, and gives OpenVitals a read and a write grant. OpenVitals deletes each file from the bridge once it has its copy, and the bridge then takes the grants back. Saying no in OpenVitals keeps the files here, and takes the grants back at once.
 - **What OpenVitals has:** the bridge keeps, for each OpenVitals build, the regions it took with the time their map was made, and the elevation tiles it took. A file counts once OpenVitals has deleted it here, which it does only after importing it. A region OpenVitals has offers **Update** when the mirror's map is newer, and otherwise only **Download again**, for a map removed in OpenVitals, which the bridge cannot see. A tile OpenVitals has is not downloaded again for another region: tiles never change.
 - **Updates:** a newer download of the same region replaces the map OpenVitals had.
-- **OpenVitals:** the hand-off is in its nightly builds, and in its releases after 2.22.2.
+- **OpenVitals:** the hand-off needs OpenVitals 2.22.3 or later, or a nightly build.
 
 ## VertMatch
 
