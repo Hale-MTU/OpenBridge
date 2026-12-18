@@ -1,6 +1,6 @@
 # OpenBridge
 
-OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like OpenVitals, that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. The first service is [VertMatch](#vertmatch), off for now: VertMatch has not approved the app yet.
+OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like OpenVitals, that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. It also works the other way: it [downloads maps](#maps-for-openvitals) for OpenVitals. The first online service is [VertMatch](#vertmatch), off for now: VertMatch has not approved the app yet.
 
 ## How it gets data
 
@@ -18,6 +18,25 @@ The bridge reads, per group:
 - **routes:** the latest 3 workouts of the last 30 days; this also needs the workouts group
 
 Every answer carries a status. `sharing_off` means the switch in OpenVitals is off. `background_read_missing` means OpenVitals may not read Health Connect while it is closed, so only its own data comes through. `partial` means some reads failed, but the rows that came back are right.
+
+## Maps for OpenVitals
+
+OpenVitals draws routes on offline maps and corrects their altitude with elevation tiles, but cannot download either. The bridge can.
+
+1. In OpenVitals, Settings, Activities, Offline maps, tap **Download with OpenBridge**, or on the bridge's first screen tap **Open maps**.
+2. Pick a region: a continent, then a country or a part of one. The bridge reads the first 60 bytes of the map, where a Mapsforge file keeps its area and the time it was made, to show its exact size, how many one-degree elevation tiles it covers, and whether OpenVitals already has it.
+3. Tap **Download**, with **Elevation tiles** on or off. A region of more than 400 tiles gets none: pick a smaller one. A download of three minutes or more says how long it takes, at the 3 MB a second the mirror sends one connection (measured 2026-12-18: 3.9 MB/s to curl, 2.5 to 3.3 MB/s to the bridge, on a line that took 14 MB/s from a nearby server), and a country split into regions, as Spain is, offers them: its whole map stays one tap away.
+4. Tap **Send to OpenVitals**. OpenVitals asks, then imports the map and the tiles in the background.
+
+How it behaves:
+
+- **Where the files come from:** the Mapsforge maps (`maps/v5/`) and the 3 arc-second elevation tiles (`maps/dem/dem3/`, from viewfinderpanoramas.org) on the [mirror of Hochschule Esslingen](https://ftp-stud.hs-esslingen.de/pub/Mirrors/download.mapsforge.org/), the one download.mapsforge.org itself names for downloads. Map data © OpenStreetMap contributors, ODbL.
+- **What the mirror sees:** which files the phone downloads, and a user agent naming OpenBridge, its version and this repository. Nothing else is sent.
+- **The download** runs as a foreground job with a notification, one region at a time. A dropped connection is retried, and each file resumes where it stopped, unless the mirror has a newer one. A cell of open sea has no tile and is skipped.
+- **The hand-off:** the bridge starts OpenVitals' import screen (`tech.mmarca.openvitals.action.IMPORT_OFFLINE_MAPS`) with the files as `content://` URIs of its own file provider, and gives OpenVitals a read and a write grant. OpenVitals deletes each file from the bridge once it has its copy, and the bridge then takes the grants back. Saying no in OpenVitals keeps the files here, and takes the grants back at once.
+- **What OpenVitals has:** the bridge keeps, for each OpenVitals build, the regions it took with the time their map was made, and the elevation tiles it took. A file counts once OpenVitals has deleted it here, which it does only after importing it. A region OpenVitals has offers **Update** when the mirror's map is newer, and otherwise only **Download again**, for a map removed in OpenVitals, which the bridge cannot see. A tile OpenVitals has is not downloaded again for another region: tiles never change.
+- **Updates:** a newer download of the same region replaces the map OpenVitals had.
+- **OpenVitals:** the hand-off is in its nightly builds, and in its releases after 2.22.2.
 
 ## VertMatch
 
@@ -66,6 +85,7 @@ Install OpenVitals before the bridge. Android may not offer a permission that an
 - `openvitals/OpenVitalsApi.kt`: the API's names, copied from `sharing/contract/DataSharingContract.kt` in the [OpenVitals](https://github.com/Hale-MTU/OpenVitals) repository. Keep the two in step.
 - `openvitals/OpenVitalsReader.kt`: finds the installed build and reads any table into rows.
 - `ui/`: the first screen and its ViewModel.
+- `maps/`: the mirror (its listings, a map's header, the elevation tiles of an area, resumable downloads), the download job, the maps waiting on the phone, the hand-off to OpenVitals, and the map screen.
 - `vertmatch/` (in `app`): the VertMatch screen, the connection (sign-in, send, delete, summary) and the encrypted token store.
 - `vertmatch/` (the `:vertmatch` module): the partner API client, plain Kotlin/JVM. It began as [OpenVitals pull request 360](https://github.com/Hale-MTU/OpenVitals/pull/360) by Juhani Lehtimäki.
 

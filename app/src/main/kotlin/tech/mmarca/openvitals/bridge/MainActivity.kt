@@ -20,6 +20,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import tech.mmarca.openvitals.bridge.maps.MapsActivity
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsApi
 import tech.mmarca.openvitals.bridge.ui.BridgeActions
 import tech.mmarca.openvitals.bridge.ui.BridgeScreen
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
                                 onRead = viewModel::readGroup,
                                 onReadAll = viewModel::readAll,
                                 onOpenSharingSettings = { openSharingSettings(state.build?.packageName) },
+                                onOpenMaps = { startActivity(Intent(this@MainActivity, MapsActivity::class.java)) },
                                 onOpenVertMatch = if (BuildConfig.VERTMATCH_ENABLED) {
                                     { startActivity(Intent(this@MainActivity, VertMatchActivity::class.java)) }
                                 } else {

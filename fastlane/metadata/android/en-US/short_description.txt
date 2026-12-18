@@ -1,1 +1,1 @@
-Reads what OpenVitals shares, to pass it on to online services.
+Downloads maps for OpenVitals, which stays offline, and reads what it shares.

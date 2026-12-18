@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The downloaded maps and elevation tiles, and nothing else of the app's files. -->
+<paths>
+    <files-path name="maps" path="maps/" />
+</paths>

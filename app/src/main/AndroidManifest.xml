@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- The bridge's job: pass the data the user allows on to other services. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- A map download runs as a foreground job with a notification, started only by a tap. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!--
         One permission per OpenVitals data group. Each OpenVitals build names
@@ -55,6 +61,10 @@
         <intent>
             <action android:name="tech.mmarca.openvitals.action.MANAGE_DATA_SHARING" />
         </intent>
+        <!-- OpenVitals' screen that takes maps (maps/MapHandoff.kt). -->
+        <intent>
+            <action android:name="tech.mmarca.openvitals.action.IMPORT_OFFLINE_MAPS" />
+        </intent>
         <!-- The browser the VertMatch sign-in opens in. -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
@@ -103,6 +113,38 @@
                     android:scheme="${applicationId}" />
             </intent-filter>
         </activity>
+
+        <!--
+            Maps for OpenVitals. OpenVitals' offline maps settings open it with this action;
+            the maps then go back to that OpenVitals build.
+        -->
+        <activity
+            android:name=".maps.MapsActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="tech.mmarca.openvitals.bridge.action.DOWNLOAD_MAPS" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- The downloaded maps, handed to OpenVitals one grant at a time. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.maps"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/map_files" />
+        </provider>
+
+        <!-- WorkManager's foreground service, declared for the map download's data sync type. -->
+        <service
+            android:name="androidx.work.impl.foreground.SystemForegroundService"
+            android:foregroundServiceType="dataSync"
+            tools:node="merge" />
     </application>
 
 </manifest>
