@@ -17,6 +17,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -42,8 +45,9 @@ class MapsActivity : ComponentActivity() {
                         viewModel.onHandoffResult(accepted = result.resultCode == Activity.RESULT_OK)
                     }
                     // The download's notification. Without it the download still runs, unseen.
+                    var again by remember { mutableStateOf(false) }
                     val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
-                        viewModel.download()
+                        viewModel.download(again)
                     }
                     LaunchedEffect(caller) { viewModel.setCaller(caller) }
                     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
@@ -57,11 +61,12 @@ class MapsActivity : ComponentActivity() {
                                 onSelect = viewModel::select,
                                 onCloseSelected = viewModel::closeSelected,
                                 onWithElevation = viewModel::setWithElevation,
-                                onDownload = {
+                                onDownload = { downloadAgain ->
+                                    again = downloadAgain
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                                         notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
                                     } else {
-                                        viewModel.download()
+                                        viewModel.download(downloadAgain)
                                     }
                                 },
                                 onCancelDownload = viewModel::cancelDownload,

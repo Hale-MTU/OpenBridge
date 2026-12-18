@@ -30,6 +30,10 @@ data class SelectedMap(
 ) {
     val tiles: List<String> get() = info?.box?.let(ElevationTiles::tilesFor).orEmpty()
     val tooManyTiles: Boolean get() = tiles.size > ElevationTiles.MaxTiles
+
+    /** The tiles a download fetches: those OpenVitals lacks, or all of them for a download [again]. */
+    fun tilesToFetch(taken: TakenMaps, again: Boolean): List<String> =
+        if (again) tiles else tiles.filterNot { it in taken.tiles }
 }
 
 /** The running or last download, from WorkManager. */
@@ -54,7 +58,15 @@ data class MapsUiState(
     val message: String? = null,
     /** Regions OpenVitals said yes to and has not taken yet: it imports them in the background. */
     val sent: Set<String> = emptySet(),
+    /** What [target] has taken from here before. */
+    val taken: TakenMaps = TakenMaps(),
 ) {
+    /** Where the selected region's newest copy is, once its first bytes have come. */
+    val selectedStatus: RegionStatus?
+        get() = selected?.info?.let { info ->
+            RegionStatus.of(selected.entry.stem, info.createdMillis, ready.firstOrNull { it.stem == selected.entry.stem }, taken)
+        }
+
     /** The last download, while it runs, failed, or waits to be handed over; not once OpenVitals has it. */
     val shownDownload: DownloadState?
         get() = download?.takeIf { it.running || it.error != null || ready.any { set -> set.stem == it.progress.stem } }
@@ -71,10 +83,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     /** What the last hand-off sent, so a "no" from OpenVitals can take the grants back. */
     private var handedOver: HandedOver? = null
 
-    private class HandedOver(val target: OpenVitalsBuild, val uris: List<Uri>, val stem: String)
-
-    /** The grants of the regions OpenVitals said yes to, taken back once it has deleted the files. */
-    private val sentGrants = mutableMapOf<String, HandedOver>()
+    private class HandedOver(val target: OpenVitalsBuild, val uris: List<Uri>, val set: MapSet)
 
     private var lastWorkState: WorkInfo.State? = null
 
@@ -96,25 +105,35 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     fun refresh() {
         viewModelScope.launch {
             val downloading = _state.value.download?.takeIf { it.running }?.progress?.stem
-            val (ready, stopped) = withContext(Dispatchers.IO) {
-                app.maps.ready(downloading) to app.maps.stopped(downloading)
-            }
             val targets = MapHandoff.targets(app)
-            sentGrants.keys.filter { stem -> ready.none { it.stem == stem } }.forEach { stem ->
-                sentGrants.remove(stem)?.let { MapHandoff.revoke(app, it.target, it.uris) }
+            val target = _state.value.target?.takeIf { it in targets }
+                ?: targets.firstOrNull { it.packageName == caller }
+                ?: targets.firstOrNull()
+            val (ready, stopped, taken) = withContext(Dispatchers.IO) {
+                settle()
+                Triple(app.maps.ready(downloading), app.maps.stopped(downloading), target?.let { app.mapRecords.taken(it.packageName) })
             }
             _state.update { state ->
-                val kept = state.target?.takeIf { it in targets }
-                val preferred = targets.firstOrNull { it.packageName == caller }
                 state.copy(
                     ready = ready,
                     stopped = stopped,
                     targets = targets,
-                    target = kept ?: preferred ?: targets.firstOrNull(),
+                    target = target,
+                    taken = taken ?: TakenMaps(),
                     sent = state.sent.filterTo(mutableSetOf()) { stem -> ready.any { it.stem == stem } },
                 )
             }
         }
+    }
+
+    /** Records the files OpenVitals has taken since the last look, and takes back the grants on them. */
+    private fun settle() {
+        app.mapRecords.settle { handover -> app.maps.present(handover.stem, handover.tiles) }.forEach(::revoke)
+    }
+
+    private fun revoke(handover: Handover) {
+        val files = app.maps.files(handover.stem, handover.withMap, handover.tiles)
+        MapHandoff.revoke(app, handover.target, MapHandoff.uris(app, files))
     }
 
     fun open(folder: String) {
@@ -157,11 +176,24 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     fun setWithElevation(enabled: Boolean) =
         _state.update { state -> state.copy(selected = state.selected?.copy(withElevation = enabled)) }
 
-    fun download() {
-        val selected = _state.value.selected ?: return
-        val tiles = if (selected.withElevation && !selected.tooManyTiles) selected.tiles else emptyList()
-        MapDownloadWorker.enqueue(app, selected.entry, selected.info?.sizeBytes, tiles)
+    /** Downloads the selected region, or downloads it [again] though OpenVitals has it. */
+    fun download(again: Boolean = false) {
+        val state = _state.value
+        val selected = state.selected ?: return
+        val stem = selected.entry.stem
+        val tiles = if (selected.withElevation && !selected.tooManyTiles) selected.tilesToFetch(state.taken, again) else emptyList()
+        val replacing = (state.selectedStatus as? RegionStatus.Here)?.newerMillis != null
         _state.update { it.copy(selected = null, message = null) }
+        viewModelScope.launch {
+            if (replacing) {
+                // The worker keeps a map that is already whole: the older one waiting here goes first.
+                withContext(Dispatchers.IO) {
+                    app.mapRecords.drop(stem).forEach(::revoke)
+                    app.maps.mapFile(stem).delete()
+                }
+            }
+            MapDownloadWorker.enqueue(app, selected.entry, selected.info?.sizeBytes, tiles)
+        }
     }
 
     fun cancelDownload() {
@@ -170,12 +202,20 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
 
     fun delete(stem: String) {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) { app.maps.delete(stem) }
+            withContext(Dispatchers.IO) {
+                // What OpenVitals took counts before the rest goes.
+                settle()
+                app.mapRecords.drop(stem).forEach(::revoke)
+                app.maps.delete(stem)
+            }
             refresh()
         }
     }
 
-    fun selectTarget(build: OpenVitalsBuild) = _state.update { it.copy(target = build) }
+    fun selectTarget(build: OpenVitalsBuild) {
+        _state.update { it.copy(target = build) }
+        refresh()
+    }
 
     fun dismissMessage() = _state.update { it.copy(message = null) }
 
@@ -187,7 +227,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
             return null
         }
         val uris = MapHandoff.uris(app, set)
-        handedOver = HandedOver(target, uris, set.stem)
+        handedOver = HandedOver(target, uris, set)
         return MapHandoff.intent(app, target, uris)
     }
 
@@ -199,9 +239,16 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
             refresh()
             return
         }
-        sentGrants[handed.stem] = handed
-        _state.update { it.copy(sent = it.sent + handed.stem) }
-        watchSent()
+        val set = handed.set
+        _state.update { it.copy(sent = it.sent + set.stem) }
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                app.mapRecords.handOver(
+                    Handover(set.stem, handed.target.packageName, set.createdMillis, withMap = set.map != null, tiles = set.tileNames),
+                )
+            }
+            watchSent()
+        }
     }
 
     /** OpenVitals deletes each file here once it has its copy: look again until the region is gone. */

@@ -24,6 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import java.text.DateFormat
+import java.util.Date
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
 
 /** What the screen can ask its host to do. */
@@ -34,7 +36,8 @@ class MapsActions(
     val onSelect: (MirrorEntry.Map) -> Unit,
     val onCloseSelected: () -> Unit,
     val onWithElevation: (Boolean) -> Unit,
-    val onDownload: () -> Unit,
+    /** True to download a region again though OpenVitals has it. */
+    val onDownload: (again: Boolean) -> Unit,
     val onCancelDownload: () -> Unit,
     val onSend: (MapSet) -> Unit,
     val onDelete: (String) -> Unit,
@@ -56,7 +59,18 @@ fun MapsScreen(state: MapsUiState, actions: MapsActions) {
             ReadyCard(set, canSend = state.targets.isNotEmpty(), sent = set.stem in state.sent, actions = actions)
         }
         items(state.stopped, key = { "stopped-$it" }) { stem -> StoppedCard(stem, actions) }
-        state.selected?.let { selected -> item { SelectedCard(selected, state.download?.running == true, actions) } }
+        state.selected?.let { selected ->
+            item {
+                SelectedCard(
+                    selected = selected,
+                    status = state.selectedStatus,
+                    taken = state.taken,
+                    sending = selected.entry.stem in state.sent,
+                    downloading = state.download?.running == true,
+                    actions = actions,
+                )
+            }
+        }
         item { FolderHeader(state, actions) }
         if (state.loading) item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
         state.error?.let { error ->
@@ -67,7 +81,9 @@ fun MapsScreen(state: MapsUiState, actions: MapsActions) {
                 }
             }
         }
-        items(state.entries, key = { it.path }) { entry -> EntryRow(entry, actions) }
+        items(state.entries, key = { it.path }) { entry ->
+            EntryRow(entry, inOpenVitals = entry is MirrorEntry.Map && entry.stem in state.taken.maps, actions = actions)
+        }
         item { Attribution() }
     }
 }
@@ -177,9 +193,24 @@ private fun StoppedCard(stem: String, actions: MapsActions) {
 }
 
 @Composable
-private fun SelectedCard(selected: SelectedMap, downloading: Boolean, actions: MapsActions) {
+private fun SelectedCard(
+    selected: SelectedMap,
+    status: RegionStatus?,
+    taken: TakenMaps,
+    sending: Boolean,
+    downloading: Boolean,
+    actions: MapsActions,
+) {
     val context = LocalContext.current
     fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
+    // Downloading again is for a map OpenVitals has and the mirror has no newer one of.
+    val again = status is RegionStatus.InOpenVitals && status.newerMillis == null
+    val offered = when (status) {
+        null -> null
+        RegionStatus.New -> "Download"
+        is RegionStatus.Here -> "Update".takeIf { status.newerMillis != null && !sending }
+        is RegionStatus.InOpenVitals -> if (again) "Download again" else "Update"
+    }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(selected.entry.name, style = MaterialTheme.typography.titleMedium)
@@ -188,36 +219,67 @@ private fun SelectedCard(selected: SelectedMap, downloading: Boolean, actions: M
                 selected.error != null -> Text(selected.error, color = MaterialTheme.colorScheme.error)
                 else -> {
                     val bytes = selected.info?.sizeBytes ?: selected.entry.approximateBytes
-                    Text("Map: ${bytes?.let(::size) ?: "size unknown"}")
-                    ElevationChoice(selected, ::size, actions)
+                    val made = selected.info?.createdMillis?.let { ", made on ${day(it)}" }.orEmpty()
+                    Text("Map: ${bytes?.let(::size) ?: "size unknown"}$made")
+                    status?.let { StatusText(it, sending) }
+                    if (offered != null) ElevationChoice(selected, selected.tilesToFetch(taken, again), ::size, actions)
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = actions.onDownload, enabled = !selected.loading && selected.error == null && !downloading) {
-                    Text("Download")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                val enabled = !selected.loading && selected.error == null && !downloading
+                when {
+                    offered == null -> Unit
+                    again -> OutlinedButton(onClick = { actions.onDownload(true) }, enabled = enabled) { Text(offered) }
+                    else -> Button(onClick = { actions.onDownload(false) }, enabled = enabled) { Text(offered) }
                 }
                 TextButton(onClick = actions.onCloseSelected) { Text("Close") }
             }
-            if (downloading) Text("Another download is running. Wait for it, or cancel it.")
+            if (downloading && offered != null) Text("Another download is running. Wait for it, or cancel it.")
         }
     }
 }
 
+/** What OpenBridge knows of the region beyond the mirror: a copy waiting here, or one OpenVitals has. */
 @Composable
-private fun ElevationChoice(selected: SelectedMap, size: (Long) -> String, actions: MapsActions) {
+private fun StatusText(status: RegionStatus, sending: Boolean) {
+    val text = when (status) {
+        RegionStatus.New -> return
+        is RegionStatus.Here -> when {
+            sending -> "It is on its way to OpenVitals."
+            status.newerMillis != null -> "The copy waiting above is older, made on ${status.createdMillis?.let(::day)}."
+            else -> "It is downloaded and waits above to go to OpenVitals."
+        }
+        is RegionStatus.InOpenVitals -> if (status.newerMillis != null) {
+            "OpenVitals has an older copy, made on ${day(status.createdMillis)}."
+        } else {
+            "OpenVitals already has this map. Download it again only if you removed it from OpenVitals."
+        }
+    }
+    Text(text, color = MaterialTheme.colorScheme.primary)
+}
+
+private fun day(millis: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(millis))
+
+@Composable
+private fun ElevationChoice(selected: SelectedMap, fetch: List<String>, size: (Long) -> String, actions: MapsActions) {
     val tiles = selected.tiles
+    val had = tiles.size - fetch.size
     when {
         selected.info?.box == null -> Text("This file does not say which area it covers, so no elevation tiles go with it.")
         selected.tooManyTiles -> Text(
             "The region covers ${tiles.size} elevation tiles, more than ${ElevationTiles.MaxTiles}. " +
                 "Pick a smaller region for its elevation tiles.",
         )
+        fetch.isEmpty() -> Text(
+            if (tiles.size == 1) "OpenVitals already has its elevation tile." else "OpenVitals already has all ${tiles.size} of its elevation tiles.",
+        )
         else -> Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text("Elevation tiles")
+                val count = "${fetch.size}, about ${size(fetch.size * ElevationTiles.ApproximateTileBytes)}."
+                val rest = if (had > 0) " OpenVitals has $had more already." else ""
                 Text(
-                    "${tiles.size}, about ${size(tiles.size * ElevationTiles.ApproximateTileBytes)}. " +
-                        "OpenVitals corrects a recorded route's altitude with them.",
+                    "$count$rest OpenVitals corrects a recorded route's altitude with them.",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -238,7 +300,7 @@ private fun FolderHeader(state: MapsUiState, actions: MapsActions) {
 }
 
 @Composable
-private fun EntryRow(entry: MirrorEntry, actions: MapsActions) {
+private fun EntryRow(entry: MirrorEntry, inOpenVitals: Boolean, actions: MapsActions) {
     val context = LocalContext.current
     val onClick = when (entry) {
         is MirrorEntry.Folder -> { -> actions.onOpen(entry.path) }
@@ -255,7 +317,10 @@ private fun EntryRow(entry: MirrorEntry, actions: MapsActions) {
         when (entry) {
             is MirrorEntry.Folder -> Text("Regions ›", style = MaterialTheme.typography.bodySmall)
             is MirrorEntry.Map -> Text(
-                entry.approximateBytes?.let { Formatter.formatShortFileSize(context, it) } ?: "",
+                listOfNotNull(
+                    "In OpenVitals".takeIf { inOpenVitals },
+                    entry.approximateBytes?.let { Formatter.formatShortFileSize(context, it) },
+                ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
             )
         }

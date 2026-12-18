@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.bridge
 import android.app.Application
 import java.io.File
 import tech.mmarca.openvitals.bridge.maps.MapLibrary
+import tech.mmarca.openvitals.bridge.maps.MapRecords
 import tech.mmarca.openvitals.bridge.maps.MirrorClient
 import tech.mmarca.openvitals.bridge.maps.UrlConnectionMirrorTransport
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsReader
@@ -22,6 +23,9 @@ class BridgeApp : Application() {
 
     /** The maps waiting for OpenVitals. Also the folder the file provider serves (res/xml/map_files.xml). */
     val maps: MapLibrary by lazy { MapLibrary(File(filesDir, "maps")) }
+
+    /** What each OpenVitals build has taken from [maps], so a region it has is not downloaded again. */
+    val mapRecords: MapRecords by lazy { MapRecords(getSharedPreferences("map_records", MODE_PRIVATE)) }
 
     /** Built on first use. Its constructor reads neither the disk nor the Keystore. */
     internal val vertMatch: VertMatchConnection by lazy {

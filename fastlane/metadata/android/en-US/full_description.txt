@@ -2,7 +2,7 @@ OpenBridge reaches the internet for OpenVitals. OpenVitals is offline: it has no
 
 Maps for OpenVitals
 
-Pick a region, a country or a part of one, and OpenBridge downloads its map and the elevation tiles it covers, then hands them to OpenVitals. OpenVitals asks before importing them, draws your routes on the map and corrects their altitude with the tiles. A newer download of the same region replaces the old map.
+Pick a region, a country or a part of one, and OpenBridge downloads its map and the elevation tiles it covers, then hands them to OpenVitals. OpenVitals asks before importing them, draws your routes on the map and corrects their altitude with the tiles. OpenBridge remembers which maps OpenVitals has, offers a region again only when the mirror has a newer map, and never downloads an elevation tile OpenVitals already has. A newer download of the same region replaces the old map.
 
 The maps are Mapsforge maps from the mirror of Hochschule Esslingen; map data © OpenStreetMap contributors. The mirror sees which files your phone downloads.
 

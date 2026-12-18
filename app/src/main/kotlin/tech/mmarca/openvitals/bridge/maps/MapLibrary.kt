@@ -33,9 +33,17 @@ class MapLibrary(private val root: File) {
             }
             val map = files.firstOrNull { it.isFile && it.name == "${folder.name}.map" }
             val tiles = files.filter { it.isFile && it.name.endsWith(".hgt.zip") }.sortedBy { it.name }
-            if (map == null && tiles.isEmpty()) null else MapSet(folder.name, map, tiles)
+            if (map == null && tiles.isEmpty()) null else MapSet(folder.name, map, tiles, map?.let(::createdMillis))
         }
     }
+
+    /** Which of a region's files are still here: OpenVitals deletes each one it has taken. */
+    fun present(stem: String, tiles: Collection<String>): PresentFiles =
+        PresentFiles(map = mapFile(stem).isFile, tiles = tiles.filterTo(mutableSetOf()) { tileFile(stem, it).isFile })
+
+    /** The region's files by name, whether or not they are still here, to take back a grant on them. */
+    fun files(stem: String, withMap: Boolean, tiles: Collection<String>): MapSet =
+        MapSet(stem, mapFile(stem).takeIf { withMap }, tiles.map { tileFile(stem, it) }, createdMillis = null)
 
     /** A region whose download stopped part way, so the screen can offer to resume or remove it. */
     fun stopped(downloading: String? = null): List<String> =
@@ -48,6 +56,20 @@ class MapLibrary(private val root: File) {
         folder(stem).deleteRecursively()
     }
 
+    private fun createdMillis(file: File): Long? = runCatching {
+        val bytes = ByteArray(MapsforgeHeader.HeaderBytes)
+        val read = file.inputStream().use { input ->
+            var total = 0
+            while (total < bytes.size) {
+                val count = input.read(bytes, total, bytes.size - total)
+                if (count < 0) break
+                total += count
+            }
+            total
+        }
+        MapsforgeHeader.createdMillis(bytes.copyOf(read))
+    }.getOrNull()
+
     /** The space the folder's disk has left. */
     fun usableBytes(): Long {
         root.mkdirs()
@@ -55,9 +77,13 @@ class MapLibrary(private val root: File) {
     }
 }
 
-/** A region on the phone: its map, when OpenVitals has not taken it yet, and its elevation tiles. */
-data class MapSet(val stem: String, val map: File?, val tiles: List<File>) {
+/**
+ * A region on the phone: its map, when OpenVitals has not taken it yet, made at [createdMillis],
+ * and its elevation tiles.
+ */
+data class MapSet(val stem: String, val map: File?, val tiles: List<File>, val createdMillis: Long? = null) {
     val files: List<File> get() = listOfNotNull(map) + tiles
+    val tileNames: Set<String> get() = tiles.mapTo(mutableSetOf()) { it.name.removeSuffix(".hgt.zip") }
     val bytes: Long get() = files.sumOf { it.length() }
     val name: String get() = MapsforgeMirror.displayName(stem)
 }

@@ -99,6 +99,7 @@ class MirrorClientTest {
     fun `a map's info comes from its first bytes and the range's total`() {
         val header = ByteArray(MapsforgeHeader.HeaderBytes)
         "mapsforge binary OSM".toByteArray().copyInto(header)
+        java.nio.ByteBuffer.wrap(header).putLong(36, 1_796_370_068_286L)
         val mirror = FakeMirror {
             MirrorResponse(206, mapOf("Content-Range" to "bytes 0-59/2553519"), ByteArrayInputStream(header))
         }
@@ -108,5 +109,6 @@ class MirrorClientTest {
         assertThat(mirror.asked.single()).containsExactly("Range", "bytes=0-59")
         assertThat(info.sizeBytes).isEqualTo(2553519L)
         assertThat(info.box).isEqualTo(BoundingBox(0.0, 0.0, 0.0, 0.0))
+        assertThat(info.createdMillis).isEqualTo(1_796_370_068_286L)
     }
 }

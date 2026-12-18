@@ -48,9 +48,11 @@ object MapHandoff {
             .also { it.clipData = clip }
     }
 
-    /** OpenVitals said no: take the grants back. */
-    fun revoke(context: Context, target: OpenVitalsBuild, uris: List<Uri>) {
-        uris.forEach { context.revokeUriPermission(target.packageName, it, Grants) }
+    /** OpenVitals said no, or has taken the files: take the grants back. */
+    fun revoke(context: Context, target: OpenVitalsBuild, uris: List<Uri>) = revoke(context, target.packageName, uris)
+
+    fun revoke(context: Context, targetPackage: String, uris: List<Uri>) {
+        uris.forEach { context.revokeUriPermission(targetPackage, it, Grants) }
     }
 
     private fun authority(context: Context): String = "${context.packageName}.maps"

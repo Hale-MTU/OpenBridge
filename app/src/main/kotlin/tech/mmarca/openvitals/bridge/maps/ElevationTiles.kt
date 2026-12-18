@@ -19,11 +19,11 @@ data class BoundingBox(val minLat: Double, val minLon: Double, val maxLat: Doubl
 object MapsforgeHeader {
     const val HeaderBytes = 60
     private const val Magic = "mapsforge binary OSM"
+    private const val CreatedOffset = 36
     private const val BoxOffset = 44
 
     fun boundingBox(bytes: ByteArray): BoundingBox? {
-        if (bytes.size < HeaderBytes) return null
-        if (String(bytes, 0, Magic.length, Charsets.US_ASCII) != Magic) return null
+        if (!isMap(bytes)) return null
         val buffer = ByteBuffer.wrap(bytes, BoxOffset, 16).order(ByteOrder.BIG_ENDIAN)
         val box = BoundingBox(
             minLat = buffer.int / 1e6,
@@ -36,6 +36,15 @@ object MapsforgeHeader {
             box.minLat <= box.maxLat && box.minLon <= box.maxLon
         return box.takeIf { valid }
     }
+
+    /** When the map was made, in milliseconds since 1970: two builds of a region differ in it. */
+    fun createdMillis(bytes: ByteArray): Long? {
+        if (!isMap(bytes)) return null
+        return ByteBuffer.wrap(bytes, CreatedOffset, 8).order(ByteOrder.BIG_ENDIAN).long.takeIf { it > 0 }
+    }
+
+    private fun isMap(bytes: ByteArray): Boolean =
+        bytes.size >= HeaderBytes && String(bytes, 0, Magic.length, Charsets.US_ASCII) == Magic
 }
 
 /**

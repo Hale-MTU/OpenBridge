@@ -77,14 +77,14 @@ class MirrorClient(private val transport: MirrorTransport) {
             MapsforgeMirror.parseListing(String(bytes, Charsets.UTF_8), folder)
         }
 
-    /** The map's area and its exact size, from its first bytes. */
+    /** The map's area, its exact size and the day it was made, from its first bytes. */
     fun mapInfo(path: String): MapInfo =
         transport.get(MapsforgeMirror.mapsUrl(path), mapOf("Range" to "bytes=0-${MapsforgeHeader.HeaderBytes - 1}")).use { response ->
             if (response.status != 206 && response.status != 200) throw IOException("the mirror answered ${response.status}")
             val bytes = response.body.readUpTo(MapsforgeHeader.HeaderBytes)
             val total = response.header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
                 ?: response.header("Content-Length")?.toLongOrNull()?.takeIf { response.status == 200 }
-            MapInfo(sizeBytes = total, box = MapsforgeHeader.boundingBox(bytes))
+            MapInfo(sizeBytes = total, box = MapsforgeHeader.boundingBox(bytes), createdMillis = MapsforgeHeader.createdMillis(bytes))
         }
 
     fun download(
@@ -160,5 +160,5 @@ class MirrorClient(private val transport: MirrorTransport) {
     }
 }
 
-/** What [MirrorClient.mapInfo] learnt: [box] is null when the file is not a Mapsforge map. */
-data class MapInfo(val sizeBytes: Long?, val box: BoundingBox?)
+/** What [MirrorClient.mapInfo] learnt: [box] and [createdMillis] are null when the file is not a Mapsforge map. */
+data class MapInfo(val sizeBytes: Long?, val box: BoundingBox?, val createdMillis: Long? = null)

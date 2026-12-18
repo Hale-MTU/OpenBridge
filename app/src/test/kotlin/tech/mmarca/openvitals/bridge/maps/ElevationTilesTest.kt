@@ -22,10 +22,17 @@ class ElevationTilesTest {
     }
 
     @Test
-    fun `a file that is not a Mapsforge map has no area`() {
+    fun `a map's header gives the time it was made`() {
+        // 2026-12-04 07:41:08 UTC, the day the mirror lists for the file.
+        assertThat(MapsforgeHeader.createdMillis(andorraHeader)).isEqualTo(1_796_370_068_286L)
+    }
+
+    @Test
+    fun `a file that is not a Mapsforge map has no area and no date`() {
         val bytes = andorraHeader.copyOf().also { it[0] = 'x'.code.toByte() }
 
         assertThat(MapsforgeHeader.boundingBox(bytes)).isNull()
+        assertThat(MapsforgeHeader.createdMillis(bytes)).isNull()
         assertThat(MapsforgeHeader.boundingBox(andorraHeader.copyOf(40))).isNull()
     }
 
