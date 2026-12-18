@@ -49,4 +49,31 @@ class MapsforgeMirrorTest {
         assertThat(MapsforgeMirror.elevationUrl("S12W077"))
             .isEqualTo("https://ftp-stud.hs-esslingen.de/pub/Mirrors/download.mapsforge.org/maps/dem/dem3/S12/S12W077.hgt.zip")
     }
+
+    @Test
+    fun `a download's minutes are estimated at the mirror's usual speed`() {
+        assertThat(MapsforgeMirror.downloadMinutes(2_500_000L)).isEqualTo(1)
+        // Spain: 1.1 GB with its elevation tiles, about seven and a half minutes.
+        assertThat(MapsforgeMirror.downloadMinutes(1_300_000_000L)).isEqualTo(8)
+        assertThat(MapsforgeMirror.isLongDownload(116L shl 20)).isFalse()
+        assertThat(MapsforgeMirror.isLongDownload(1_300_000_000L)).isTrue()
+    }
+
+    @Test
+    fun `a map's regions are the folder of the same name beside it`() {
+        val europe = MapsforgeMirror.parseListing(listing, "europe/")
+        val germany = europe[1] as MirrorEntry.Map
+        val states = listOf(
+            MirrorEntry.Map("europe/germany/bremen.map", 20L shl 20),
+            MirrorEntry.Map("europe/germany/bayern.map", 600L shl 20),
+            MirrorEntry.Map("europe/germany/berlin.map", 40L shl 20),
+        )
+
+        val folder = MapsforgeMirror.regionsFolder(europe, germany)!!
+
+        assertThat(folder).isEqualTo(MirrorEntry.Folder("europe/germany/"))
+        assertThat(MapsforgeMirror.regionsFolder(europe, europe[0] as MirrorEntry.Map)).isNull()
+        assertThat(MapsforgeMirror.regions(folder, states)).isEqualTo(Regions(folder, count = 3, smallestBytes = 20L shl 20, largestBytes = 600L shl 20))
+        assertThat(MapsforgeMirror.regions(folder, emptyList())).isNull()
+    }
 }

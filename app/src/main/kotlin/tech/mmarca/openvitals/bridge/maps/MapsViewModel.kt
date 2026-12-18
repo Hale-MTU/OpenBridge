@@ -27,6 +27,8 @@ data class SelectedMap(
     val loading: Boolean = true,
     val error: String? = null,
     val withElevation: Boolean = true,
+    /** The regions of a large map, offered instead of the whole of it. */
+    val regions: Regions? = null,
 ) {
     val tiles: List<String> get() = info?.box?.let(ElevationTiles::tilesFor).orEmpty()
     val tooManyTiles: Boolean get() = tiles.size > ElevationTiles.MaxTiles
@@ -34,6 +36,13 @@ data class SelectedMap(
     /** The tiles a download fetches: those OpenVitals lacks, or all of them for a download [again]. */
     fun tilesToFetch(taken: TakenMaps, again: Boolean): List<String> =
         if (again) tiles else tiles.filterNot { it in taken.tiles }
+
+    /** About what the download weighs: the map, and the tiles it fetches with the switch as it is. */
+    fun downloadBytes(taken: TakenMaps, again: Boolean): Long? {
+        val map = info?.sizeBytes ?: entry.approximateBytes ?: return null
+        val tiles = if (withElevation && !tooManyTiles) tilesToFetch(taken, again).size else 0
+        return map + tiles * ElevationTiles.ApproximateTileBytes
+    }
 }
 
 /** The running or last download, from WorkManager. */
@@ -156,7 +165,18 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun select(map: MirrorEntry.Map) {
+        val folder = MapsforgeMirror.regionsFolder(_state.value.entries, map)
         _state.update { it.copy(selected = SelectedMap(map)) }
+        if (folder != null && map.approximateBytes?.let(MapsforgeMirror::isLongDownload) == true) {
+            viewModelScope.launch {
+                val regions = withContext(Dispatchers.IO) { runCatching { app.mirror.listing(folder.path) }.getOrNull() }
+                    ?.let { MapsforgeMirror.regions(folder, it) }
+                _state.update { state ->
+                    val selected = state.selected?.takeIf { it.entry == map } ?: return@update state
+                    state.copy(selected = selected.copy(regions = regions))
+                }
+            }
+        }
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) { runCatching { app.mirror.mapInfo(map.path) } }
             _state.update { state ->

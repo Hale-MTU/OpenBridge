@@ -19,6 +19,38 @@ object MapsforgeMirror {
     fun elevationUrl(tile: String): String = Base + ElevationRoot + ElevationTiles.path(tile)
 
     /**
+     * About what one connection gets from the mirror, in bytes a second, for an estimate before a
+     * download. Measured 2026-12-18 from Spain, on a line that took 14 MB/s from a server nearby:
+     * the mirror sent 3.9 MB/s to curl and 2.5 to 3.3 MB/s to OpenBridge.
+     */
+    const val TypicalBytesPerSecond = 3_000_000L
+
+    /** From this many minutes, the screen says a download takes a while and offers the map's regions. */
+    const val LongDownloadMinutes = 3
+
+    /** The whole minutes [bytes] take at [TypicalBytesPerSecond]; at least one. */
+    fun downloadMinutes(bytes: Long): Int {
+        val perMinute = TypicalBytesPerSecond * 60
+        return ((bytes + perMinute - 1) / perMinute).toInt().coerceAtLeast(1)
+    }
+
+    fun isLongDownload(bytes: Long): Boolean = downloadMinutes(bytes) >= LongDownloadMinutes
+
+    /** The folder of [map]'s regions in the same listing, as `spain/` beside `spain.map`, when there is one. */
+    fun regionsFolder(entries: List<MirrorEntry>, map: MirrorEntry.Map): MirrorEntry.Folder? {
+        val path = map.path.removeSuffix(".map") + "/"
+        return entries.firstOrNull { it is MirrorEntry.Folder && it.path == path } as MirrorEntry.Folder?
+    }
+
+    /** The maps in the listing of [folder], counted and by size, or null when it has none. */
+    fun regions(folder: MirrorEntry.Folder, entries: List<MirrorEntry>): Regions? {
+        val maps = entries.filterIsInstance<MirrorEntry.Map>()
+        val sizes = maps.mapNotNull { it.approximateBytes }
+        if (sizes.isEmpty()) return null
+        return Regions(folder, count = maps.size, smallestBytes = sizes.min(), largestBytes = sizes.max())
+    }
+
+    /**
      * The folders and `.map` files of one directory listing (Apache's index page): its rows,
      * in their order. The parent link, the sort links and any other file are left out.
      */
@@ -62,6 +94,9 @@ object MapsforgeMirror {
     )
     private val SizePattern = Regex("""(\d+(?:\.\d+)?)\s*([KMGT]?)""", RegexOption.IGNORE_CASE)
 }
+
+/** The maps a country is also split into, for someone who needs only part of it. */
+data class Regions(val folder: MirrorEntry.Folder, val count: Int, val smallestBytes: Long, val largestBytes: Long)
 
 /** A row of a mirror listing. [path] is relative to [MapsforgeMirror.MapsRoot]. */
 sealed interface MirrorEntry {

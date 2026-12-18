@@ -141,6 +141,7 @@ private fun DownloadCard(download: DownloadState, actions: MapsActions) {
                     } else {
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
+                    Text("It goes on if you leave OpenBridge.", style = MaterialTheme.typography.bodySmall)
                     OutlinedButton(onClick = actions.onCancelDownload) { Text("Cancel") }
                 }
                 download.error != null -> {
@@ -222,7 +223,12 @@ private fun SelectedCard(
                     val made = selected.info?.createdMillis?.let { ", made on ${day(it)}" }.orEmpty()
                     Text("Map: ${bytes?.let(::size) ?: "size unknown"}$made")
                     status?.let { StatusText(it, sending) }
-                    if (offered != null) ElevationChoice(selected, selected.tilesToFetch(taken, again), ::size, actions)
+                    if (offered != null) {
+                        ElevationChoice(selected, selected.tilesToFetch(taken, again), ::size, actions)
+                        selected.downloadBytes(taken, again)?.takeIf(MapsforgeMirror::isLongDownload)?.let { bytes ->
+                            LongDownloadNote(MapsforgeMirror.downloadMinutes(bytes), selected, ::size, actions)
+                        }
+                    }
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -256,6 +262,22 @@ private fun StatusText(status: RegionStatus, sending: Boolean) {
         }
     }
     Text(text, color = MaterialTheme.colorScheme.primary)
+}
+
+/** A large map is still offered whole; this says it takes a while, and where its smaller parts are. */
+@Composable
+private fun LongDownloadNote(minutes: Int, selected: SelectedMap, size: (Long) -> String, actions: MapsActions) {
+    Text(
+        "This takes about $minutes minutes at the speed the mirror usually sends, longer on a slow connection. " +
+            "The download goes on if you leave OpenBridge.",
+    )
+    selected.regions?.let { regions ->
+        Text(
+            "If you need only part of ${selected.entry.name}, its ${regions.count} regions are " +
+                "${size(regions.smallestBytes)} to ${size(regions.largestBytes)} each.",
+        )
+        TextButton(onClick = { actions.onOpen(regions.folder.path) }) { Text("Show its regions") }
+    }
 }
 
 private fun day(millis: Long): String = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(millis))

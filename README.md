@@ -25,7 +25,7 @@ OpenVitals draws routes on offline maps and corrects their altitude with elevati
 
 1. In OpenVitals, Settings, Activities, Offline maps, tap **Download with OpenBridge**, or on the bridge's first screen tap **Open maps**.
 2. Pick a region: a continent, then a country or a part of one. The bridge reads the first 60 bytes of the map, where a Mapsforge file keeps its area and the time it was made, to show its exact size, how many one-degree elevation tiles it covers, and whether OpenVitals already has it.
-3. Tap **Download**, with **Elevation tiles** on or off. A region of more than 400 tiles gets none: pick a smaller one.
+3. Tap **Download**, with **Elevation tiles** on or off. A region of more than 400 tiles gets none: pick a smaller one. A download of three minutes or more says how long it takes, at the 3 MB a second the mirror sends one connection (measured 2026-12-18: 3.9 MB/s to curl, 2.5 to 3.3 MB/s to the bridge, on a line that took 14 MB/s from a nearby server), and a country split into regions, as Spain is, offers them: its whole map stays one tap away.
 4. Tap **Send to OpenVitals**. OpenVitals asks, then imports the map and the tiles in the background.
 
 How it behaves:
