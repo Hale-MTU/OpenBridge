@@ -65,8 +65,14 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    /**
+     * OpenVitals' sharing settings are OpenVitals' own main screen, so they open in OpenVitals' task.
+     * Started in the bridge's task, they stayed on top of it, and the bridge's icon showed OpenVitals.
+     */
     private fun openSharingSettings(packageName: String?) {
-        val intent = Intent(OpenVitalsApi.ACTION_MANAGE_DATA_SHARING).apply { packageName?.let(::setPackage) }
+        val intent = Intent(OpenVitalsApi.ACTION_MANAGE_DATA_SHARING)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .apply { packageName?.let(::setPackage) }
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
