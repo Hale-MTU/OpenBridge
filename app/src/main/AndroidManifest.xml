@@ -140,6 +140,12 @@
                 android:resource="@xml/map_files" />
         </provider>
 
+        <!-- GPS assistance data for OpenWatch's watches, made from public data when it asks. -->
+        <provider
+            android:name=".satellites.SatelliteProvider"
+            android:authorities="${applicationId}.satellites"
+            android:exported="true" />
+
         <!-- WorkManager's foreground service, declared for the map download's data sync type. -->
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"

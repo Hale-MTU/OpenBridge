@@ -1,6 +1,6 @@
 # OpenBridge
 
-OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like OpenVitals, that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. It also works the other way: it [downloads maps](#maps-for-openvitals) for OpenVitals. The first online service is [VertMatch](#vertmatch), off for now: VertMatch has not approved the app yet.
+OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like OpenVitals, that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. It also works the other way: it [downloads maps](#maps-for-openvitals) for OpenVitals, and [satellite data](#satellite-data-for-openwatch) for OpenWatch's watches. The first online service is [VertMatch](#vertmatch), off for now: VertMatch has not approved the app yet.
 
 ## How it gets data
 
@@ -38,6 +38,19 @@ How it behaves:
 - **Updates:** a newer download of the same region replaces the map OpenVitals had.
 - **OpenVitals:** the hand-off needs OpenVitals 2.22.3 or later, or a nightly build.
 
+
+## Satellite data for OpenWatch
+
+A Huawei watch's GPS finds a position in seconds when the phone gives it the satellites' current orbits (broadcast ephemerides); Huawei Health downloads them from Huawei. OpenWatch has no internet permission, so it asks the bridge, which makes them from public data.
+
+1. On the bridge's first screen, turn on **Satellite data for watches**. It starts off.
+2. In OpenWatch, on the watch's panel, turn on **Satellite data for GPS**. From then on, when the watch asks, OpenWatch asks the bridge, and the watch is sent what the bridge makes.
+
+- **Where the data comes from:** the latest snapshot of the broadcast ephemerides of GPS, GLONASS, Galileo and BeiDou that [BKG](https://igs.bkg.bund.de/) (Germany's federal agency for cartography and geodesy) publishes every 15 minutes from the IGS stations (`root_ftp/NTRIP/BRDC/brdc_last.rnx.Z`), else its merged daily file. About 2 MB a download.
+- **What BKG sees:** which file the phone downloads, and a user agent naming OpenBridge, its version and this repository. Nothing else is sent.
+- **When:** only when OpenWatch asks, which a watch does as it connects, and at most every 15 minutes: a file made less than 15 minutes ago is given again. Off, the bridge downloads nothing.
+- **What the watch gets:** each healthy satellite's ephemeris nearest now as an RTCM 3.3 message (1019 GPS, 1020 GLONASS, 1042 BeiDou, 1046 Galileo), the file a Huawei watch asks for as `HW_AGNSS_RTCM_33`. The conversion is a port of [weinav-forge](https://github.com/oynqr/weinav-forge)'s public-data path (AGPL-3.0), and the file is checked before it is given: each message decodes, and each ephemeris is within its age of now (GPS two hours, GLONASS half an hour, BeiDou one and a half, Galileo four) and carries the right week. The predictions Huawei Health also sends are not made: they come from Huawei's own data.
+- **The hand-off:** a content provider (`<package>.satellites`, one call, `agnss`) that answers OpenWatch's own packages only, so no other app can have the phone download on its behalf. The data is public.
 ## VertMatch
 
 VertMatch is off in every build until VertMatch issues OpenBridge a client id ([Building with VertMatch](#building-with-vertmatch)). What follows is how it works once it is on.
@@ -86,6 +99,7 @@ Install OpenVitals before the bridge. Android may not offer a permission that an
 - `openvitals/OpenVitalsReader.kt`: finds the installed build and reads any table into rows.
 - `ui/`: the first screen and its ViewModel.
 - `maps/`: the mirror (its listings, a map's header, the elevation tiles of an area, resumable downloads), the download job, the maps waiting on the phone, the hand-off to OpenVitals, and the map screen.
+- `satellites/`: the broadcast ephemerides read (RINEX 3 and 4, `.Z` and `.gz`), made into RTCM 3 and checked fresh (`Agnss`, a port of weinav-forge's public-data path), the download and its 15-minute reuse, the provider OpenWatch calls, and the switch on the first screen.
 - `vertmatch/` (in `app`): the VertMatch screen, the connection (sign-in, send, delete, summary) and the encrypted token store.
 - `vertmatch/` (the `:vertmatch` module): the partner API client, plain Kotlin/JVM. It began as [OpenVitals pull request 360](https://github.com/Hale-MTU/OpenVitals/pull/360) by Juhani Lehtimäki.
 

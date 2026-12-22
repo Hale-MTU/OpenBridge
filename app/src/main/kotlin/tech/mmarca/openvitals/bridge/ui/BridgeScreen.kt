@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsGroup
 import tech.mmarca.openvitals.bridge.openvitals.ReadResult
+import tech.mmarca.openvitals.bridge.satellites.SatellitesCard
 
 /** What the screen can ask its host to do. */
 class BridgeActions(
@@ -46,6 +47,7 @@ fun BridgeScreen(state: BridgeUiState, actions: BridgeActions) {
     ) {
         item { Header(state, actions) }
         item { ServicesCard(actions) }
+        item { SatellitesCard() }
         if (state.build != null) {
             items(state.groups, key = { it.group.name }) { group -> GroupCard(group, actions) }
         }
