@@ -5,6 +5,10 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 
 ## Unreleased
 
+- **Satellite data for OpenWatch:** with "Satellite data for watches" on, when a Huawei watch asks
+  OpenWatch for satellite data, OpenBridge downloads the latest public broadcast ephemerides (at
+  most once every 15 minutes) and turns them into the file the watch takes, so its GPS finds a
+  position sooner. Only OpenWatch can read it. Off by default.
 ## 0.2.0 - 2026-12-18
 
 - **Maps for OpenVitals:** pick a region, and OpenBridge downloads its Mapsforge map and the
