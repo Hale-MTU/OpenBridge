@@ -1,7 +1,9 @@
 package tech.mmarca.openvitals.bridge.vertmatch
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,10 +21,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import java.time.Duration
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
 import tech.mmarca.openvitals.bridge.vertmatch.api.VertMatchSummary
 
@@ -56,8 +61,8 @@ internal fun VertMatchScreen(
     ) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = actions.onBack) { Text("Back") }
-                Text("VertMatch", style = MaterialTheme.typography.headlineSmall)
+                TextButton(onClick = actions.onBack) { Text(stringResource(R.string.action_back)) }
+                Text(stringResource(R.string.vertmatch_name), style = MaterialTheme.typography.headlineSmall)
                 if (connection.busy || workouts.loading) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
             }
         }
@@ -77,17 +82,10 @@ internal fun VertMatchScreen(
 
 @Composable
 private fun AboutCard() {
-    Section("What this does") {
+    Section(R.string.vertmatch_about) {
+        Text(stringResource(R.string.vertmatch_about_body))
         Text(
-            "Send a workout from OpenVitals to your VertMatch training, and see your VertMatch training summary " +
-                "here. Deleting a sent workout in OpenVitals deletes it on VertMatch too, the next time you open " +
-                "this screen.",
-        )
-        Text(
-            "Sent to VertMatch: the workout you choose, as a FIT file with its time, heart rate, speed, cadence " +
-                "and, if you allow workout routes, its route. Received from VertMatch: your goal race and your " +
-                "training load for the last seven days. Nothing else is sent, and nothing is sent until you tap " +
-                "Send. Disconnecting deletes the sign-in from this phone.",
+            stringResource(R.string.vertmatch_about_privacy),
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
@@ -95,14 +93,18 @@ private fun AboutCard() {
 
 @Composable
 private fun ConnectionCard(state: VertMatchUiState, actions: VertMatchActions) {
-    Section("Connection") {
-        Text(statusText(state.status))
-        state.message?.let { Text(it) }
+    Section(R.string.vertmatch_connection) {
+        Text(stringResource(statusText(state.status)))
+        state.message?.let { Text(stringResource(it)) }
         when (state.status) {
             VertMatchStatus.Connected ->
-                OutlinedButton(onClick = actions.onDisconnect, enabled = !state.busy) { Text("Disconnect VertMatch") }
+                OutlinedButton(onClick = actions.onDisconnect, enabled = !state.busy) {
+                    Text(stringResource(R.string.vertmatch_disconnect))
+                }
             VertMatchStatus.Disconnected, VertMatchStatus.AppStopped ->
-                Button(onClick = actions.onConnect, enabled = !state.busy) { Text("Connect VertMatch") }
+                Button(onClick = actions.onConnect, enabled = !state.busy) {
+                    Text(stringResource(R.string.vertmatch_connect))
+                }
             VertMatchStatus.NotConfigured -> Unit
         }
     }
@@ -110,33 +112,41 @@ private fun ConnectionCard(state: VertMatchUiState, actions: VertMatchActions) {
 
 @Composable
 private fun SummaryCard(summary: VertMatchSummary?, busy: Boolean, onReload: () -> Unit) {
-    Section("Training summary") {
+    Section(R.string.vertmatch_summary) {
         if (summary == null) {
-            Text("No summary loaded yet.")
+            Text(stringResource(R.string.vertmatch_summary_none))
         } else {
             val race = summary.targetRace
             Text(
-                if (race?.name != null) "Goal race: ${race.name}, ${race.date.orEmpty()}" else "No goal race set on VertMatch.",
+                if (race?.name != null) {
+                    stringResource(R.string.vertmatch_goal_race, race.name.orEmpty(), race.date.orEmpty())
+                } else {
+                    stringResource(R.string.vertmatch_no_goal_race)
+                },
             )
             val week = summary.week
             Text(
                 if (week == null) {
-                    "Training load is part of VertMatch Premium."
+                    stringResource(R.string.vertmatch_load_premium)
                 } else {
-                    "Last 7 days: load ${week.load.formatted(0)}, fitness ${week.ctl.formatted(1)}, " +
-                        "fatigue ${week.atl.formatted(1)}"
+                    stringResource(
+                        R.string.vertmatch_load,
+                        week.load.formatted(0),
+                        week.ctl.formatted(1),
+                        week.atl.formatted(1),
+                    )
                 },
             )
         }
-        OutlinedButton(onClick = onReload, enabled = !busy) { Text("Reload summary") }
+        OutlinedButton(onClick = onReload, enabled = !busy) { Text(stringResource(R.string.vertmatch_summary_reload)) }
     }
 }
 
 @Composable
 private fun WorkoutsHeader(state: VertMatchWorkoutsState, actions: VertMatchActions) {
-    Section("Workouts") {
+    Section(R.string.group_workouts) {
         if (state.build == null) {
-            Text("No OpenVitals that shares data is installed.")
+            Text(stringResource(R.string.vertmatch_no_openvitals))
             return@Section
         }
         if (state.builds.size > 1) {
@@ -151,17 +161,17 @@ private fun WorkoutsHeader(state: VertMatchWorkoutsState, actions: VertMatchActi
             }
         }
         if (!state.workoutsGranted) {
-            Text("OpenBridge may not read your workouts from OpenVitals yet.")
-            Button(onClick = actions.onAskWorkouts) { Text("Allow workouts") }
+            Text(stringResource(R.string.vertmatch_workouts_not_allowed))
+            Button(onClick = actions.onAskWorkouts) { Text(stringResource(R.string.vertmatch_allow_workouts)) }
             return@Section
         }
         if (!state.routesGranted) {
-            Text("Workouts are sent without their route. Allow workout routes to send the route too.")
-            OutlinedButton(onClick = actions.onAskRoutes) { Text("Allow workout routes") }
+            Text(stringResource(R.string.vertmatch_routes_not_allowed))
+            OutlinedButton(onClick = actions.onAskRoutes) { Text(stringResource(R.string.vertmatch_allow_routes)) }
         }
-        problemText(state.problem)?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        problemText(state.problem)?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
         if (state.workouts.isEmpty() && !state.loading && state.problem == null) {
-            Text("No workouts in the last 30 days.")
+            Text(stringResource(R.string.vertmatch_no_workouts))
         }
     }
 }
@@ -177,40 +187,39 @@ private fun WorkoutCard(workout: WorkoutRow, state: VertMatchUiState, confirmNoD
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(workout.title ?: workout.type.replace('_', ' '), style = MaterialTheme.typography.titleMedium)
             Text(
-                "${formatter.format(workout.start.atZone(ZoneId.systemDefault()))} · " +
-                    "${java.time.Duration.between(workout.start, workout.end).toMinutes()} min",
+                stringResource(
+                    R.string.vertmatch_workout_time,
+                    formatter.format(workout.start.atZone(ZoneId.systemDefault())),
+                    Duration.between(workout.start, workout.end).toMinutes(),
+                ),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             when {
-                externalId == null -> Text("This workout cannot be sent.")
-                deletedThere -> Text(VertMatchConnection.Messages.KNOWN)
-                !connected -> Text("Connect VertMatch to send this workout.")
+                externalId == null -> Text(stringResource(R.string.vertmatch_cannot_send))
+                deletedThere -> Text(stringResource(R.string.vertmatch_known))
+                !connected -> Text(stringResource(R.string.vertmatch_connect_first))
                 confirmNoDistance -> {
-                    Text(
-                        "This workout has no distance, so VertMatch cannot match it with a copy it may already have " +
-                            "from Health Connect. If the VertMatch app also reads Health Connect, the workout can " +
-                            "show up there twice.",
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.vertmatch_no_distance))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = { actions.onSendAnyway(workout.sessionId) }, enabled = !state.busy) {
-                            Text("Send anyway")
+                            Text(stringResource(R.string.vertmatch_send_anyway))
                         }
-                        TextButton(onClick = actions.onCancelSend) { Text("Cancel") }
+                        TextButton(onClick = actions.onCancelSend) { Text(stringResource(R.string.action_cancel)) }
                     }
                 }
                 sent -> {
-                    Text("This workout is on VertMatch. Deleting it in OpenVitals deletes it there too.")
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.vertmatch_workout_sent))
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedButton(onClick = { actions.onSend(workout.sessionId) }, enabled = !state.busy) {
-                            Text("Send again")
+                            Text(stringResource(R.string.vertmatch_send_again))
                         }
                         TextButton(onClick = { actions.onRemove(workout.sessionId) }, enabled = !state.busy) {
-                            Text("Remove from VertMatch")
+                            Text(stringResource(R.string.vertmatch_remove))
                         }
                     }
                 }
                 else -> Button(onClick = { actions.onSend(workout.sessionId) }, enabled = !state.busy) {
-                    Text("Send to VertMatch")
+                    Text(stringResource(R.string.vertmatch_send))
                 }
             }
         }
@@ -218,32 +227,33 @@ private fun WorkoutCard(workout: WorkoutRow, state: VertMatchUiState, confirmNoD
 }
 
 @Composable
-private fun Section(title: String, content: @Composable () -> Unit) {
+private fun Section(@StringRes title: Int, content: @Composable () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
             content()
         }
     }
 }
 
-internal fun statusText(status: VertMatchStatus): String = when (status) {
-    VertMatchStatus.NotConfigured -> "This build of OpenBridge is not set up for VertMatch."
-    VertMatchStatus.Disconnected -> "Not connected."
-    VertMatchStatus.Connected -> "Connected. Workouts are only sent when you tap Send on one."
-    VertMatchStatus.AppStopped ->
-        "VertMatch has switched off access for OpenBridge. Nothing is sent until it is switched on again."
+@StringRes
+internal fun statusText(status: VertMatchStatus): Int = when (status) {
+    VertMatchStatus.NotConfigured -> R.string.vertmatch_status_not_configured
+    VertMatchStatus.Disconnected -> R.string.vertmatch_status_disconnected
+    VertMatchStatus.Connected -> R.string.vertmatch_status_connected
+    VertMatchStatus.AppStopped -> R.string.vertmatch_status_stopped
 }
 
 /** Why the workouts list may be missing rows, in words. Null when it was read whole. */
-private fun problemText(problem: String?): String? = when (problem) {
+@StringRes
+private fun problemText(problem: String?): Int? = when (problem) {
     null -> null
-    "sharing_off" -> VertMatchConnection.Messages.SHARING_OFF
-    "background_read_missing" -> VertMatchConnection.Messages.BACKGROUND_READ_MISSING
-    "rate_limited" -> VertMatchConnection.Messages.OPENVITALS_BUSY
-    "denied" -> VertMatchConnection.Messages.NOT_ALLOWED
-    "unavailable" -> "This OpenVitals does not share data."
-    else -> "OpenVitals could not read every workout. Some may be missing."
+    "sharing_off" -> R.string.bridge_sharing_off
+    "background_read_missing" -> R.string.vertmatch_background_read_missing
+    "rate_limited" -> R.string.vertmatch_openvitals_busy
+    "denied" -> R.string.vertmatch_not_allowed
+    "unavailable" -> R.string.vertmatch_not_shared
+    else -> R.string.vertmatch_some_missing
 }
 
 /** A dash, never a zero, for a value VertMatch left out: its document says null is "not available". */

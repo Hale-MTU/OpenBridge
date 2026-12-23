@@ -1,4 +1,235 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OpenBridge</string>
+    <string name="app_name" translatable="false">OpenBridge</string>
+
+    <!-- Buttons used on more than one screen -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_ok">OK</string>
+    <string name="action_try_again">Try again</string>
+
+    <!-- OpenVitals' data groups, named as in its own "Share with other apps" settings -->
+    <string name="group_activity">Activity</string>
+    <string name="group_workouts">Workouts</string>
+    <string name="group_routes">Workout routes</string>
+    <string name="group_sleep">Sleep</string>
+    <string name="group_heart">Heart</string>
+    <string name="group_vitals">Vitals</string>
+    <string name="group_body">Body</string>
+    <string name="group_nutrition">Nutrition</string>
+    <string name="group_recovery">Recovery</string>
+    <string name="group_cycle">Cycle</string>
+    <string name="group_sexual_activity">Sexual activity</string>
+
+    <!-- First screen -->
+    <string name="bridge_no_openvitals">No OpenVitals with the data sharing API is installed. Install or update OpenVitals, then come back.</string>
+    <!-- %1$s: the app's package name -->
+    <string name="bridge_reading_from">Reading from %1$s</string>
+    <!-- %1$s: the API's status, such as ok or sharing_off. %2$s: the API version -->
+    <string name="bridge_sharing_status">Sharing status: %1$s · API version %2$s</string>
+    <string name="bridge_sharing_off">Sharing is off in OpenVitals. Turn it on there first.</string>
+    <string name="bridge_ask_all">Ask for all groups</string>
+    <string name="bridge_read_all">Read everything</string>
+    <string name="bridge_open_sharing_settings">Open OpenVitals sharing settings</string>
+    <string name="bridge_no_sharing_settings">This OpenVitals has no sharing settings.</string>
+    <string name="bridge_services">Services</string>
+    <string name="bridge_maps_body">Maps for OpenVitals: download the map of a region and its elevation tiles, and hand them to OpenVitals.</string>
+    <string name="bridge_open_maps">Open maps</string>
+    <string name="bridge_vertmatch_body">VertMatch: send a workout to your training, and see your training summary.</string>
+    <string name="bridge_open_vertmatch">Open VertMatch</string>
+    <!-- Whether the user allowed a data group -->
+    <string name="group_allowed">allowed</string>
+    <string name="group_not_allowed">not allowed</string>
+    <!-- Buttons of a data group: ask Android for its permission, and read its data -->
+    <string name="group_ask">Ask</string>
+    <string name="group_read">Read</string>
+    <!-- The tables of a data group -->
+    <string name="table_daily">Daily values</string>
+    <string name="table_samples">Samples</string>
+    <string name="table_sessions">Sessions</string>
+    <!-- %1$s: the workout's id -->
+    <string name="table_route">Route %1$s</string>
+    <!-- %1$d: rows. %2$s: the table. %3$s: the API's status, such as ok -->
+    <plurals name="read_rows">
+        <item quantity="one">%2$s: %1$d row, %3$s</item>
+        <item quantity="other">%2$s: %1$d rows, %3$s</item>
+    </plurals>
+    <!-- %1$s: the line above. %2$s: a date -->
+    <string name="read_history">%1$s, history from %2$s</string>
+    <string name="read_no_status">no status</string>
+    <!-- %1$s: the reason, in English -->
+    <string name="read_denied">denied (%1$s)</string>
+    <string name="read_failed">failed (%1$s)</string>
+    <string name="read_unavailable">unavailable</string>
+
+    <!-- Satellite data for watches. OpenWatch names these two switches in its own texts. -->
+    <string name="satellites_title">Satellite data for watches</string>
+    <string name="satellites_body">When a Huawei watch connected to OpenWatch asks for GPS assistance data, OpenWatch asks here, and the bridge downloads the latest public broadcast ephemerides from BKG, Germany\'s federal agency for cartography and geodesy (igs.bkg.bund.de), and makes them into the file the watch takes. Nothing is sent but the download request. A file is made at most every 15 minutes, about 2 MB each. Each satellite in it is checked against its broadcast before: one out of place is left out, and with several out of place the watch gets no file.</string>
+    <string name="satellites_none_made">No file made yet: one is made when OpenWatch asks.</string>
+    <!-- %1$d: bytes. %2$s: date and time -->
+    <plurals name="satellites_made">
+        <item quantity="one">Last file made %2$s, %1$d byte.</item>
+        <item quantity="other">Last file made %2$s, %1$d bytes.</item>
+    </plurals>
+    <!-- %1$s: the reason, in English -->
+    <string name="satellites_failed">Last try failed: %1$s</string>
+    <string name="predicted_title">Predicted orbits from Huawei</string>
+    <string name="predicted_body">Huawei watches also ask for the satellites\' predicted orbits for the coming days; without them, a watch\'s Update can end in \"timed out\". With this on, the bridge downloads the file Huawei Health makes them from (HiEE.dat, about 460 KB, at most once a day) from Huawei\'s servers, without an account, and converts it as Huawei Health does. Huawei sees your phone\'s IP address and that the file was downloaded. Each set is checked against the broadcast orbits before a watch gets it, as wrong data has damaged watches: a satellite out of place is left out, and with several out of place the set is refused.</string>
+    <string name="predicted_none_made">No set made yet: one is made when OpenWatch asks.</string>
+    <!-- %1$d: bytes. %2$s: date and time. %3$s: the version of Huawei's file -->
+    <plurals name="predicted_made">
+        <item quantity="one">Last set made %2$s from Huawei\'s file %3$s, %1$d byte.</item>
+        <item quantity="other">Last set made %2$s from Huawei\'s file %3$s, %1$d bytes.</item>
+    </plurals>
+
+    <!-- Maps for OpenVitals -->
+    <string name="maps_title">Maps for OpenVitals</string>
+    <string name="maps_intro">Download the map of a region, with the elevation tiles it covers, and hand it to OpenVitals. OpenVitals has no internet access, so it cannot download them itself.</string>
+    <string name="maps_no_target">No OpenVitals on this phone takes maps yet. You can still download; install or update OpenVitals to hand them over.</string>
+    <string name="maps_no_target_to_send">No OpenVitals on this phone takes maps yet. Install or update OpenVitals.</string>
+    <string name="maps_target_too_old">This OpenVitals cannot take maps yet. Update OpenVitals.</string>
+    <!-- %1$s: a region's name, such as Spain -->
+    <string name="maps_downloading">Downloading %1$s</string>
+    <string name="maps_download_goes_on">It goes on if you leave OpenBridge.</string>
+    <string name="maps_not_downloaded">%1$s did not download</string>
+    <string name="maps_downloaded">%1$s is downloaded</string>
+    <!-- The map's one-degree cells without an elevation tile -->
+    <plurals name="maps_sea_cells">
+        <item quantity="one">%1$d of its cells is open sea, which has no elevation tile.</item>
+        <item quantity="other">%1$d of its cells are open sea, which has no elevation tile.</item>
+    </plurals>
+    <!-- %1$s: a file size -->
+    <string name="maps_map_size">Map: %1$s</string>
+    <!-- %1$s: a file size. %2$s: a date -->
+    <string name="maps_map_size_made">Map: %1$s, made on %2$s</string>
+    <string name="maps_size_unknown">size unknown</string>
+    <!-- %1$d: how many tiles. %2$s: a file size -->
+    <string name="maps_tiles_size">Elevation tiles: %1$d, %2$s</string>
+    <string name="maps_send">Send to OpenVitals</string>
+    <string name="maps_sent">Sent to OpenVitals. It imports the files in the background and removes each from here once it has it.</string>
+    <string name="maps_stopped">The download stopped part way. Download the region again to finish it.</string>
+    <string name="maps_download">Download</string>
+    <string name="maps_update">Update</string>
+    <string name="maps_download_again">Download again</string>
+    <string name="maps_other_download">Another download is running. Wait for it, or cancel it.</string>
+    <string name="maps_status_sending">It is on its way to OpenVitals.</string>
+    <!-- %1$s: a date -->
+    <string name="maps_status_here_older">The copy waiting above is older, made on %1$s.</string>
+    <string name="maps_status_here">It is downloaded and waits above to go to OpenVitals.</string>
+    <!-- %1$s: a date -->
+    <string name="maps_status_taken_older">OpenVitals has an older copy, made on %1$s.</string>
+    <string name="maps_status_taken">OpenVitals already has this map. Download it again only if you removed it from OpenVitals.</string>
+    <plurals name="maps_long_download">
+        <item quantity="one">This takes about %1$d minute at the speed the mirror usually sends, longer on a slow connection. The download goes on if you leave OpenBridge.</item>
+        <item quantity="other">This takes about %1$d minutes at the speed the mirror usually sends, longer on a slow connection. The download goes on if you leave OpenBridge.</item>
+    </plurals>
+    <!-- %1$d: how many regions. %2$s: the map's name. %3$s and %4$s: the smallest and the largest file size -->
+    <plurals name="maps_smaller_regions">
+        <item quantity="one">If you need only part of %2$s, it has %1$d region, of %3$s to %4$s.</item>
+        <item quantity="other">If you need only part of %2$s, its %1$d regions are %3$s to %4$s each.</item>
+    </plurals>
+    <string name="maps_show_regions">Show its regions</string>
+    <string name="maps_no_area">This file does not say which area it covers, so no elevation tiles go with it.</string>
+    <!-- %1$d: the tiles it covers. %2$d: the most a download takes -->
+    <plurals name="maps_too_many_tiles">
+        <item quantity="one">The region covers %1$d elevation tile, more than %2$d. Pick a smaller region for its elevation tiles.</item>
+        <item quantity="other">The region covers %1$d elevation tiles, more than %2$d. Pick a smaller region for its elevation tiles.</item>
+    </plurals>
+    <plurals name="maps_tiles_taken">
+        <item quantity="one">OpenVitals already has its %1$d elevation tile.</item>
+        <item quantity="other">OpenVitals already has all %1$d of its elevation tiles.</item>
+    </plurals>
+    <string name="maps_tiles">Elevation tiles</string>
+    <!-- Under "Elevation tiles". %1$d: how many. %2$s: a file size -->
+    <string name="maps_tiles_choice">%1$d, about %2$s. OpenVitals corrects a recorded route\'s altitude with them.</string>
+    <!-- The same, with %3$d tiles OpenVitals already has -->
+    <string name="maps_tiles_choice_some_taken">%1$d, about %2$s. OpenVitals already has another %3$d. OpenVitals corrects a recorded route\'s altitude with them.</string>
+    <string name="maps_regions">Regions</string>
+    <!-- To the folder above -->
+    <string name="maps_up">Up</string>
+    <!-- Beside a map OpenVitals has -->
+    <string name="maps_in_openvitals">In OpenVitals</string>
+    <string name="maps_attribution">Maps: Mapsforge, from the mirror of Hochschule Esslingen. Map data © OpenStreetMap contributors (ODbL). Elevation tiles: viewfinderpanoramas.org, mostly from SRTM. The mirror sees which files this phone downloads.</string>
+    <!-- Notification channel -->
+    <string name="maps_channel">Map downloads</string>
+    <!-- How far a download is -->
+    <string name="maps_progress_starting">Starting</string>
+    <!-- %1$s and %2$s: file sizes -->
+    <string name="maps_progress_map">Map: %1$s of %2$s</string>
+    <string name="maps_progress_tiles">Elevation tiles: %1$d of %2$d</string>
+    <!-- %1$s: the reason, in English, or "no connection" -->
+    <string name="maps_error_list">The list of maps did not load: %1$s.</string>
+    <string name="maps_error_details">The map\'s details did not load: %1$s.</string>
+    <string name="maps_error_download">The download failed: %1$s.</string>
+    <string name="maps_error_no_connection">no connection</string>
+    <string name="maps_error_nothing">Nothing to download.</string>
+    <!-- %1$s: a file size -->
+    <string name="maps_error_space">Not enough free space: the map needs %1$s.</string>
+    <string name="maps_error_gone">The mirror no longer has this map.</string>
+    <string name="maps_error_stopped">Stopped.</string>
+
+    <!-- VertMatch, a training service for runners. Off until VertMatch approves the app. -->
+    <string name="vertmatch_name" translatable="false">VertMatch</string>
+    <string name="vertmatch_about">What this does</string>
+    <string name="vertmatch_about_body">Send a workout from OpenVitals to your VertMatch training, and see your VertMatch training summary here. Deleting a sent workout in OpenVitals deletes it on VertMatch too, the next time you open this screen.</string>
+    <string name="vertmatch_about_privacy">Sent to VertMatch: the workout you choose, as a FIT file with its time, heart rate, speed, cadence and, if you allow workout routes, its route. Received from VertMatch: your goal race and your training load for the last seven days. Nothing else is sent, and nothing is sent until you tap Send. Disconnecting deletes the sign-in from this phone.</string>
+    <string name="vertmatch_connection">Connection</string>
+    <string name="vertmatch_connect">Connect VertMatch</string>
+    <string name="vertmatch_disconnect">Disconnect VertMatch</string>
+    <string name="vertmatch_status_not_configured">This build of OpenBridge is not set up for VertMatch.</string>
+    <string name="vertmatch_status_disconnected">Not connected.</string>
+    <string name="vertmatch_status_connected">Connected. Workouts are only sent when you tap Send on one.</string>
+    <string name="vertmatch_status_stopped">VertMatch has switched off access for OpenBridge. Nothing is sent until it is switched on again.</string>
+    <string name="vertmatch_summary">Training summary</string>
+    <string name="vertmatch_summary_none">No summary loaded yet.</string>
+    <string name="vertmatch_summary_reload">Reload summary</string>
+    <!-- %1$s: the race's name. %2$s: its date -->
+    <string name="vertmatch_goal_race">Goal race: %1$s, %2$s</string>
+    <string name="vertmatch_no_goal_race">No goal race set on VertMatch.</string>
+    <!-- Three numbers, or a dash for one VertMatch does not have -->
+    <string name="vertmatch_load">Last 7 days: load %1$s, fitness %2$s, fatigue %3$s</string>
+    <string name="vertmatch_load_premium">Training load is part of VertMatch Premium.</string>
+    <string name="vertmatch_no_openvitals">No OpenVitals that shares data is installed.</string>
+    <string name="vertmatch_workouts_not_allowed">OpenBridge may not read your workouts from OpenVitals yet.</string>
+    <string name="vertmatch_allow_workouts">Allow workouts</string>
+    <string name="vertmatch_routes_not_allowed">Workouts are sent without their route. Allow workout routes to send the route too.</string>
+    <string name="vertmatch_allow_routes">Allow workout routes</string>
+    <string name="vertmatch_no_workouts">No workouts in the last 30 days.</string>
+    <!-- %1$s: date and time. %2$d: minutes, shortened -->
+    <string name="vertmatch_workout_time">%1$s · %2$d min</string>
+    <string name="vertmatch_connect_first">Connect VertMatch to send this workout.</string>
+    <string name="vertmatch_no_distance">This workout has no distance, so VertMatch cannot match it with a copy it may already have from Health Connect. If the VertMatch app also reads Health Connect, the workout can show up there twice.</string>
+    <string name="vertmatch_send">Send to VertMatch</string>
+    <string name="vertmatch_send_anyway">Send anyway</string>
+    <string name="vertmatch_send_again">Send again</string>
+    <string name="vertmatch_remove">Remove from VertMatch</string>
+    <string name="vertmatch_workout_sent">This workout is on VertMatch. Deleting it in OpenVitals deletes it there too.</string>
+    <string name="vertmatch_not_shared">This OpenVitals does not share data.</string>
+    <string name="vertmatch_some_missing">OpenVitals could not read every workout. Some may be missing.</string>
+    <!-- How the last action went -->
+    <string name="vertmatch_connected">VertMatch is connected.</string>
+    <string name="vertmatch_declined">VertMatch was not connected.</string>
+    <string name="vertmatch_disconnected">VertMatch is disconnected.</string>
+    <string name="vertmatch_sent">Sent to VertMatch.</string>
+    <string name="vertmatch_known">You deleted this workout on VertMatch, so it is not sent again.</string>
+    <string name="vertmatch_duplicate">VertMatch already has this workout from another app.</string>
+    <string name="vertmatch_removed">Removed from VertMatch.</string>
+    <string name="vertmatch_remove_later">VertMatch could not be reached. The workout is removed there on the next try.</string>
+    <string name="vertmatch_cannot_send">This workout cannot be sent.</string>
+    <string name="vertmatch_no_duration">VertMatch needs a workout with a duration.</string>
+    <string name="vertmatch_refused">VertMatch did not accept this workout.</string>
+    <string name="vertmatch_sign_in_again">Connect VertMatch again to continue.</string>
+    <string name="vertmatch_account_deleted">Your VertMatch account was deleted, so the connection was removed.</string>
+    <string name="vertmatch_account_suspended">Your VertMatch account is suspended.</string>
+    <string name="vertmatch_app_stopped">VertMatch has switched off access for OpenBridge.</string>
+    <string name="vertmatch_try_later">VertMatch could not be reached. Try again later.</string>
+    <string name="vertmatch_not_allowed">Allow OpenBridge to read workouts from OpenVitals first.</string>
+    <string name="vertmatch_background_read_missing">OpenVitals may not read Health Connect while it is closed. Allow background reads in its sharing settings.</string>
+    <string name="vertmatch_openvitals_busy">Health Connect is asking OpenVitals to slow down. Try again in a few minutes.</string>
+    <string name="vertmatch_workout_gone">OpenVitals no longer has this workout.</string>
+    <string name="vertmatch_too_large">This workout\'s file is larger than VertMatch accepts.</string>
+    <string name="vertmatch_openvitals_failed">OpenVitals could not write this workout\'s file. Try again.</string>
+    <string name="vertmatch_openvitals_too_old">This OpenVitals cannot share a workout as a file. Update OpenVitals.</string>
 </resources>
