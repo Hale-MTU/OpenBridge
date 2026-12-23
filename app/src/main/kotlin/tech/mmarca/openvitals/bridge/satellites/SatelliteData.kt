@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-/** The satellite data last made: when, how big, and the notes of systems left short; or why the last try failed. */
+/** The satellite data last made: when, how big, and the notes of what was checked and what was left out; or why the last try failed. */
 data class SatelliteStatus(
     val enabled: Boolean = false,
     val madeAt: Instant? = null,
@@ -35,8 +35,9 @@ sealed interface SatelliteResult {
  * A watch's GPS assistance data, made from public broadcast ephemerides when a watch's app asks
  * for it ([SatelliteProvider]) and switched on here: the latest snapshot BKG (Germany's federal
  * agency for cartography and geodesy) publishes from the IGS stations every 15 minutes, else
- * today's merged daily file, made into RTCM 3 ([Agnss]) and checked fresh before it is given. A
- * file less than [REUSE] old is given again without a download. Nothing is sent but the requests.
+ * today's merged daily file, made into RTCM 3 ([Agnss]) and checked, its age and where it puts
+ * each satellite ([CurrentOrbitsCheck]), before it is given. A file less than [REUSE] old is given
+ * again without a download. Nothing is sent but the requests.
  */
 class SatelliteData internal constructor(
     private val prefs: SharedPreferences,
@@ -69,8 +70,10 @@ class SatelliteData internal constructor(
         val at = now()
         kept(at)?.let { return it }
         return try {
-            val (agnss, notes) = Agnss.build(broadcast(at), at)
+            val broadcast = broadcast(at)
+            val (agnss, short) = Agnss.build(broadcast, at)
             Agnss.validateFresh(agnss, at)
+            val notes = CurrentOrbitsCheck.check(agnss, broadcast, at) + short
             folder.mkdirs()
             file.writeBytes(agnss)
             prefs.edit {

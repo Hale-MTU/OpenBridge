@@ -13,7 +13,8 @@ import kotlin.math.floor
  * Galileo, each healthy satellite's ephemeris nearest now as an RTCM 3 message (1019, 1020, 1042,
  * 1046), and the GPS ionosphere (4056) where the files give it. The file a Huawei watch asks for as
  * HW_AGNSS_RTCM_33. Ported from weinav-forge's public-data path (AGPL-3.0), which matches the files
- * Huawei Health makes; checked for freshness before it is used ([validateFresh]).
+ * Huawei Health makes; checked for freshness ([validateFresh]) and, satellite by satellite, against
+ * the broadcasts before ([CurrentOrbitsCheck]) before it is used.
  */
 internal object Agnss {
     private const val WEEK = 604_800.0
@@ -34,14 +35,20 @@ internal object Agnss {
     /** A system whose stale ephemerides are left out rather than failing the build. */
     private fun omits(system: GnssSystem): Boolean = system == GnssSystem.GLONASS || system == GnssSystem.BEIDOU
 
-    /** The assistance file for [now], and a note per system left short; throws where a system has no fresh healthy ephemeris. */
+    /**
+     * The assistance file for [now], and a note per system left short; throws where a system has no
+     * fresh healthy ephemeris, or where too many satellites do not agree with their broadcast before.
+     */
     fun build(broadcast: Broadcast, now: Instant): Pair<ByteArray, List<String>> {
         val out = ByteArrayOutputStream()
         val notes = ArrayList<String>()
         val gpsNow = GnssTime.gps(now).toDouble()
+        var outOfPlace = 0
         for ((system, slots) in SLOTS) {
             var kept = 0
             var stale = 0
+            var alone = 0
+            var moved = 0
             for (svid in 1..slots) {
                 val navigation = broadcast.nearestToe(system, svid, gpsNow)?.takeIf { it.healthy } ?: continue
                 val age = gpsNow - navigation.toe()
@@ -49,14 +56,24 @@ internal object Agnss {
                     stale++
                     continue
                 }
-                out.write(Rtcm.frame(fromNavigation(navigation).encode()))
-                kept++
+                when (CurrentOrbitsCheck.standing(broadcast, navigation)) {
+                    CurrentOrbitsCheck.Standing.AGREES -> {
+                        out.write(Rtcm.frame(fromNavigation(navigation).encode()))
+                        kept++
+                    }
+                    CurrentOrbitsCheck.Standing.NONE_BEFORE -> alone++
+                    CurrentOrbitsCheck.Standing.OUT_OF_PLACE -> moved++
+                }
             }
             if (stale > 0) notes += "${system.name}: $stale stale ephemerides left out"
-            // A system left out for staleness alone is skipped; one with no ephemeris at all fails the build.
-            if (kept == 0 && stale > 0) continue
+            if (alone > 0) notes += "${system.name}: $alone left out with no broadcast before to be checked against"
+            if (moved > 0) notes += "${system.name}: $moved left out, not where the broadcast before puts it"
+            outOfPlace += moved
+            // A system whose satellites were all left out is skipped; one with no ephemeris at all fails the build.
+            if (kept == 0 && stale + alone + moved > 0) continue
             require(kept > 0) { "no fresh healthy ${system.name} broadcast ephemerides" }
         }
+        require(outOfPlace <= CurrentOrbitsCheck.MAX_OUT_OF_PLACE) { "$outOfPlace satellites are not where their broadcasts before put them" }
         val klobuchar = broadcast.klobuchar
         if (klobuchar != null) out.write(Rtcm.frame(ionosphere(klobuchar).encode())) else notes += "GPS ionosphere absent"
         return out.toByteArray() to notes

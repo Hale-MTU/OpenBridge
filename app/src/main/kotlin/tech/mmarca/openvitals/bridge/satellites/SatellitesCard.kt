@@ -45,7 +45,9 @@ fun SatellitesCard() {
                 "When a Huawei watch connected to OpenWatch asks for GPS assistance data, OpenWatch asks here, and the " +
                     "bridge downloads the latest public broadcast ephemerides from BKG, Germany's federal agency for " +
                     "cartography and geodesy (igs.bkg.bund.de), and makes them into the file the watch takes. Nothing is " +
-                    "sent but the download request. A file is made at most every 15 minutes, about 2 MB each.",
+                    "sent but the download request. A file is made at most every 15 minutes, about 2 MB each. Each satellite in " +
+                    "it is checked against its broadcast before: one out of place is left out, and with several out of " +
+                    "place the watch gets no file.",
                 style = MaterialTheme.typography.bodySmall,
             )
             if (!status.enabled) return@Column

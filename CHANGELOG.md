@@ -8,7 +8,9 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **Satellite data for OpenWatch:** with "Satellite data for watches" on, when a Huawei watch asks
   OpenWatch for satellite data, OpenBridge downloads the latest public broadcast ephemerides (at
   most once every 15 minutes) and turns them into the file the watch takes, so its GPS finds a
-  position sooner. Only OpenWatch can read it. Off by default.
+  position sooner. Only OpenWatch can read it. Off by default. Each satellite is checked against
+  the orbit and clock it broadcast before: one out of place is left out, and with several out of
+  place, or a file that does not match its download, the watch gets no file.
 - **Predicted orbits from Huawei:** a second switch under it. A Huawei watch also asks for the
   satellites' predicted orbits for the coming days, and without them its satellite data Update can
   end in "timed out". With it on, OpenBridge downloads the file Huawei Health makes them from, from

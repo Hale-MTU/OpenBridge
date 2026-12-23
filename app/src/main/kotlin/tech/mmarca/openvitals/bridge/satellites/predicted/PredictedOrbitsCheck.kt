@@ -36,8 +36,8 @@ internal object PredictedOrbitsCheck {
     /** Satellites of a system that must be compared with the broadcast; QZSS, with few, has no minimum. */
     const val MIN_COMPARED = 4
 
-    private const val ORBIT_RADIUS_MIN = 20_000_000.0
-    private const val ORBIT_RADIUS_MAX = 46_500_000.0
+    const val ORBIT_RADIUS_MIN = 20_000_000.0
+    const val ORBIT_RADIUS_MAX = 46_500_000.0
     private const val GLONASS_RADIUS_MIN = 24_000_000.0
     private const val GLONASS_RADIUS_MAX = 27_000_000.0
     private const val MAX_ECCENTRICITY = 0.1
