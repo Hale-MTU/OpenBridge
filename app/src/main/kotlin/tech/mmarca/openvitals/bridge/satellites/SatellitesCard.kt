@@ -21,17 +21,25 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-/** The switch for satellite data for OpenWatch's watches, what it does, and how the last file went. */
+/** The switches for satellite data for OpenWatch's watches, what they do, and how the last files went. */
 @Composable
 fun SatellitesCard() {
     val context = LocalContext.current
     val data = remember(context) { SatelliteData.get(context) }
+    val predicted = remember(context) { PredictedData.get(context) }
     val status by data.status.collectAsStateWithLifecycle()
+    val predictedStatus by predicted.status.collectAsStateWithLifecycle()
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Satellite data for watches", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Switch(checked = status.enabled, onCheckedChange = data::setEnabled)
+                Switch(
+                    checked = status.enabled,
+                    onCheckedChange = { on ->
+                        data.setEnabled(on)
+                        if (!on) predicted.setEnabled(false)
+                    },
+                )
             }
             Text(
                 "When a Huawei watch connected to OpenWatch asks for GPS assistance data, OpenWatch asks here, and the " +
@@ -45,6 +53,36 @@ fun SatellitesCard() {
             Text(if (made == null) "No file made yet: one is made when OpenWatch asks." else "Last file made $made, ${status.bytes} bytes.")
             status.notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
             status.failure?.let { Text("Last try failed: $it", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+            PredictedOrbitsSwitch(predictedStatus, predicted::setEnabled)
         }
     }
+}
+
+private fun shortTime(at: java.time.Instant): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withZone(ZoneId.systemDefault()).format(at)
+
+/** The second switch: Huawei's predicted orbits, downloaded from Huawei, and how the last set went. */
+@Composable
+private fun PredictedOrbitsSwitch(status: PredictedStatus, onEnabled: (Boolean) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
+        Text("Predicted orbits from Huawei", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+        Switch(checked = status.enabled, onCheckedChange = onEnabled)
+    }
+    Text(
+        "Huawei watches also ask for the satellites' predicted orbits for the coming days; without them, a watch's " +
+            "Update can end in \"timed out\". With this on, the bridge downloads the file Huawei Health makes them from " +
+            "(HiEE.dat, about 460 KB, at most once a day) from Huawei's servers, without an account, and converts it " +
+            "as Huawei Health does. Huawei sees your phone's IP address and that the file was downloaded. Each set is " +
+            "checked against the broadcast orbits before a watch gets it, and refused if any satellite is out of place: " +
+            "wrong data has damaged watches.",
+        style = MaterialTheme.typography.bodySmall,
+    )
+    if (!status.enabled) return
+    val made = status.madeAt?.let(::shortTime)
+    Text(
+        if (made == null) "No set made yet: one is made when OpenWatch asks." else
+            "Last set made $made from Huawei's file ${status.seedVersion}, ${status.bytes} bytes.",
+    )
+    status.notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
+    status.failure?.let { Text("Last try failed: $it", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
 }

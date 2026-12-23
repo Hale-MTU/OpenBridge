@@ -41,16 +41,27 @@ How it behaves:
 
 ## Satellite data for OpenWatch
 
-A Huawei watch's GPS finds a position in seconds when the phone gives it the satellites' current orbits (broadcast ephemerides); Huawei Health downloads them from Huawei. OpenWatch has no internet permission, so it asks the bridge, which makes them from public data.
+A Huawei watch's GPS finds a position in seconds when the phone gives it the satellites' current orbits (broadcast ephemerides) and their predicted orbits for the coming days; Huawei Health downloads both from Huawei. OpenWatch has no internet permission, so it asks the bridge, which makes the current orbits from public data and, if you turn it on, the predicted ones from Huawei's file.
 
 1. On the bridge's first screen, turn on **Satellite data for watches**. It starts off.
-2. In OpenWatch, on the watch's panel, turn on **Satellite data for GPS**. From then on, when the watch asks, OpenWatch asks the bridge, and the watch is sent what the bridge makes.
+2. Optionally, below it, turn on **Predicted orbits from Huawei**. It starts off. Without it, a watch's satellite data Update can end in "timed out" once it has the current orbits.
+3. In OpenWatch, on the watch's panel, turn on **Satellite data for GPS**. From then on, when the watch asks, OpenWatch asks the bridge, and the watch is sent what the bridge makes.
 
 - **Where the data comes from:** the latest snapshot of the broadcast ephemerides of GPS, GLONASS, Galileo and BeiDou that [BKG](https://igs.bkg.bund.de/) (Germany's federal agency for cartography and geodesy) publishes every 15 minutes from the IGS stations (`root_ftp/NTRIP/BRDC/brdc_last.rnx.Z`), else its merged daily file. About 2 MB a download.
 - **What BKG sees:** which file the phone downloads, and a user agent naming OpenBridge, its version and this repository. Nothing else is sent.
 - **When:** only when OpenWatch asks, which a watch does as it connects, and at most every 15 minutes: a file made less than 15 minutes ago is given again. Off, the bridge downloads nothing.
-- **What the watch gets:** each healthy satellite's ephemeris nearest now as an RTCM 3.3 message (1019 GPS, 1020 GLONASS, 1042 BeiDou, 1046 Galileo), the file a Huawei watch asks for as `HW_AGNSS_RTCM_33`. The conversion is a port of [weinav-forge](https://github.com/oynqr/weinav-forge)'s public-data path (AGPL-3.0), and the file is checked before it is given: each message decodes, and each ephemeris is within its age of now (GPS two hours, GLONASS half an hour, BeiDou one and a half, Galileo four) and carries the right week. The predictions Huawei Health also sends are not made: they come from Huawei's own data.
-- **The hand-off:** a content provider (`<package>.satellites`, one call, `agnss`) that answers OpenWatch's own packages only, so no other app can have the phone download on its behalf. The data is public.
+- **What the watch gets:** each healthy satellite's ephemeris nearest now as an RTCM 3.3 message (1019 GPS, 1020 GLONASS, 1042 BeiDou, 1046 Galileo), the file a Huawei watch asks for as `HW_AGNSS_RTCM_33`. The conversion is a port of [weinav-forge](https://github.com/oynqr/weinav-forge)'s public-data path (AGPL-3.0), and the file is checked before it is given: each message decodes, and each ephemeris is within its age of now (GPS two hours, GLONASS half an hour, BeiDou one and a half, Galileo four) and carries the right week.
+- **The hand-off:** a content provider (`<package>.satellites`, the call `agnss`, and for the predicted orbits the call `predicted` and the zipped files streamed from `predicted`) that answers OpenWatch's own packages only, so no other app can have the phone download on its behalf.
+
+### Predicted orbits from Huawei
+
+A watch then asks for the satellites' predicted orbits (`HW_PGNSS_PRED`: GPS, GLONASS, Galileo, BeiDou and QZSS for three days, and a file of almanacs and clock data). No public source makes them in the watch's format, so with **Predicted orbits from Huawei** on, the bridge does what Huawei Health does.
+
+- **Where the data comes from:** Huawei's configuration server (`configserver-dre.platform.hicloud.com`) names the current `HiEE.dat`, Huawei's predicted orbits for a week, on its download servers (`*.dbankcdn.com`). Both answer without an account. About 460 KB.
+- **What Huawei sees:** your phone's IP address, which file it downloads, and a user agent naming OpenBridge, its version and this repository. No account, no location and nothing about your watch is sent.
+- **When:** only when OpenWatch asks, which a watch does as it connects; Huawei's file is used for a day before a newer one is asked for, and a set is made at most once every two hours. Off, the bridge downloads nothing from Huawei and deletes what it kept.
+- **The conversion:** a port of the converter in Me7c7's [huac](https://codeberg.org/Me7c7/huac/src/branch/main/devices/huawei/src/gnss) (AGPL-3.0), which turns `HiEE.dat` into the six files Huawei Health sends a watch (`HW_PGNSS_GPS`, `_GLONASS`, `_GALILEO`, `_BDS`, `_QZS`, `_EXTRA`). On Huawei's real files it builds what huac builds, byte for byte, but for a few units of two angles of nearly circular orbits, where C's and Java's trigonometry differ in the last bit; the satellites stay within 10 cm of huac's.
+- **The check:** wrong satellite data has damaged watches, so a set is given only when it passes a check: the file is whole (Huawei's SHA-256 signature) and covers the three days ahead; each file's index and blocks line up and every record's time matches its slot; every orbit is one a satellite of its system can fly; each satellite's path joins up from one record to the next (within 100 m); and in the first slot, each satellite is within 500 m of where the broadcast orbits from BKG put it now (at least four each of GPS, GLONASS, Galileo and BeiDou; the first screen counts those with no healthy broadcast orbit to check). On 2026-12-23 Huawei's orbits were within 2.5 m of the broadcast for GPS, 3.6 m for BeiDou, 6.3 m for GLONASS and 42 m for Galileo. A set with any fault is refused whole, and the watch is told there is none.
 ## VertMatch
 
 VertMatch is off in every build until VertMatch issues OpenBridge a client id ([Building with VertMatch](#building-with-vertmatch)). What follows is how it works once it is on.
@@ -99,7 +110,7 @@ Install OpenVitals before the bridge. Android may not offer a permission that an
 - `openvitals/OpenVitalsReader.kt`: finds the installed build and reads any table into rows.
 - `ui/`: the first screen and its ViewModel.
 - `maps/`: the mirror (its listings, a map's header, the elevation tiles of an area, resumable downloads), the download job, the maps waiting on the phone, the hand-off to OpenVitals, and the map screen.
-- `satellites/`: the broadcast ephemerides read (RINEX 3 and 4, `.Z` and `.gz`), made into RTCM 3 and checked fresh (`Agnss`, a port of weinav-forge's public-data path), the download and its 15-minute reuse, the provider OpenWatch calls, and the switch on the first screen.
+- `satellites/`: the broadcast ephemerides read (RINEX 3 and 4, `.Z` and `.gz`), made into RTCM 3 and checked fresh (`Agnss`, a port of weinav-forge's public-data path), the download and its 15-minute reuse, the provider OpenWatch calls, and the switches on the first screen. `satellites/predicted/`: Huawei's `HiEE.dat` (`HuaweiSeed`), the port of huac's converter (`Pgnss*`, `PredictedOrbits`) and the check against the broadcast orbits (`PredictedOrbitsCheck`, `OrbitPositions`); `PredictedData` downloads, converts, checks and keeps the set.
 - `vertmatch/` (in `app`): the VertMatch screen, the connection (sign-in, send, delete, summary) and the encrypted token store.
 - `vertmatch/` (the `:vertmatch` module): the partner API client, plain Kotlin/JVM. It began as [OpenVitals pull request 360](https://github.com/Hale-MTU/OpenVitals/pull/360) by Juhani Lehtimäki.
 
