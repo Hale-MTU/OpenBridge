@@ -17,6 +17,10 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
   Huawei's servers and without an account, at most once a day, and converts it as Huawei Health
   does. Each set is checked against the current broadcast orbits: a satellite out of place is left
   out, and with several out of place the set is refused. Off by default.
+- **Languages:** OpenBridge now speaks 16 more languages: Chinese (simplified), Czech, Dutch,
+  Estonian, Finnish, French, Galician, German, Greek, Italian, Japanese, Polish, Portuguese,
+  Russian, Spanish and Ukrainian. It follows the phone's language, and from Android 13 the phone's
+  settings can give it its own. The data groups are now named as in OpenVitals.
 - **Fixes:** after "Open OpenVitals sharing settings", OpenBridge's icon opened OpenVitals instead
   of OpenBridge. The sharing settings now open in OpenVitals' own window, and Back returns to
   OpenBridge.
