@@ -1,9 +1,11 @@
 package tech.mmarca.openvitals.bridge.maps
 
 import android.text.format.Formatter
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,9 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.text.DateFormat
 import java.util.Date
+import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
 
 /** What the screen can ask its host to do. */
@@ -76,8 +81,8 @@ fun MapsScreen(state: MapsUiState, actions: MapsActions) {
         state.error?.let { error ->
             item {
                 Column {
-                    Text(error, color = MaterialTheme.colorScheme.error)
-                    TextButton(onClick = { actions.onOpen(state.folder) }) { Text("Try again") }
+                    Text(error.text(), color = MaterialTheme.colorScheme.error)
+                    TextButton(onClick = { actions.onOpen(state.folder) }) { Text(stringResource(R.string.action_try_again)) }
                 }
             }
         }
@@ -91,15 +96,12 @@ fun MapsScreen(state: MapsUiState, actions: MapsActions) {
 @Composable
 private fun Header(state: MapsUiState, actions: MapsActions) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = actions.onBack) { Text("Back") }
-        Text("Maps for OpenVitals", style = MaterialTheme.typography.headlineSmall)
-        Text(
-            "Download the map of a region, with the elevation tiles it covers, and hand it to OpenVitals. " +
-                "OpenVitals has no internet access, so it cannot download them itself.",
-        )
+        TextButton(onClick = actions.onBack) { Text(stringResource(R.string.action_back)) }
+        Text(stringResource(R.string.maps_title), style = MaterialTheme.typography.headlineSmall)
+        Text(stringResource(R.string.maps_intro))
         when {
             state.targets.isEmpty() -> Text(
-                "No OpenVitals on this phone takes maps yet. You can still download; install or update OpenVitals to hand them over.",
+                stringResource(R.string.maps_no_target),
                 color = MaterialTheme.colorScheme.error,
             )
             state.targets.size > 1 -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -116,11 +118,11 @@ private fun Header(state: MapsUiState, actions: MapsActions) {
 }
 
 @Composable
-private fun MessageCard(message: String, onDismiss: () -> Unit) {
+private fun MessageCard(@StringRes message: Int, onDismiss: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp)) {
-            Text(message)
-            TextButton(onClick = onDismiss) { Text("OK") }
+            Text(stringResource(message))
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
         }
     }
 }
@@ -133,25 +135,25 @@ private fun DownloadCard(download: DownloadState, actions: MapsActions) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when {
                 download.running -> {
-                    Text("Downloading $name", style = MaterialTheme.typography.titleMedium)
-                    Text(download.progress.describe { Formatter.formatShortFileSize(context, it) })
+                    Text(stringResource(R.string.maps_downloading, name), style = MaterialTheme.typography.titleMedium)
+                    Text(download.progress.describe(context))
                     val percent = download.progress.percent
                     if (percent != null) {
                         LinearProgressIndicator(progress = { percent / 100f }, modifier = Modifier.fillMaxWidth())
                     } else {
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
-                    Text("It goes on if you leave OpenBridge.", style = MaterialTheme.typography.bodySmall)
-                    OutlinedButton(onClick = actions.onCancelDownload) { Text("Cancel") }
+                    Text(stringResource(R.string.maps_download_goes_on), style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(onClick = actions.onCancelDownload) { Text(stringResource(R.string.action_cancel)) }
                 }
                 download.error != null -> {
-                    Text("$name did not download", style = MaterialTheme.typography.titleMedium)
-                    Text(download.error, color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.maps_not_downloaded, name), style = MaterialTheme.typography.titleMedium)
+                    Text(download.error.text(), color = MaterialTheme.colorScheme.error)
                 }
                 else -> {
-                    Text("$name is downloaded", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.maps_downloaded, name), style = MaterialTheme.typography.titleMedium)
                     if (download.missingTiles > 0) {
-                        Text("${download.missingTiles} of its cells are open sea, which has no elevation tile.")
+                        Text(pluralStringResource(R.plurals.maps_sea_cells, download.missingTiles, download.missingTiles))
                     }
                 }
             }
@@ -165,17 +167,17 @@ private fun ReadyCard(set: MapSet, canSend: Boolean, sent: Boolean, actions: Map
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(set.name, style = MaterialTheme.typography.titleMedium)
-            set.map?.let { Text("Map: ${Formatter.formatShortFileSize(context, it.length())}") }
+            set.map?.let { Text(stringResource(R.string.maps_map_size, Formatter.formatShortFileSize(context, it.length()))) }
             if (set.tiles.isNotEmpty()) {
-                val bytes = set.tiles.sumOf { it.length() }
-                Text("Elevation tiles: ${set.tiles.size}, ${Formatter.formatShortFileSize(context, bytes)}")
+                val bytes = Formatter.formatShortFileSize(context, set.tiles.sumOf { it.length() })
+                Text(stringResource(R.string.maps_tiles_size, set.tiles.size, bytes))
             }
             if (sent) {
-                Text("Sent to OpenVitals. It imports the files in the background and removes each from here once it has it.")
+                Text(stringResource(R.string.maps_sent))
             } else {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = { actions.onSend(set) }, enabled = canSend) { Text("Send to OpenVitals") }
-                    OutlinedButton(onClick = { actions.onDelete(set.stem) }) { Text("Delete") }
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(onClick = { actions.onSend(set) }, enabled = canSend) { Text(stringResource(R.string.maps_send)) }
+                    OutlinedButton(onClick = { actions.onDelete(set.stem) }) { Text(stringResource(R.string.action_delete)) }
                 }
             }
         }
@@ -187,8 +189,8 @@ private fun StoppedCard(stem: String, actions: MapsActions) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(MapsforgeMirror.displayName(stem), style = MaterialTheme.typography.titleMedium)
-            Text("The download stopped part way. Download the region again to finish it.")
-            OutlinedButton(onClick = { actions.onDelete(stem) }) { Text("Delete") }
+            Text(stringResource(R.string.maps_stopped))
+            OutlinedButton(onClick = { actions.onDelete(stem) }) { Text(stringResource(R.string.action_delete)) }
         }
     }
 }
@@ -208,20 +210,27 @@ private fun SelectedCard(
     val again = status is RegionStatus.InOpenVitals && status.newerMillis == null
     val offered = when (status) {
         null -> null
-        RegionStatus.New -> "Download"
-        is RegionStatus.Here -> "Update".takeIf { status.newerMillis != null && !sending }
-        is RegionStatus.InOpenVitals -> if (again) "Download again" else "Update"
+        RegionStatus.New -> R.string.maps_download
+        is RegionStatus.Here -> R.string.maps_update.takeIf { status.newerMillis != null && !sending }
+        is RegionStatus.InOpenVitals -> if (again) R.string.maps_download_again else R.string.maps_update
     }
     Card(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(selected.entry.name, style = MaterialTheme.typography.titleMedium)
             when {
                 selected.loading -> LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-                selected.error != null -> Text(selected.error, color = MaterialTheme.colorScheme.error)
+                selected.error != null -> Text(selected.error.text(), color = MaterialTheme.colorScheme.error)
                 else -> {
                     val bytes = selected.info?.sizeBytes ?: selected.entry.approximateBytes
-                    val made = selected.info?.createdMillis?.let { ", made on ${day(it)}" }.orEmpty()
-                    Text("Map: ${bytes?.let(::size) ?: "size unknown"}$made")
+                    val weight = bytes?.let(::size) ?: stringResource(R.string.maps_size_unknown)
+                    val made = selected.info?.createdMillis?.let(::day)
+                    Text(
+                        if (made == null) {
+                            stringResource(R.string.maps_map_size, weight)
+                        } else {
+                            stringResource(R.string.maps_map_size_made, weight, made)
+                        },
+                    )
                     status?.let { StatusText(it, sending) }
                     if (offered != null) {
                         ElevationChoice(selected, selected.tilesToFetch(taken, again), ::size, actions)
@@ -231,19 +240,22 @@ private fun SelectedCard(
                     }
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 val enabled = !selected.loading && selected.error == null && !downloading
                 when {
                     offered == null -> Unit
-                    again -> OutlinedButton(onClick = { actions.onDownload(true) }, enabled = enabled) { Text(offered) }
-                    else -> Button(onClick = { actions.onDownload(false) }, enabled = enabled) { Text(offered) }
+                    again -> OutlinedButton(onClick = { actions.onDownload(true) }, enabled = enabled) { Text(stringResource(offered)) }
+                    else -> Button(onClick = { actions.onDownload(false) }, enabled = enabled) { Text(stringResource(offered)) }
                 }
-                TextButton(onClick = actions.onCloseSelected) { Text("Close") }
+                TextButton(onClick = actions.onCloseSelected) { Text(stringResource(R.string.action_close)) }
             }
-            if (downloading && offered != null) Text("Another download is running. Wait for it, or cancel it.")
+            if (downloading && offered != null) Text(stringResource(R.string.maps_other_download))
         }
     }
 }
+
+@Composable
+private fun MapsError.text(): String = describe(LocalContext.current)
 
 /** What OpenBridge knows of the region beyond the mirror: a copy waiting here, or one OpenVitals has. */
 @Composable
@@ -251,14 +263,14 @@ private fun StatusText(status: RegionStatus, sending: Boolean) {
     val text = when (status) {
         RegionStatus.New -> return
         is RegionStatus.Here -> when {
-            sending -> "It is on its way to OpenVitals."
-            status.newerMillis != null -> "The copy waiting above is older, made on ${status.createdMillis?.let(::day)}."
-            else -> "It is downloaded and waits above to go to OpenVitals."
+            sending -> stringResource(R.string.maps_status_sending)
+            status.newerMillis != null -> stringResource(R.string.maps_status_here_older, status.createdMillis?.let(::day).orEmpty())
+            else -> stringResource(R.string.maps_status_here)
         }
         is RegionStatus.InOpenVitals -> if (status.newerMillis != null) {
-            "OpenVitals has an older copy, made on ${day(status.createdMillis)}."
+            stringResource(R.string.maps_status_taken_older, day(status.createdMillis))
         } else {
-            "OpenVitals already has this map. Download it again only if you removed it from OpenVitals."
+            stringResource(R.string.maps_status_taken)
         }
     }
     Text(text, color = MaterialTheme.colorScheme.primary)
@@ -267,16 +279,19 @@ private fun StatusText(status: RegionStatus, sending: Boolean) {
 /** A large map is still offered whole; this says it takes a while, and where its smaller parts are. */
 @Composable
 private fun LongDownloadNote(minutes: Int, selected: SelectedMap, size: (Long) -> String, actions: MapsActions) {
-    Text(
-        "This takes about $minutes minutes at the speed the mirror usually sends, longer on a slow connection. " +
-            "The download goes on if you leave OpenBridge.",
-    )
+    Text(pluralStringResource(R.plurals.maps_long_download, minutes, minutes))
     selected.regions?.let { regions ->
         Text(
-            "If you need only part of ${selected.entry.name}, its ${regions.count} regions are " +
-                "${size(regions.smallestBytes)} to ${size(regions.largestBytes)} each.",
+            pluralStringResource(
+                R.plurals.maps_smaller_regions,
+                regions.count,
+                regions.count,
+                selected.entry.name,
+                size(regions.smallestBytes),
+                size(regions.largestBytes),
+            ),
         )
-        TextButton(onClick = { actions.onOpen(regions.folder.path) }) { Text("Show its regions") }
+        TextButton(onClick = { actions.onOpen(regions.folder.path) }) { Text(stringResource(R.string.maps_show_regions)) }
     }
 }
 
@@ -287,21 +302,21 @@ private fun ElevationChoice(selected: SelectedMap, fetch: List<String>, size: (L
     val tiles = selected.tiles
     val had = tiles.size - fetch.size
     when {
-        selected.info?.box == null -> Text("This file does not say which area it covers, so no elevation tiles go with it.")
+        selected.info?.box == null -> Text(stringResource(R.string.maps_no_area))
         selected.tooManyTiles -> Text(
-            "The region covers ${tiles.size} elevation tiles, more than ${ElevationTiles.MaxTiles}. " +
-                "Pick a smaller region for its elevation tiles.",
+            pluralStringResource(R.plurals.maps_too_many_tiles, tiles.size, tiles.size, ElevationTiles.MaxTiles),
         )
-        fetch.isEmpty() -> Text(
-            if (tiles.size == 1) "OpenVitals already has its elevation tile." else "OpenVitals already has all ${tiles.size} of its elevation tiles.",
-        )
+        fetch.isEmpty() -> Text(pluralStringResource(R.plurals.maps_tiles_taken, tiles.size, tiles.size))
         else -> Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Elevation tiles")
-                val count = "${fetch.size}, about ${size(fetch.size * ElevationTiles.ApproximateTileBytes)}."
-                val rest = if (had > 0) " OpenVitals has $had more already." else ""
+                Text(stringResource(R.string.maps_tiles))
+                val bytes = size(fetch.size * ElevationTiles.ApproximateTileBytes)
                 Text(
-                    "$count$rest OpenVitals corrects a recorded route's altitude with them.",
+                    if (had > 0) {
+                        stringResource(R.string.maps_tiles_choice_some_taken, fetch.size, bytes, had)
+                    } else {
+                        stringResource(R.string.maps_tiles_choice, fetch.size, bytes)
+                    },
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -313,10 +328,10 @@ private fun ElevationChoice(selected: SelectedMap, fetch: List<String>, size: (L
 @Composable
 private fun FolderHeader(state: MapsUiState, actions: MapsActions) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text("Regions", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.maps_regions), style = MaterialTheme.typography.titleMedium)
         if (state.folder.isNotEmpty()) {
             Text(state.folder.trimEnd('/').split('/').joinToString(" / ") { MapsforgeMirror.displayName(it) })
-            TextButton(onClick = actions.onUp) { Text("Up") }
+            TextButton(onClick = actions.onUp) { Text(stringResource(R.string.maps_up)) }
         }
     }
 }
@@ -337,10 +352,10 @@ private fun EntryRow(entry: MirrorEntry, inOpenVitals: Boolean, actions: MapsAct
     ) {
         Text(entry.name, modifier = Modifier.weight(1f))
         when (entry) {
-            is MirrorEntry.Folder -> Text("Regions ›", style = MaterialTheme.typography.bodySmall)
+            is MirrorEntry.Folder -> Text("${stringResource(R.string.maps_regions)} ›", style = MaterialTheme.typography.bodySmall)
             is MirrorEntry.Map -> Text(
                 listOfNotNull(
-                    "In OpenVitals".takeIf { inOpenVitals },
+                    stringResource(R.string.maps_in_openvitals).takeIf { inOpenVitals },
                     entry.approximateBytes?.let { Formatter.formatShortFileSize(context, it) },
                 ).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
@@ -352,8 +367,7 @@ private fun EntryRow(entry: MirrorEntry, inOpenVitals: Boolean, actions: MapsAct
 @Composable
 private fun Attribution() {
     Text(
-        "Maps: Mapsforge, from the mirror of Hochschule Esslingen. Map data © OpenStreetMap contributors (ODbL). " +
-            "Elevation tiles: viewfinderpanoramas.org, mostly from SRTM. The mirror sees which files this phone downloads.",
+        stringResource(R.string.maps_attribution),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

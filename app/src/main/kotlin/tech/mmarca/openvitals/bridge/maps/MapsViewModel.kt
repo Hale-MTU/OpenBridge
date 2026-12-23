@@ -3,11 +3,11 @@ package tech.mmarca.openvitals.bridge.maps
 import android.app.Application
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import tech.mmarca.openvitals.bridge.BridgeApp
+import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
 
 /** A map picked in the listing, with what its first bytes told: its exact size and its area. */
@@ -25,7 +26,7 @@ data class SelectedMap(
     val entry: MirrorEntry.Map,
     val info: MapInfo? = null,
     val loading: Boolean = true,
-    val error: String? = null,
+    val error: MapsError? = null,
     val withElevation: Boolean = true,
     /** The regions of a large map, offered instead of the whole of it. */
     val regions: Regions? = null,
@@ -49,7 +50,7 @@ data class SelectedMap(
 data class DownloadState(
     val progress: MapDownloadProgress,
     val running: Boolean,
-    val error: String? = null,
+    val error: MapsError? = null,
     val missingTiles: Int = 0,
 )
 
@@ -57,14 +58,14 @@ data class MapsUiState(
     val folder: String = "",
     val entries: List<MirrorEntry> = emptyList(),
     val loading: Boolean = false,
-    val error: String? = null,
+    val error: MapsError? = null,
     val selected: SelectedMap? = null,
     val download: DownloadState? = null,
     val ready: List<MapSet> = emptyList(),
     val stopped: List<String> = emptyList(),
     val targets: List<OpenVitalsBuild> = emptyList(),
     val target: OpenVitalsBuild? = null,
-    val message: String? = null,
+    @param:StringRes val message: Int? = null,
     /** Regions OpenVitals said yes to and has not taken yet: it imports them in the background. */
     val sent: Set<String> = emptySet(),
     /** What [target] has taken from here before. */
@@ -153,7 +154,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
                 if (state.folder != folder) return@update state
                 result.fold(
                     onSuccess = { entries -> state.copy(entries = entries, loading = false) },
-                    onFailure = { error -> state.copy(loading = false, error = describe(error, "The list of maps did not load")) },
+                    onFailure = { error -> state.copy(loading = false, error = MapsError.of(MapsError.Kind.LIST, error)) },
                 )
             }
         }
@@ -184,7 +185,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
                 state.copy(
                     selected = result.fold(
                         onSuccess = { info -> selected.copy(info = info, loading = false) },
-                        onFailure = { error -> selected.copy(loading = false, error = describe(error, "The map's details did not load")) },
+                        onFailure = { error -> selected.copy(loading = false, error = MapsError.of(MapsError.Kind.DETAILS, error)) },
                     ),
                 )
             }
@@ -243,7 +244,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     fun handoff(set: MapSet): Intent? {
         val target = _state.value.target
         if (target == null) {
-            _state.update { it.copy(message = "No OpenVitals on this phone takes maps yet. Install or update OpenVitals.") }
+            _state.update { it.copy(message = R.string.maps_no_target_to_send) }
             return null
         }
         val uris = MapHandoff.uris(app, set)
@@ -288,7 +289,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     fun onHandoffFailed() {
         handedOver?.let { MapHandoff.revoke(app, it.target, it.uris) }
         handedOver = null
-        _state.update { it.copy(message = "This OpenVitals cannot take maps yet. Update OpenVitals.") }
+        _state.update { it.copy(message = R.string.maps_target_too_old) }
     }
 
     private fun onWork(info: WorkInfo?) {
@@ -309,7 +310,7 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
                     missingTiles = info.outputData.getInt(MapDownloadWorker.KeyMissingTiles, 0),
                 )
             WorkInfo.State.FAILED ->
-                DownloadState(MapDownloadProgress(stem = stem), running = false, error = info.outputData.getString(MapDownloadWorker.KeyError))
+                DownloadState(MapDownloadProgress(stem = stem), running = false, error = MapsError.from(info.outputData))
             WorkInfo.State.CANCELLED -> null
         }
         _state.update { it.copy(download = download) }
@@ -319,9 +320,6 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
             refresh()
         }
     }
-
-    private fun describe(error: Throwable, what: String): String =
-        if (error is IOException) "$what: ${error.message ?: "no connection"}." else "$what."
 
     private companion object {
         const val SentWatchMillis = 2_000L

@@ -76,7 +76,7 @@ class MainActivity : ComponentActivity() {
         try {
             startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, "This OpenVitals has no sharing settings.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.bridge_no_sharing_settings, Toast.LENGTH_SHORT).show()
         }
     }
 }

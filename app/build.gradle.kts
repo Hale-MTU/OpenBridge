@@ -133,6 +133,12 @@ android {
         buildConfig = true
         compose = true
     }
+
+    // Lists the languages of res/values-* to Android, whose settings then let the user pick
+    // OpenBridge's own (Android 13 and later). res/resources.properties says values/ is English.
+    androidResources {
+        generateLocaleConfig = true
+    }
 }
 
 dependencies {

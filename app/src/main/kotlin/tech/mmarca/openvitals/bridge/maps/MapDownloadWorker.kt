@@ -22,6 +22,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import java.io.IOException
 import tech.mmarca.openvitals.bridge.BridgeApp
+import tech.mmarca.openvitals.bridge.R
 
 /**
  * Downloads one region: its map, then its elevation tiles, into the [MapLibrary]. A foreground
@@ -33,7 +34,7 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
     override suspend fun getForegroundInfo(): ForegroundInfo = foregroundInfo(MapDownloadProgress(stem = stem()))
 
     override suspend fun doWork(): Result {
-        val path = inputData.getString(KeyPath) ?: return Result.failure(failure("Nothing to download."))
+        val path = inputData.getString(KeyPath) ?: return Result.failure(failure(MapsError.Kind.NOTHING))
         val tiles = inputData.getStringArray(KeyTiles).orEmpty().toList()
         val stem = stem()
         val app = applicationContext as BridgeApp
@@ -46,7 +47,7 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
                 val expected = inputData.getLong(KeyBytes, 0L)
                 val have = java.io.File(map.path + ".part").length()
                 if (expected > 0 && library.usableBytes() < expected - have + SpareBytes) {
-                    return Result.failure(failure("Not enough free space: the map needs ${size(expected)}."))
+                    return Result.failure(failure(MapsError.Kind.SPACE, Formatter.formatShortFileSize(applicationContext, expected)))
                 }
                 var last = MapDownloadProgress(stem = stem)
                 val result = client.download(MapsforgeMirror.mapsUrl(path), map, isStopped = { isStopped }) { bytes, total ->
@@ -54,20 +55,20 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
                     report(last)
                 }
                 when (result) {
-                    DownloadResult.NotFound -> return Result.failure(failure("The mirror no longer has this map."))
-                    DownloadResult.Stopped -> return Result.failure(failure("Stopped."))
+                    DownloadResult.NotFound -> return Result.failure(failure(MapsError.Kind.GONE))
+                    DownloadResult.Stopped -> return Result.failure(failure(MapsError.Kind.STOPPED))
                     is DownloadResult.Done -> Unit
                 }
             }
             var missing = 0
             tiles.forEachIndexed { index, tile ->
-                if (isStopped) return Result.failure(failure("Stopped."))
+                if (isStopped) return Result.failure(failure(MapsError.Kind.STOPPED))
                 report(MapDownloadProgress(stem = stem, tileIndex = index + 1, tileCount = tiles.size))
                 val file = library.tileFile(stem, tile)
                 if (file.isFile) return@forEachIndexed
                 when (client.download(MapsforgeMirror.elevationUrl(tile), file, isStopped = { isStopped })) {
                     DownloadResult.NotFound -> missing++
-                    DownloadResult.Stopped -> return Result.failure(failure("Stopped."))
+                    DownloadResult.Stopped -> return Result.failure(failure(MapsError.Kind.STOPPED))
                     is DownloadResult.Done -> Unit
                 }
             }
@@ -76,7 +77,7 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
             if (runAttemptCount < MaxRetries) {
                 Result.retry()
             } else {
-                Result.failure(failure("The download failed: ${error.message ?: "no connection"}."))
+                Result.failure(failure(MapsError.Kind.DOWNLOAD, error.message))
             }
         }
     }
@@ -94,9 +95,8 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
         }
     }
 
-    private fun failure(message: String): Data = workDataOf(KeyStem to stem(), KeyError to message)
-
-    private fun size(bytes: Long): String = Formatter.formatShortFileSize(applicationContext, bytes)
+    private fun failure(kind: MapsError.Kind, detail: String? = null): Data =
+        workDataOf(KeyStem to stem(), KeyError to kind.name, KeyErrorDetail to detail)
 
     private fun foregroundInfo(progress: MapDownloadProgress): ForegroundInfo {
         val notification = notification(progress)
@@ -109,24 +109,28 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
 
     private fun notification(progress: MapDownloadProgress): Notification {
         val manager = applicationContext.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(ChannelId, "Map downloads", NotificationManager.IMPORTANCE_LOW))
+        val channelName = applicationContext.getString(R.string.maps_channel)
+        manager.createNotificationChannel(NotificationChannel(ChannelId, channelName, NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(
             applicationContext,
             0,
             Intent(applicationContext, MapsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val text = progress.describe { size(it) }
         return NotificationCompat.Builder(applicationContext, ChannelId)
             .setSmallIcon(android.R.drawable.stat_sys_download)
-            .setContentTitle("Downloading ${MapsforgeMirror.displayName(progress.stem)}")
-            .setContentText(text)
+            .setContentTitle(applicationContext.getString(R.string.maps_downloading, MapsforgeMirror.displayName(progress.stem)))
+            .setContentText(progress.describe(applicationContext))
             .setContentIntent(open)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
             .setProgress(100, progress.percent ?: 0, progress.percent == null)
-            .addAction(0, "Cancel", WorkManager.getInstance(applicationContext).createCancelPendingIntent(id))
+            .addAction(
+                0,
+                applicationContext.getString(R.string.action_cancel),
+                WorkManager.getInstance(applicationContext).createCancelPendingIntent(id),
+            )
             .build()
     }
 
@@ -139,7 +143,10 @@ class MapDownloadWorker(context: Context, params: WorkerParameters) : CoroutineW
         const val KeyTiles = "tiles"
         const val KeyBytes = "bytes"
         const val KeyStem = "stem"
+
+        /** Why a download failed: the name of a [MapsError.Kind], put in words when it is shown. */
         const val KeyError = "error"
+        const val KeyErrorDetail = "errorDetail"
         const val KeyMissingTiles = "missingTiles"
         private const val ChannelId = "map_downloads"
         private const val NotificationId = 4101
@@ -182,11 +189,14 @@ data class MapDownloadProgress(
             else -> null
         }
 
-    fun describe(size: (Long) -> String): String = when {
-        tileCount > 0 -> "Elevation tiles: $tileIndex of $tileCount"
-        total != null -> "Map: ${size(bytes)} of ${size(total)}"
-        bytes > 0 -> "Map: ${size(bytes)}"
-        else -> "Starting"
+    fun describe(context: Context): String {
+        fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes)
+        return when {
+            tileCount > 0 -> context.getString(R.string.maps_progress_tiles, tileIndex, tileCount)
+            total != null -> context.getString(R.string.maps_progress_map, size(bytes), size(total))
+            bytes > 0 -> context.getString(R.string.maps_map_size, size(bytes))
+            else -> context.getString(R.string.maps_progress_starting)
+        }
     }
 
     fun toData(): Data = workDataOf(

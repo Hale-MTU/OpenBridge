@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import tech.mmarca.openvitals.bridge.BridgeApp
 import tech.mmarca.openvitals.bridge.openvitals.GroupReading
+import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsApi
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsGroup
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsPaths
@@ -27,6 +28,8 @@ data class BridgeUiState(
     val build: OpenVitalsBuild? = null,
     /** `/groups`' status: why data may be missing, for example `sharing_off`. */
     val sharingStatus: String? = null,
+    /** What came instead of a status when `/groups` could not be read. */
+    val sharingProblem: ReadResult? = null,
     val apiVersion: Long? = null,
     val groups: List<GroupState> = OpenVitalsGroup.entries.map { GroupState(it, granted = false) },
     val busy: Boolean = false,
@@ -50,7 +53,8 @@ class BridgeViewModel(application: Application) : AndroidViewModel(application) 
             val firstRow = table?.rows?.firstOrNull()
             _state.update { state ->
                 state.copy(
-                    sharingStatus = table?.status ?: describe(groups),
+                    sharingStatus = table?.let { it.status ?: OpenVitalsApi.STATUS_OK },
+                    sharingProblem = groups.takeIf { table == null },
                     apiVersion = firstRow?.let { table.column(it, "api_version") as? Long },
                     groups = state.groups.map { it.copy(granted = reader.isGranted(build, it.group)) },
                 )
@@ -95,12 +99,5 @@ class BridgeViewModel(application: Application) : AndroidViewModel(application) 
                 _state.update { it.copy(busy = false) }
             }
         }
-    }
-
-    private fun describe(result: ReadResult): String = when (result) {
-        is ReadResult.Read -> result.table.status ?: "ok"
-        is ReadResult.Denied -> "denied"
-        is ReadResult.Failed -> "failed: ${result.message}"
-        ReadResult.Unavailable -> "unavailable"
     }
 }

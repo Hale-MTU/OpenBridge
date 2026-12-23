@@ -2,6 +2,7 @@ package tech.mmarca.openvitals.bridge.vertmatch
 
 import android.content.Intent
 import android.net.Uri
+import androidx.annotation.StringRes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -13,6 +14,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.FileResult
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsApi
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
@@ -51,7 +53,8 @@ internal data class VertMatchUiState(
     val sent: Set<String> = emptySet(),
     /** Deleted on VertMatch by the runner: VertMatch keeps them deleted, so the app offers no Send. */
     val known: Set<String> = emptySet(),
-    val message: String? = null,
+    /** How the last action went. */
+    @param:StringRes val message: Int? = null,
 )
 
 /**
@@ -108,14 +111,14 @@ internal class VertMatchConnection(
                         val tokens = exchanged.value
                         vault.tokens = StoredTokens(tokens.accessToken, tokens.refreshToken, expiry(tokens.expiresInSeconds))
                         vault.appStopped = false
-                        publish(Messages.CONNECTED)
+                        publish(R.string.vertmatch_connected)
                     }
                     is VertMatchResult.Failure -> publish(messageFor(exchanged.error))
                 }
             }
             is AuthorizationResult.Denied -> {
                 vault.pendingSignIn = null
-                publish(Messages.DECLINED)
+                publish(R.string.vertmatch_declined)
             }
             // Not the redirect of the sign-in this app started: ignore it.
             AuthorizationResult.Invalid -> Unit
@@ -126,7 +129,7 @@ internal class VertMatchConnection(
     suspend fun disconnect() = serial {
         vault.clear()
         _state.update { it.copy(summary = null) }
-        publish(Messages.DISCONNECTED)
+        publish(R.string.vertmatch_disconnected)
     }
 
     /**
@@ -135,26 +138,26 @@ internal class VertMatchConnection(
      * id is derived from the Health Connect session id, so VertMatch answers `unchanged`.
      */
     suspend fun send(build: OpenVitalsBuild, sessionId: String) = serial {
-        val externalId = externalIdFor(sessionId) ?: return@serial publish(Messages.CANNOT_SEND)
+        val externalId = externalIdFor(sessionId) ?: return@serial publish(R.string.vertmatch_cannot_send)
         val withRoute = reader.isGranted(build, OpenVitalsGroup.ROUTES)
         val fit = when (val file = reader.readFile(build, OpenVitalsPaths.workoutFit(sessionId, withRoute))) {
             is FileResult.Read -> file.bytes
-            FileResult.Denied -> return@serial publish(Messages.NOT_ALLOWED)
+            FileResult.Denied -> return@serial publish(R.string.vertmatch_not_allowed)
             is FileResult.Failed -> return@serial publish(messageForOpenVitals(file.status))
-            FileResult.Unavailable -> return@serial publish(Messages.OPENVITALS_TOO_OLD)
+            FileResult.Unavailable -> return@serial publish(R.string.vertmatch_openvitals_too_old)
         }
         when (val result = call { api.uploadActivity(externalId, fit) }) {
             is VertMatchResult.Success -> when (result.value) {
                 is UploadOutcome.Created, is UploadOutcome.Unchanged -> {
                     vault.markSent(externalId)
-                    publish(Messages.SENT)
+                    publish(R.string.vertmatch_sent)
                 }
                 // The runner deleted it in VertMatch; it stays deleted and is not sent again.
                 is UploadOutcome.Known -> {
                     vault.markKnown(externalId)
-                    publish(Messages.KNOWN)
+                    publish(R.string.vertmatch_known)
                 }
-                is UploadOutcome.Duplicate -> publish(Messages.DUPLICATE)
+                is UploadOutcome.Duplicate -> publish(R.string.vertmatch_duplicate)
             }
             is VertMatchResult.Failure -> publish(messageFor(result.error))
         }
@@ -168,7 +171,7 @@ internal class VertMatchConnection(
         vault.forgetSent(externalId)
         vault.addPendingDelete(externalId)
         flushPendingDeletes()
-        publish(if (externalId in vault.pendingDeletes) Messages.REMOVE_LATER else Messages.REMOVED)
+        publish(if (externalId in vault.pendingDeletes) R.string.vertmatch_remove_later else R.string.vertmatch_removed)
     }
 
     /**
@@ -286,7 +289,7 @@ internal class VertMatchConnection(
         else -> VertMatchStatus.Disconnected
     }
 
-    private fun publish(message: String) = _state.update { it.fromVault().copy(message = message) }
+    private fun publish(@StringRes message: Int) = _state.update { it.fromVault().copy(message = message) }
 
     /** What the vault says now. Called on IO only, like every other vault read. */
     private fun VertMatchUiState.fromVault() = copy(status = currentStatus(), sent = vault.sent, known = vault.known)
@@ -303,53 +306,27 @@ internal class VertMatchConnection(
 
     private fun stoppedFailure() = VertMatchResult.Failure(VertMatchError("app_suspended", 0, "switched off"))
 
-    private fun messageFor(error: VertMatchError): String = when (error.action) {
+    @StringRes
+    private fun messageFor(error: VertMatchError): Int = when (error.action) {
         // Still connected after an expiry means the refresh only failed to get through.
-        ErrorAction.RefreshOrReauthenticate -> if (vault.tokens != null) Messages.TRY_LATER else Messages.SIGN_IN_AGAIN
-        ErrorAction.ReauthenticateOnce, ErrorAction.NoRetryReconnect -> Messages.SIGN_IN_AGAIN
-        ErrorAction.DropConnection -> Messages.ACCOUNT_DELETED
-        ErrorAction.PauseRunner -> Messages.ACCOUNT_SUSPENDED
-        ErrorAction.StopAllCalls -> Messages.APP_STOPPED
-        ErrorAction.RetryWithBackoff -> Messages.TRY_LATER
-        ErrorAction.FixInput -> if (error.code == "not_load_eligible") Messages.NO_DURATION else Messages.REFUSED
+        ErrorAction.RefreshOrReauthenticate -> if (vault.tokens != null) R.string.vertmatch_try_later else R.string.vertmatch_sign_in_again
+        ErrorAction.ReauthenticateOnce, ErrorAction.NoRetryReconnect -> R.string.vertmatch_sign_in_again
+        ErrorAction.DropConnection -> R.string.vertmatch_account_deleted
+        ErrorAction.PauseRunner -> R.string.vertmatch_account_suspended
+        ErrorAction.StopAllCalls -> R.string.vertmatch_app_stopped
+        ErrorAction.RetryWithBackoff -> R.string.vertmatch_try_later
+        ErrorAction.FixInput -> if (error.code == "not_load_eligible") R.string.vertmatch_no_duration else R.string.vertmatch_refused
     }
 
     /** Why OpenVitals gave no FIT file, in the words of the status it answered with. */
-    private fun messageForOpenVitals(status: String?): String = when (status) {
-        "sharing_off" -> Messages.SHARING_OFF
-        "background_read_missing" -> Messages.BACKGROUND_READ_MISSING
-        "rate_limited" -> Messages.OPENVITALS_BUSY
-        OpenVitalsApi.STATUS_NOT_FOUND -> Messages.WORKOUT_GONE
-        "file_too_large" -> Messages.TOO_LARGE
-        else -> Messages.OPENVITALS_FAILED
-    }
-
-    internal object Messages {
-        const val CONNECTED = "VertMatch is connected."
-        const val DECLINED = "VertMatch was not connected."
-        const val DISCONNECTED = "VertMatch is disconnected."
-        const val SENT = "Sent to VertMatch."
-        const val KNOWN = "You deleted this workout on VertMatch, so it is not sent again."
-        const val DUPLICATE = "VertMatch already has this workout from another app."
-        const val REMOVED = "Removed from VertMatch."
-        const val REMOVE_LATER = "VertMatch could not be reached. The workout is removed there on the next try."
-        const val CANNOT_SEND = "This workout cannot be sent."
-        const val NO_DURATION = "VertMatch needs a workout with a duration."
-        const val REFUSED = "VertMatch did not accept this workout."
-        const val SIGN_IN_AGAIN = "Connect VertMatch again to continue."
-        const val ACCOUNT_DELETED = "Your VertMatch account was deleted, so the connection was removed."
-        const val ACCOUNT_SUSPENDED = "Your VertMatch account is suspended."
-        const val APP_STOPPED = "VertMatch has switched off access for OpenBridge."
-        const val TRY_LATER = "VertMatch could not be reached. Try again later."
-        const val NOT_ALLOWED = "Allow OpenBridge to read workouts from OpenVitals first."
-        const val SHARING_OFF = "Sharing is off in OpenVitals. Turn it on there first."
-        const val BACKGROUND_READ_MISSING =
-            "OpenVitals may not read Health Connect while it is closed. Allow background reads in its sharing settings."
-        const val OPENVITALS_BUSY = "Health Connect is asking OpenVitals to slow down. Try again in a few minutes."
-        const val WORKOUT_GONE = "OpenVitals no longer has this workout."
-        const val TOO_LARGE = "This workout's file is larger than VertMatch accepts."
-        const val OPENVITALS_FAILED = "OpenVitals could not write this workout's file. Try again."
-        const val OPENVITALS_TOO_OLD = "This OpenVitals cannot share a workout as a file. Update OpenVitals."
+    @StringRes
+    private fun messageForOpenVitals(status: String?): Int = when (status) {
+        "sharing_off" -> R.string.bridge_sharing_off
+        "background_read_missing" -> R.string.vertmatch_background_read_missing
+        "rate_limited" -> R.string.vertmatch_openvitals_busy
+        OpenVitalsApi.STATUS_NOT_FOUND -> R.string.vertmatch_workout_gone
+        "file_too_large" -> R.string.vertmatch_too_large
+        else -> R.string.vertmatch_openvitals_failed
     }
 
     companion object {

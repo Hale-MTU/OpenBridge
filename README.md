@@ -125,6 +125,12 @@ export JAVA_HOME=/opt/android-studio/jbr ANDROID_HOME=$HOME/Android/Sdk LC_ALL=e
 ./gradlew verifyCi    # the whole gate: tests, the debug build, lint
 ```
 
+## Languages
+
+The app's texts are in `app/src/main/res/values/strings.xml`, in English, with a `values-<language>/strings.xml` for each of the 16 languages OpenVitals also offers. A new text goes in all of them in the same commit: lint, part of `verifyCi`, fails on a text a language lacks, on a missing plural form and on a placeholder that does not match. Use OpenVitals' words for what the two apps share, such as the data groups and the offline maps. Android lists the languages in the app's settings from Android 13 on (`generateLocaleConfig` in `app/build.gradle.kts`).
+
+These stay in English in every language: the satellite checks' notes and refusals, which are measurements for a bug report, and the reasons that come from a server, from Android or from OpenVitals, such as `sharing_off`.
+
 ## Releases
 
 Nightly and versioned builds are signed and published to [GitHub releases](https://github.com/Hale-MTU/OpenBridge/releases) by the same pipeline as OpenVitals and OpenWatch: a gate on every pull request and push (`./gradlew verifyCi` locally), a nightly at 01:00 UTC, and a version for each `vX.Y.Z` tag, approved before it becomes the stable release. [docs/releasing.md](docs/releasing.md) has the steps, the version code counter, and the secrets and variables the repository needs.
