@@ -45,6 +45,7 @@ class SatelliteData internal constructor(
     private val now: () -> Instant,
 ) {
     private val file: File get() = File(folder, FILE)
+    private val rinexFile: File get() = File(folder, RINEX_FILE)
 
     private val _status = MutableStateFlow(readStatus())
     val status: StateFlow<SatelliteStatus> = _status.asStateFlow()
@@ -55,7 +56,8 @@ class SatelliteData internal constructor(
         prefs.edit { putBoolean(KEY_ENABLED, on) }
         if (!on) {
             file.delete()
-            prefs.edit { remove(KEY_MADE_AT); remove(KEY_NOTES); remove(KEY_FAILURE) }
+            rinexFile.delete()
+            prefs.edit { remove(KEY_MADE_AT); remove(KEY_NOTES); remove(KEY_FAILURE); remove(KEY_RINEX_AT) }
         }
         _status.value = readStatus()
     }
@@ -67,9 +69,7 @@ class SatelliteData internal constructor(
         val at = now()
         kept(at)?.let { return it }
         return try {
-            val broadcast = Broadcast()
-            broadcast.add(fetchRinex(at))
-            val (agnss, notes) = Agnss.build(broadcast, at)
+            val (agnss, notes) = Agnss.build(broadcast(at), at)
             Agnss.validateFresh(agnss, at)
             folder.mkdirs()
             file.writeBytes(agnss)
@@ -86,6 +86,24 @@ class SatelliteData internal constructor(
             _status.value = readStatus()
             SatelliteResult.Failed(reason)
         }
+    }
+
+    /**
+     * The broadcast orbits of now: the download kept for [REUSE], else a new one. The watch asks
+     * for its broadcast file and then the predicted orbits, which are checked against these, so
+     * both are made from one download.
+     */
+    @Synchronized
+    internal fun broadcast(at: Instant): Broadcast {
+        val keptAt = prefs.getLong(KEY_RINEX_AT, 0L).takeIf { it > 0 }?.let(Instant::ofEpochMilli)
+        val kept = keptAt?.takeIf { !it.isAfter(at) && Duration.between(it, at) <= REUSE }
+            ?.let { runCatching { rinexFile.readText(Charsets.US_ASCII) }.getOrNull() }
+        val text = kept ?: fetchRinex(at).also { fetched ->
+            folder.mkdirs()
+            rinexFile.writeText(fetched, Charsets.US_ASCII)
+            prefs.edit { putLong(KEY_RINEX_AT, at.toEpochMilli()) }
+        }
+        return Broadcast().also { it.add(text) }
     }
 
     private fun kept(at: Instant): SatelliteResult.Ready? {
@@ -128,6 +146,8 @@ class SatelliteData internal constructor(
         val REUSE: Duration = Duration.ofMinutes(15)
 
         private const val FILE = "HW_AGNSS_RTCM_33"
+        private const val RINEX_FILE = "brdc.rnx"
+        private const val KEY_RINEX_AT = "rinex_at"
         private const val MAX_RINEX = 64 * 1024 * 1024
         private const val TIMEOUT_MILLIS = 20_000
         private const val KEY_ENABLED = "enabled"
@@ -156,12 +176,13 @@ class SatelliteData internal constructor(
             instance ?: SatelliteData(
                 context.applicationContext.getSharedPreferences("satellites", Context.MODE_PRIVATE),
                 File(context.applicationContext.filesDir, "satellites"),
-                ::httpGet,
+                ::download,
                 Instant::now,
             ).also { instance = it }
         }
 
-        private fun httpGet(url: String): ByteArray {
+        /** A file over HTTPS, the user agent naming OpenBridge; throws where the server does not give it. */
+        internal fun download(url: String): ByteArray {
             val connection = URL(url).openConnection() as HttpURLConnection
             connection.connectTimeout = TIMEOUT_MILLIS
             connection.readTimeout = TIMEOUT_MILLIS
