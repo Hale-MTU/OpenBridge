@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -63,7 +62,6 @@ fun BridgeScreen(state: BridgeUiState, actions: BridgeActions) {
 @Composable
 private fun Header(state: BridgeUiState, actions: BridgeActions) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineSmall)
         if (state.build == null) {
             Text(stringResource(R.string.bridge_no_openvitals))
             return@Column
@@ -101,7 +99,7 @@ private fun Header(state: BridgeUiState, actions: BridgeActions) {
 /** The services the bridge can pass data on to. Each has a screen of its own. */
 @Composable
 private fun ServicesCard(actions: BridgeActions) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.bridge_services), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.bridge_maps_body))
@@ -116,7 +114,7 @@ private fun ServicesCard(actions: BridgeActions) {
 
 @Composable
 private fun GroupCard(state: GroupState, actions: BridgeActions) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
