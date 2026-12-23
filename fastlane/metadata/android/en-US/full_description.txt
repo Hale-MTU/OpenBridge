@@ -16,6 +16,6 @@ There is no OpenBridge account, no ads and no analytics.
 
 Privacy
 
-OpenBridge reads only the data groups you allow and keeps no copy of your health data. Your sign-in to a service is encrypted on your phone. What is sent and received is listed at https://docs.hale.ngo/openbridge/privacy
+OpenBridge reads only the data groups you allow and keeps no copy of your health data. Your sign-in to a service is encrypted on your phone. What is sent and received is listed at https://hale.ngo/docs/openbridge/privacy/
 
 OpenBridge needs OpenVitals. It is free software under the AGPL-3.0-or-later licence, published by Hale, a non-profit association in Estonia. Source code: https://github.com/Hale-MTU/OpenBridge
