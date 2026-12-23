@@ -77,11 +77,11 @@ class PredictedData internal constructor(
         return try {
             val (seed, version) = seed(at)
             val files = PredictedOrbits.build(seed, at.epochSecond) ?: throw IOException("Huawei's file cannot be read")
-            val notes = PredictedOrbitsCheck.check(files, satellites.broadcast(at), at.epochSecond)
+            val checked = PredictedOrbitsCheck.check(files, satellites.broadcast(at), at.epochSecond)
             folder.mkdirs()
             val written = File(folder, "$SET_FILE.part")
             ZipOutputStream(written.outputStream()).use { zip ->
-                for (file in files) {
+                for (file in checked.files) {
                     zip.putNextEntry(ZipEntry(file.name))
                     zip.write(file.bytes)
                     zip.closeEntry()
@@ -92,7 +92,7 @@ class PredictedData internal constructor(
                 putLong(KEY_SLOT, slot)
                 putLong(KEY_MADE_AT, at.toEpochMilli())
                 putString(KEY_MADE_FROM, version)
-                putString(KEY_NOTES, notes.joinToString("\n"))
+                putString(KEY_NOTES, checked.notes.joinToString("\n"))
                 remove(KEY_FAILURE)
             }
             // Switched off while it was made: nothing is kept.

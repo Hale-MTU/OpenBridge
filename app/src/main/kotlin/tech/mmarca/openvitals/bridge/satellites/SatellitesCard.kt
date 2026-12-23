@@ -75,8 +75,8 @@ private fun PredictedOrbitsSwitch(status: PredictedStatus, onEnabled: (Boolean) 
             "Update can end in \"timed out\". With this on, the bridge downloads the file Huawei Health makes them from " +
             "(HiEE.dat, about 460 KB, at most once a day) from Huawei's servers, without an account, and converts it " +
             "as Huawei Health does. Huawei sees your phone's IP address and that the file was downloaded. Each set is " +
-            "checked against the broadcast orbits before a watch gets it, and refused if any satellite is out of place: " +
-            "wrong data has damaged watches.",
+            "checked against the broadcast orbits before a watch gets it, as wrong data has damaged watches: a satellite " +
+            "out of place is left out, and with several out of place the set is refused.",
         style = MaterialTheme.typography.bodySmall,
     )
     if (!status.enabled) return

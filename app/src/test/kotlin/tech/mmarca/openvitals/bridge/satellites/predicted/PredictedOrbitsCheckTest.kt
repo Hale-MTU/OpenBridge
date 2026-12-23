@@ -11,10 +11,11 @@ import tech.mmarca.openvitals.bridge.satellites.GnssTime
 import tech.mmarca.openvitals.bridge.satellites.Navigation
 
 /**
- * The check on sets made from BKG's broadcast snapshot of 2026-12-22 (GPS 1-6, GLONASS 1-4,
- * Galileo 2-5, BeiDou 19-22) rather than from Huawei's seed, which stays out of the repository:
+ * The check on sets made from BKG's broadcast snapshot of 2026-12-22 (GPS 1-6, GLONASS 1-4 and 1
+ * again as 5, Galileo 2-5, BeiDou 19-22) rather than from Huawei's seed, which stays out of the repository:
  * each satellite's broadcast orbit carried to three two-hour slots, written as the converter
- * writes its records. Such a set passes; one fault anywhere refuses it.
+ * writes its records. Such a set passes; a satellite out of place is taken out of it, and several,
+ * or any fault in the files, refuse it.
  */
 class PredictedOrbitsCheckTest {
 
@@ -25,25 +26,69 @@ class PredictedOrbitsCheckTest {
     private val slots = 3
 
     private val broadcast = Broadcast().also {
-        it.add(javaClass.getResourceAsStream("/satellites/brdc_2026-12-22T1743Z.rnx")!!.use { s -> s.readBytes().decodeToString() })
+        val snapshot = javaClass.getResourceAsStream("/satellites/brdc_2026-12-22T1743Z.rnx")!!.use { s -> s.readBytes().decodeToString() }
+        it.add(snapshot)
+        // Four must be left to compare when one is taken out.
+        it.add(snapshot.replace("R01 ", "R05 "))
     }
 
     private fun check(files: List<PredictedFile>) = PredictedOrbitsCheck.check(files, broadcast, unixNow, minSlots = slots)
 
     @Test
     fun `a set where every satellite is where the broadcast puts it passes`() {
-        val notes = check(set())
+        val files = set()
+        val checked = check(files)
+        val notes = checked.notes
 
         assertThat(notes).hasSize(5)
         assertThat(notes.first()).startsWith("GPS: 3 slots, up to 6 satellites, 6 checked against the broadcast")
-        assertThat(notes.last()).startsWith("GLONASS: 3 slots, up to 4 satellites, 4 checked against the broadcast")
+        assertThat(notes.last()).startsWith("GLONASS: 3 slots, up to 5 satellites, 5 checked against the broadcast")
+        assertThat(checked.files).isEqualTo(files)
     }
 
     @Test
-    fun `a GPS orbit kilometres off is refused`() {
-        val refused = assertThrows(PredictedOrbitsCheck.Refused::class.java) { check(set(gpsMeanAnomalyError = 1e-4)) }
+    fun `a satellite that is not where the broadcast puts it is taken out of every slot, the rest as they were`() {
+        val files = set(gpsOut = setOf(1), gpsMeanAnomalyError = 1e-4)
 
-        assertThat(refused.message).startsWith("HW_PGNSS_GPS 1")
+        val checked = check(files)
+
+        assertThat(checked.notes.first()).startsWith("GPS: 3 slots, up to 5 satellites, 5 checked against the broadcast")
+        assertThat(checked.notes.last()).matches("GPS 1 left out: \\d+ m from where the broadcast puts it")
+        for (k in 0 until slots) {
+            val before = gpsRecords(files, k)
+            assertThat(before.map { it.first() }).containsExactly(0, 1, 2, 3, 4, 5).inOrder()
+            assertThat(gpsRecords(checked.files, k)).isEqualTo(before.drop(1))
+        }
+        assertThat(checked.files.map { it.bytes.size }).isEqualTo(files.map { it.bytes.size })
+        assertThat(checked.files.drop(1)).isEqualTo(files.drop(1))
+    }
+
+    @Test
+    fun `a GLONASS satellite out of place is taken out of every quarter hour's block`() {
+        val checked = check(set(glonassSecondsOut = 18, glonassOut = setOf(3)))
+
+        assertThat(checked.notes.last()).startsWith("GLONASS 3 left out: ")
+        val glonass = checked.files[1].bytes
+        for (block in 0 until slots * 8) {
+            val at = PredictedOrbits.INDEX_BYTES + block * GLONASS_BLOCK_BYTES
+            assertThat(glonass[at].toInt()).isEqualTo(4)
+            assertThat((0 until 5).map { glonass[at + BLOCK_COUNT_BYTES + it * GLONASS_RECORD_BYTES + GlonassLayout.SVID].toInt() }).containsExactly(0, 1, 3, 4, 0).inOrder()
+        }
+    }
+
+    @Test
+    fun `more than two satellites out of place refuse the set`() {
+        val refused = assertThrows(PredictedOrbitsCheck.Refused::class.java) { check(set(gpsOut = setOf(1, 2, 4), gpsMeanAnomalyError = 1e-4)) }
+
+        assertThat(refused.message).matches("GPS \\d is \\d+ m from where the broadcast puts it, and 2 more satellites are out of place")
+        assertThat(check(set(gpsOut = setOf(1, 2), gpsMeanAnomalyError = 1e-4)).notes.filter { "left out" in it }).hasSize(2)
+    }
+
+    @Test
+    fun `a set left with too few satellites to compare is refused, naming the one out of place`() {
+        val refused = assertThrows(PredictedOrbitsCheck.Refused::class.java) { check(set(glonassOut = setOf(2, 3), glonassSecondsOut = 18)) }
+
+        assertThat(refused.message).matches("GLONASS \\d is \\d+ m from where the broadcast puts it; without it, HW_PGNSS_GLONASS: 3 satellites could be compared with the broadcast")
     }
 
     @Test
@@ -94,15 +139,27 @@ class PredictedOrbitsCheckTest {
         return doubleArrayOf(n.get("${axis}x"), n.get("${axis}y"), n.get("${axis}z"))
     }
 
-    /** The six files, from the broadcast orbits; the arguments put faults in them. */
-    private fun set(gpsMeanAnomalyError: Double = 0.0, glonassSecondsOut: Long = 0): List<PredictedFile> {
+    /** The records of a slot of the GPS file, each its bytes. */
+    private fun gpsRecords(files: List<PredictedFile>, slot: Int): List<List<Int>> {
+        val gps = files.first().bytes
+        val at = PredictedOrbits.INDEX_BYTES + slot * GPS_BLOCK_BYTES
+        return (0 until gps[at]).map { i -> List(GPS_RECORD_BYTES) { gps[at + BLOCK_COUNT_BYTES + i * GPS_RECORD_BYTES + it].toInt() } }
+    }
+
+    /** The six files, from the broadcast orbits; the arguments put faults in them, in the satellites named. */
+    private fun set(
+        gpsMeanAnomalyError: Double = 0.0,
+        gpsOut: Set<Int> = (1..32).toSet(),
+        glonassSecondsOut: Long = 0,
+        glonassOut: Set<Int> = (1..24).toSet(),
+    ): List<PredictedFile> {
         val files = HashMap<String, ByteArray>()
         for (c in listOf(Constellation.GPS, Constellation.GALILEO, Constellation.BEIDOU, Constellation.QZSS)) {
             // QZSS is not in the snapshot: GPS's orbits stand in for it.
             val source = if (c == Constellation.QZSS) Constellation.GPS else c
-            files[PredictedOrbits.fileName(c)] = keplerFile(c, source, if (c == Constellation.GPS) gpsMeanAnomalyError else 0.0)
+            files[PredictedOrbits.fileName(c)] = keplerFile(c, source, if (c == Constellation.GPS) gpsMeanAnomalyError else 0.0, gpsOut)
         }
-        files[PredictedOrbits.fileName(Constellation.GLONASS)] = glonassFile(glonassSecondsOut)
+        files[PredictedOrbits.fileName(Constellation.GLONASS)] = glonassFile(glonassSecondsOut, glonassOut)
         files[PredictedOrbits.EXTRA_FILE] = ByteArray(EXTRA_FILE_BYTES).also {
             putU32(it, it.size - 16, gpsNow - 3_600)
             putU32(it, it.size - 12, gpsNow + 7 * SECONDS_PER_DAY)
@@ -116,7 +173,7 @@ class PredictedOrbitsCheckTest {
         else -> GnssSystem.GPS
     }
 
-    private fun keplerFile(c: Constellation, source: Constellation, meanAnomalyError: Double): ByteArray {
+    private fun keplerFile(c: Constellation, source: Constellation, meanAnomalyError: Double, out: Set<Int>): ByteArray {
         val size = blockBytes(c)
         val index = ByteArray(PredictedOrbits.INDEX_BYTES)
         val lag = if (c == Constellation.BEIDOU) BDT_OFFSET_SECONDS else 0
@@ -128,7 +185,7 @@ class PredictedOrbitsCheckTest {
                 block[0] = navigations.size.toByte()
                 navigations.forEachIndexed { i, n ->
                     val orbit = carried(source, n, time - n.toe())
-                    orbit.meanAnomaly += meanAnomalyError
+                    if (n.svid in out) orbit.meanAnomaly += meanAnomalyError
                     encodeRecord(c, orbit, time - lag, n.svid, false, block, BLOCK_COUNT_BYTES + i * recordBytes(c))
                 }
             }
@@ -154,15 +211,15 @@ class PredictedOrbitsCheckTest {
         }
     }
 
-    private fun glonassFile(secondsOut: Long): ByteArray {
+    private fun glonassFile(secondsOut: Long, out: Set<Int>): ByteArray {
         val index = ByteArray(PredictedOrbits.INDEX_BYTES)
         val blocks = (0 until slots * 8).map { j ->
             val utc = firstSlot + j * GLONASS_STEP_SECONDS
             if (j % 8 == 7) writeIndexSlot(index, j / 8, firstSlot + SECONDS_PER_HOUR + (j / 8) * SLOT_SECONDS, PredictedOrbits.INDEX_BYTES + (j / 8).toLong() * GLONASS_SLOT_BYTES, GLONASS_SLOT_BYTES.toLong())
-            val gps = GnssTime.gps(utc + GnssTime.GPS_EPOCH_UNIX) + secondsOut
             ByteArray(GLONASS_BLOCK_BYTES).also { block ->
-                block[0] = 4
-                for (svid in 1..4) {
+                block[0] = 5
+                for (svid in 1..5) {
+                    val gps = GnssTime.gps(utc + GnssTime.GPS_EPOCH_UNIX) + if (svid in out) secondsOut else 0
                     val n = broadcast.records.getValue(GnssSystem.GLONASS to svid).minBy { kotlin.math.abs(it.epoch - gps) }
                     val position = OrbitPositions.glonass(state(n, "x"), state(n, "vx"), state(n, "ax"), gps - n.epoch)
                     // The velocity from a second's step either side, close enough for a record.

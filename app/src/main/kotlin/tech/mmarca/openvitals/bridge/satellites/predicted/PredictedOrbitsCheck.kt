@@ -8,16 +8,19 @@ import kotlin.math.abs
 
 /**
  * The check a set of predicted orbits must pass before a watch is given it: wrong satellite data
- * has broken watches for good, so a set with any fault is refused whole. Each file's index and
- * blocks must line up and every record's time match its slot; every orbit must be one a
- * satellite of its system can fly; each satellite's path must join up from one record to the
- * next; and in the first slot, each satellite must be where the broadcast orbits OpenBridge
- * downloads from BKG put it now. Returns a line per system on what was checked; throws
- * [Refused] with the first fault.
+ * has broken watches for good. Each file's index and blocks must line up and every record's time
+ * match its slot; every orbit must be one a satellite of its system can fly; and each satellite's
+ * path must join up from one record to the next: a fault there is the conversion's, and refuses
+ * the set whole. In the first slot, each satellite must be where the broadcast orbits OpenBridge
+ * downloads from BKG put it now. One that is not may have been moved since Huawei made its file,
+ * and is taken out of the set, which is then checked again; more than [MAX_OUT_OF_PLACE] refuse it.
  */
 internal object PredictedOrbitsCheck {
 
     class Refused(reason: String) : IllegalArgumentException(reason)
+
+    /** The files that may be given, any satellite out of place taken out of them, and a line per system on what was checked. */
+    class Checked(val files: List<PredictedFile>, val notes: List<String>)
 
     /**
      * How far, in metres, a satellite may be from where the broadcast puts it now. Huawei's own
@@ -29,6 +32,12 @@ internal object PredictedOrbitsCheck {
 
     /** How far a satellite's path may jump from one record to the next; the fits join within 3 m. */
     const val JOIN_LIMIT_METRES = 100.0
+
+    /**
+     * Satellites that may be taken out as out of place before the set is refused, as with the
+     * current orbits: BeiDou's geostationary ones, which Huawei's file holds, are moved every few days.
+     */
+    const val MAX_OUT_OF_PLACE = 2
 
     /** Slots a file must hold: 36 make three days, a few may be missing at the far end. */
     const val MIN_SLOTS = 33
@@ -57,15 +66,63 @@ internal object PredictedOrbitsCheck {
         Constellation.QZSS -> GnssSystem.QZSS
     }
 
-    fun check(files: List<PredictedFile>, broadcast: Broadcast, unixNow: Long, minSlots: Int = MIN_SLOTS): List<String> {
+    /** Checks [files] for [unixNow]; throws [Refused] with the first fault. */
+    fun check(files: List<PredictedFile>, broadcast: Broadcast, unixNow: Long, minSlots: Int = MIN_SLOTS): Checked {
+        val outOfPlace = OutOfPlace()
+        val notes = pass(files, broadcast, unixNow, minSlots, outOfPlace)
+        if (outOfPlace.metres.isEmpty()) return Checked(files, notes)
+        val moved = outOfPlace.metres.maxBy { it.value }.let { (satellite, metres) -> "${satellite.first.name} ${satellite.second} is $metres m from where the broadcast puts it" }
+        val others = outOfPlace.metres.size - 1
+        if (others >= MAX_OUT_OF_PLACE) refuse("$moved, and $others more satellites are out of place")
+        val kept = files.map { file -> without(file, outOfPlace.metres.keys) }
+        val still = OutOfPlace()
+        val keptNotes = try {
+            pass(kept, broadcast, unixNow, minSlots, still)
+        } catch (left: Refused) {
+            refuse("$moved; without it, ${left.message}")
+        }
+        if (still.metres.isNotEmpty()) refuse("$moved and could not be taken out")
+        return Checked(kept, keptNotes + outOfPlace.metres.map { (satellite, metres) -> "${satellite.first.name} ${satellite.second} left out: $metres m from where the broadcast puts it" })
+    }
+
+    /** The satellites the broadcast puts elsewhere, each with how many metres away at most. */
+    private class OutOfPlace {
+        val metres = LinkedHashMap<Pair<Constellation, Int>, Long>()
+
+        fun add(c: Constellation, svid: Int, gap: Double) {
+            metres[c to svid] = maxOf(metres[c to svid] ?: 0, gap.toLong())
+        }
+    }
+
+    /** [file] without the records of [satellites]: in every block those after one move up, as if the seed had not held it. */
+    private fun without(file: PredictedFile, satellites: Set<Pair<Constellation, Int>>): PredictedFile {
+        val c = Constellation.entries.firstOrNull { PredictedOrbits.fileName(it) == file.name } ?: return file
+        val gone = satellites.filter { it.first == c }.map { it.second }
+        if (gone.isEmpty()) return file
+        val (block, stride) = if (c == Constellation.GLONASS) GLONASS_BLOCK_BYTES to GLONASS_RECORD_BYTES else blockBytes(c) to recordBytes(c)
+        // Every record begins with its satellite's number less one.
+        val out = file.bytes.copyOf()
+        for (at in PredictedOrbits.INDEX_BYTES until out.size step block) {
+            val records = at + BLOCK_COUNT_BYTES
+            val count = file.bytes[at].toInt() and 0xFF
+            val kept = (0 until count).filter { (file.bytes[records + it * stride].toInt() and 0xFF) + 1 !in gone }
+            out.fill(0, records, records + count * stride)
+            kept.forEachIndexed { i, from -> file.bytes.copyInto(out, records + i * stride, records + from * stride, records + (from + 1) * stride) }
+            out[at] = kept.size.toByte()
+        }
+        return PredictedFile(file.name, out)
+    }
+
+    /** One pass over [files]: a line per system, the satellites the broadcast puts elsewhere noted in [outOfPlace]. */
+    private fun pass(files: List<PredictedFile>, broadcast: Broadcast, unixNow: Long, minSlots: Int, outOfPlace: OutOfPlace): List<String> {
         if (files.map { it.name } != PredictedOrbits.FILE_NAMES) refuse("files are not the six the watch takes")
         val byName = files.associate { it.name to it.bytes }
         val gpsNow = GnssTime.gps(unixNow)
         val notes = ArrayList<String>()
         for (c in listOf(Constellation.GPS, Constellation.GALILEO, Constellation.BEIDOU, Constellation.QZSS)) {
-            notes += checkKepler(c, byName.getValue(PredictedOrbits.fileName(c)), broadcast, gpsNow, minSlots)
+            notes += checkKepler(c, byName.getValue(PredictedOrbits.fileName(c)), broadcast, gpsNow, minSlots, outOfPlace)
         }
-        notes += checkGlonass(byName.getValue(PredictedOrbits.fileName(Constellation.GLONASS)), broadcast, gpsNow, minSlots)
+        notes += checkGlonass(byName.getValue(PredictedOrbits.fileName(Constellation.GLONASS)), broadcast, gpsNow, minSlots, outOfPlace)
         checkExtra(byName.getValue(PredictedOrbits.EXTRA_FILE), gpsNow)
         return notes
     }
@@ -161,7 +218,7 @@ internal object PredictedOrbitsCheck {
         n.get("cic"), n.get("cis"),
     )
 
-    private fun checkKepler(c: Constellation, file: ByteArray, broadcast: Broadcast, gpsNow: Long, minSlots: Int): String {
+    private fun checkKepler(c: Constellation, file: ByteArray, broadcast: Broadcast, gpsNow: Long, minSlots: Int, outOfPlace: OutOfPlace): String {
         val name = PredictedOrbits.fileName(c)
         val stride = recordBytes(c)
         val slots = slots(name, file, blockBytes(c), minSlots)
@@ -204,9 +261,9 @@ internal object PredictedOrbitsCheck {
             val navigation = broadcast.nearestToe(system(c), k.svid, gpsNow.toDouble())?.takeIf { flying(c, it) } ?: continue
             val there = OrbitPositions.kepler(broadcastKepler(c, navigation), gpsNow - navigation.toe())
             val gap = OrbitPositions.distance(OrbitPositions.kepler(k, tk), there)
-            worst = maxOf(worst, gap)
-            if (gap > BROADCAST_LIMIT_METRES) refuse("$name ${k.svid} is ${gap.toInt()} m from where the broadcast puts it")
             compared++
+            // Written so that a figure that is no number does not pass.
+            if (!(gap <= BROADCAST_LIMIT_METRES)) outOfPlace.add(c, k.svid, gap) else worst = maxOf(worst, gap)
         }
         if (c != Constellation.QZSS && compared < MIN_COMPARED) refuse("$name: $compared satellites could be compared with the broadcast")
         return note(c, slots.size, satellites, compared, decoded.first().size - compared, worst, worstJoin)
@@ -214,7 +271,7 @@ internal object PredictedOrbitsCheck {
 
     private class GlonassRecord(val svid: Int, val gps: Long, val position: DoubleArray, val velocity: DoubleArray, val acceleration: DoubleArray)
 
-    private fun checkGlonass(file: ByteArray, broadcast: Broadcast, gpsNow: Long, minSlots: Int): String {
+    private fun checkGlonass(file: ByteArray, broadcast: Broadcast, gpsNow: Long, minSlots: Int, outOfPlace: OutOfPlace): String {
         val name = PredictedOrbits.fileName(Constellation.GLONASS)
         val slots = slots(name, file, GLONASS_SLOT_BYTES, minSlots)
         if (slots.first().time > gpsNow + SLOT_SECONDS) refuse("$name starts after the two hours from now")
@@ -277,9 +334,8 @@ internal object PredictedOrbitsCheck {
                 r.gps - navigation.epoch,
             )
             val gap = OrbitPositions.distance(DoubleArray(AXES) { r.position[it] * 1000 }, there)
-            worst = maxOf(worst, gap)
-            if (gap > BROADCAST_LIMIT_METRES) refuse("$name ${r.svid} is ${gap.toInt()} m from where the broadcast puts it")
             compared += r.svid
+            if (!(gap <= BROADCAST_LIMIT_METRES)) outOfPlace.add(Constellation.GLONASS, r.svid, gap) else worst = maxOf(worst, gap)
         }
         if (compared.size < MIN_COMPARED) refuse("$name: ${compared.size} satellites could be compared with the broadcast")
         val unchecked = firstSlot.map { it.svid }.toSet().size - compared.size

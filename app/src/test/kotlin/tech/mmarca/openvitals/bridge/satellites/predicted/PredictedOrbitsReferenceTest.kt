@@ -55,7 +55,7 @@ class PredictedOrbitsReferenceTest {
             File(case, "brdc.rnx").takeIf { it.isFile }?.let { rinex ->
                 val broadcast = Broadcast().also { it.add(rinex.readText()) }
                 runCatching { PredictedOrbitsCheck.check(built, broadcast, time) }
-                    .onSuccess { notes -> notes.forEach { println("${case.name} $it") } }
+                    .onSuccess { checked -> checked.notes.forEach { println("${case.name} $it") } }
                     .onFailure { faults += "${case.name}: refused, ${it.message}" }
             }
         }
