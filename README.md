@@ -109,7 +109,7 @@ Install OpenVitals before the bridge. Android may not offer a permission that an
 
 - `openvitals/OpenVitalsApi.kt`: the API's names, copied from `sharing/contract/DataSharingContract.kt` in the [OpenVitals](https://github.com/Hale-MTU/OpenVitals) repository. Keep the two in step.
 - `openvitals/OpenVitalsReader.kt`: finds the installed build and reads any table into rows.
-- `ui/`: the first screen and its ViewModel.
+- `ui/`: the first screen and its ViewModel, the top bar and card every screen uses, and the theme (OpenVitals' colours, light or dark as the phone is).
 - `maps/`: the mirror (its listings, a map's header, the elevation tiles of an area, resumable downloads), the download job, the maps waiting on the phone, the hand-off to OpenVitals, and the map screen.
 - `satellites/`: the broadcast ephemerides read (RINEX 3 and 4, `.Z` and `.gz`), made into RTCM 3 and checked fresh (`Agnss`, a port of weinav-forge's public-data path), the download and its 15-minute reuse, the provider OpenWatch calls, and the switches on the first screen. `satellites/predicted/`: Huawei's `HiEE.dat` (`HuaweiSeed`), the port of huac's converter (`Pgnss*`, `PredictedOrbits`) and the check against the broadcast orbits (`PredictedOrbitsCheck`, `OrbitPositions`); `PredictedData` downloads, converts, checks and keeps the set.
 - `vertmatch/` (in `app`): the VertMatch screen, the connection (sign-in, send, delete, summary) and the encrypted token store.

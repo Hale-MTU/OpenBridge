@@ -4,8 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.Instant
@@ -24,6 +26,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import tech.mmarca.openvitals.bridge.R
+import tech.mmarca.openvitals.bridge.ui.BridgeCard
 
 /** The switches for satellite data for OpenWatch's watches, what they do, and how the last files went. */
 @Composable
@@ -33,21 +36,23 @@ fun SatellitesCard() {
     val predicted = remember(context) { PredictedData.get(context) }
     val status by data.status.collectAsStateWithLifecycle()
     val predictedStatus by predicted.status.collectAsStateWithLifecycle()
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier
+                    .toggleable(value = status.enabled, role = Role.Switch) { on ->
+                        data.setEnabled(on)
+                        if (!on) predicted.setEnabled(false)
+                    }
+                    .heightIn(min = 48.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(R.string.satellites_title),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.weight(1f),
                 )
-                Switch(
-                    checked = status.enabled,
-                    onCheckedChange = { on ->
-                        data.setEnabled(on)
-                        if (!on) predicted.setEnabled(false)
-                    },
-                )
+                Switch(checked = status.enabled, onCheckedChange = null)
             }
             Text(
                 stringResource(R.string.satellites_body),
@@ -74,13 +79,19 @@ private fun shortTime(at: Instant): String =
 /** The second switch: Huawei's predicted orbits, downloaded from Huawei, and how the last set went. */
 @Composable
 private fun PredictedOrbitsSwitch(status: PredictedStatus, onEnabled: (Boolean) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
+    Row(
+        modifier = Modifier
+            .padding(top = 12.dp)
+            .toggleable(value = status.enabled, role = Role.Switch, onValueChange = onEnabled)
+            .heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             stringResource(R.string.predicted_title),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.weight(1f),
         )
-        Switch(checked = status.enabled, onCheckedChange = onEnabled)
+        Switch(checked = status.enabled, onCheckedChange = null)
     }
     Text(
         stringResource(R.string.predicted_body),

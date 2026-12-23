@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -25,17 +27,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import java.text.DateFormat
 import java.util.Date
 import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
+import tech.mmarca.openvitals.bridge.ui.BridgeCard
 
 /** What the screen can ask its host to do. */
 class MapsActions(
-    val onBack: () -> Unit,
     val onOpen: (String) -> Unit,
     val onUp: () -> Unit,
     val onSelect: (MirrorEntry.Map) -> Unit,
@@ -96,8 +100,6 @@ fun MapsScreen(state: MapsUiState, actions: MapsActions) {
 @Composable
 private fun Header(state: MapsUiState, actions: MapsActions) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = actions.onBack) { Text(stringResource(R.string.action_back)) }
-        Text(stringResource(R.string.maps_title), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.maps_intro))
         when {
             state.targets.isEmpty() -> Text(
@@ -119,7 +121,7 @@ private fun Header(state: MapsUiState, actions: MapsActions) {
 
 @Composable
 private fun MessageCard(@StringRes message: Int, onDismiss: () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(stringResource(message))
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
@@ -131,7 +133,7 @@ private fun MessageCard(@StringRes message: Int, onDismiss: () -> Unit) {
 private fun DownloadCard(download: DownloadState, actions: MapsActions) {
     val context = LocalContext.current
     val name = MapsforgeMirror.displayName(download.progress.stem)
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when {
                 download.running -> {
@@ -164,7 +166,7 @@ private fun DownloadCard(download: DownloadState, actions: MapsActions) {
 @Composable
 private fun ReadyCard(set: MapSet, canSend: Boolean, sent: Boolean, actions: MapsActions) {
     val context = LocalContext.current
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(set.name, style = MaterialTheme.typography.titleMedium)
             set.map?.let { Text(stringResource(R.string.maps_map_size, Formatter.formatShortFileSize(context, it.length()))) }
@@ -186,7 +188,7 @@ private fun ReadyCard(set: MapSet, canSend: Boolean, sent: Boolean, actions: Map
 
 @Composable
 private fun StoppedCard(stem: String, actions: MapsActions) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(MapsforgeMirror.displayName(stem), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.maps_stopped))
@@ -214,7 +216,7 @@ private fun SelectedCard(
         is RegionStatus.Here -> R.string.maps_update.takeIf { status.newerMillis != null && !sending }
         is RegionStatus.InOpenVitals -> if (again) R.string.maps_download_again else R.string.maps_update
     }
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(selected.entry.name, style = MaterialTheme.typography.titleMedium)
             when {
@@ -307,7 +309,16 @@ private fun ElevationChoice(selected: SelectedMap, fetch: List<String>, size: (L
             pluralStringResource(R.plurals.maps_too_many_tiles, tiles.size, tiles.size, ElevationTiles.MaxTiles),
         )
         fetch.isEmpty() -> Text(pluralStringResource(R.plurals.maps_tiles_taken, tiles.size, tiles.size))
-        else -> Row(verticalAlignment = Alignment.CenterVertically) {
+        else -> Row(
+            modifier = Modifier
+                .toggleable(
+                    value = selected.withElevation,
+                    role = Role.Switch,
+                    onValueChange = actions.onWithElevation,
+                )
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.maps_tiles))
                 val bytes = size(fetch.size * ElevationTiles.ApproximateTileBytes)
@@ -320,7 +331,7 @@ private fun ElevationChoice(selected: SelectedMap, fetch: List<String>, size: (L
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
-            Switch(checked = selected.withElevation, onCheckedChange = actions.onWithElevation)
+            Switch(checked = selected.withElevation, onCheckedChange = null)
         }
     }
 }
@@ -347,12 +358,20 @@ private fun EntryRow(entry: MirrorEntry, inOpenVitals: Boolean, actions: MapsAct
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
+            .heightIn(min = 48.dp)
             .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(entry.name, modifier = Modifier.weight(1f))
         when (entry) {
-            is MirrorEntry.Folder -> Text("${stringResource(R.string.maps_regions)} ›", style = MaterialTheme.typography.bodySmall)
+            is MirrorEntry.Folder -> {
+                Text(stringResource(R.string.maps_regions), style = MaterialTheme.typography.bodySmall)
+                Icon(
+                    painterResource(R.drawable.ic_chevron_right),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             is MirrorEntry.Map -> Text(
                 listOfNotNull(
                     stringResource(R.string.maps_in_openvitals).takeIf { inOpenVitals },

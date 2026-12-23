@@ -17,6 +17,10 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
   Huawei's servers and without an account, at most once a day, and converts it as Huawei Health
   does. Each set is checked against the current broadcast orbits: a satellite out of place is left
   out, and with several out of place the set is refused. Off by default.
+- **Dark mode and the family's colours:** OpenBridge is light or dark as the phone is, in the
+  colours of OpenVitals and OpenWatch, and the clock and battery can be read in dark mode. Each
+  screen has a top bar with its title and a back arrow, and a switch can be turned by tapping
+  anywhere on its row.
 - **Languages:** OpenBridge now speaks 16 more languages: Chinese (simplified), Czech, Dutch,
   Estonian, Finnish, French, Galician, German, Greek, Italian, Japanese, Polish, Portuguese,
   Russian, Spanish and Ukrainian. It follows the phone's language, and from Android 13 the phone's

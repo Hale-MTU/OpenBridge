@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -29,11 +28,11 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
+import tech.mmarca.openvitals.bridge.ui.BridgeCard
 import tech.mmarca.openvitals.bridge.vertmatch.api.VertMatchSummary
 
 /** What the screen can ask its host to do. Workouts are named by their session id. */
 internal class VertMatchActions(
-    val onBack: () -> Unit,
     val onConnect: () -> Unit,
     val onDisconnect: () -> Unit,
     val onReloadSummary: () -> Unit,
@@ -59,12 +58,8 @@ internal fun VertMatchScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                TextButton(onClick = actions.onBack) { Text(stringResource(R.string.action_back)) }
-                Text(stringResource(R.string.vertmatch_name), style = MaterialTheme.typography.headlineSmall)
-                if (connection.busy || workouts.loading) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            }
+        if (connection.busy || workouts.loading) {
+            item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
         }
         item { AboutCard() }
         item { ConnectionCard(connection, actions) }
@@ -183,7 +178,7 @@ private fun WorkoutCard(workout: WorkoutRow, state: VertMatchUiState, confirmNoD
     val sent = externalId != null && externalId in state.sent
     val deletedThere = externalId != null && externalId in state.known
     val formatter = remember { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT) }
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(workout.title ?: workout.type.replace('_', ' '), style = MaterialTheme.typography.titleMedium)
             Text(
@@ -228,7 +223,7 @@ private fun WorkoutCard(workout: WorkoutRow, state: VertMatchUiState, confirmNoD
 
 @Composable
 private fun Section(@StringRes title: Int, content: @Composable () -> Unit) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+    BridgeCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
             content()

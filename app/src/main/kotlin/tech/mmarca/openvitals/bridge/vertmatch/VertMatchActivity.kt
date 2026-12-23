@@ -8,14 +8,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,7 +18,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
 import tech.mmarca.openvitals.bridge.BridgeApp
+import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsGroup
+import tech.mmarca.openvitals.bridge.ui.BridgeScaffold
+import tech.mmarca.openvitals.bridge.ui.theme.OpenBridgeTheme
 
 /**
  * Connect, disconnect, the training summary and the workouts to send. Also the redirect target
@@ -38,39 +36,36 @@ class VertMatchActivity : ComponentActivity() {
         enableEdgeToEdge()
         handleRedirect(intent)
         setContent {
-            MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    val viewModel: VertMatchViewModel = viewModel()
-                    val connectionState by connection.state.collectAsStateWithLifecycle()
-                    val workouts by viewModel.state.collectAsStateWithLifecycle()
-                    // Android's own dialog, one per group. Whatever the answer, read the grants again.
-                    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-                        viewModel.refresh()
-                    }
-                    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
-                    LaunchedEffect(connectionState.status) {
-                        if (connectionState.status == VertMatchStatus.Connected) connection.loadSummary()
-                    }
-                    Box(modifier = Modifier.safeDrawingPadding()) {
-                        VertMatchScreen(
-                            connection = connectionState,
-                            workouts = workouts,
-                            canReadSummary = connection.canReadSummary,
-                            actions = VertMatchActions(
-                                onBack = ::finish,
-                                onConnect = ::startSignIn,
-                                onDisconnect = { lifecycleScope.launch { connection.disconnect() } },
-                                onReloadSummary = { lifecycleScope.launch { connection.loadSummary() } },
-                                onSelectBuild = viewModel::selectBuild,
-                                onAskWorkouts = { ask.launch(viewModel.permissions(OpenVitalsGroup.WORKOUTS)) },
-                                onAskRoutes = { ask.launch(viewModel.permissions(OpenVitalsGroup.ROUTES)) },
-                                onSend = { viewModel.send(it) },
-                                onSendAnyway = { viewModel.send(it, confirmed = true) },
-                                onCancelSend = viewModel::cancelSend,
-                                onRemove = viewModel::remove,
-                            ),
-                        )
-                    }
+            OpenBridgeTheme {
+                val viewModel: VertMatchViewModel = viewModel()
+                val connectionState by connection.state.collectAsStateWithLifecycle()
+                val workouts by viewModel.state.collectAsStateWithLifecycle()
+                // Android's own dialog, one per group. Whatever the answer, read the grants again.
+                val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+                    viewModel.refresh()
+                }
+                LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
+                LaunchedEffect(connectionState.status) {
+                    if (connectionState.status == VertMatchStatus.Connected) connection.loadSummary()
+                }
+                BridgeScaffold(title = stringResource(R.string.vertmatch_name), onBack = ::finish) {
+                    VertMatchScreen(
+                        connection = connectionState,
+                        workouts = workouts,
+                        canReadSummary = connection.canReadSummary,
+                        actions = VertMatchActions(
+                            onConnect = ::startSignIn,
+                            onDisconnect = { lifecycleScope.launch { connection.disconnect() } },
+                            onReloadSummary = { lifecycleScope.launch { connection.loadSummary() } },
+                            onSelectBuild = viewModel::selectBuild,
+                            onAskWorkouts = { ask.launch(viewModel.permissions(OpenVitalsGroup.WORKOUTS)) },
+                            onAskRoutes = { ask.launch(viewModel.permissions(OpenVitalsGroup.ROUTES)) },
+                            onSend = { viewModel.send(it) },
+                            onSendAnyway = { viewModel.send(it, confirmed = true) },
+                            onCancelSend = viewModel::cancelSend,
+                            onRemove = viewModel::remove,
+                        ),
+                    )
                 }
             }
         }
