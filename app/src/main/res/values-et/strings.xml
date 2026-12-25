@@ -80,21 +80,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals ei saanud kõike lugeda (%1$s). Midagi võib puududa.</string>
 
+    <string name="satellites_screen">Satelliidiandmed</string>
+    <string name="satellites_intro">Huawei kell leiab oma asukoha sekunditega, kui teab, kus satelliidid on. Kell küsib andmeid OpenWatchilt, millel pole internetiühendust, seega laadib OpenBridge need alla ja valmistab kella jaoks ette.</string>
     <string name="satellites_title">Satelliidiandmed kelladele</string>
-    <string name="satellites_body">Kui OpenWatchiga ühendatud Huawei kell küsib GPS-i abiandmeid, küsib OpenWatch neid siit ning OpenBridge laadib alla uusimad avalikud edastatud efemeriidid Saksamaa föderaalselt kartograafia- ja geodeesiaametilt BKG (igs.bkg.bund.de) ja teeb neist faili, mille kell vastu võtab. Saadetakse ainult allalaadimispäring. Fail tehakse kõige rohkem iga 15 minuti järel ja see on umbes 2 MB. Iga satelliiti võrreldakse selle eelmise edastusega: üks, mis pole omal kohal, jäetakse välja, ja kui neid on mitu, ei saa kell faili.</string>
+    <string name="satellites_body">Kus satelliidid praegu on. Umbes 2 MB, laaditakse alla siis, kui kell küsib, ja mitte sagedamini kui iga 15 minuti järel.</string>
+    <string name="satellites_privacy">Andmed tulevad BKG-lt, Saksamaa föderaalselt kartograafia- ja geodeesiaametilt. BKG näeb sinu IP-aadressi ja seda, milline fail alla laaditakse.</string>
     <string name="satellites_none_made">Faili pole veel tehtud: see tehakse, kui OpenWatch küsib.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Viimane fail tehtud: %2$s, %1$d bait.</item>
-        <item quantity="other">Viimane fail tehtud: %2$s, %1$d baiti.</item>
-    </plurals>
+    <string name="satellites_last_made">Viimati tehtud: %1$s</string>
     <string name="satellites_failed">Viimane katse ebaõnnestus: %1$s</string>
+    <string name="satellites_details">Kuidas neid kontrollitakse</string>
+    <string name="satellites_check">Valed satelliidiandmed on kelli rikkunud, seepärast võrreldakse iga satelliiti sellega, mida see varem edastas. Paigast ära olevad satelliidid jäetakse välja. Kui neid on üle kahe, ei saa kell faili.</string>
+    <string name="satellites_size">Viimase suurus: %1$s</string>
     <string name="predicted_title">Huawei ennustatud orbiidid</string>
-    <string name="predicted_body">Huawei kellad küsivad ka satelliitide ennustatud orbiite järgmisteks päevadeks; ilma nendeta võib kella uuendus lõppeda aegumisega. Kui see on sisse lülitatud, laadib OpenBridge Huawei serveritest ilma kontota alla faili, millest Huawei Health need teeb (HiEE.dat, umbes 460 KB, kõige rohkem kord päevas), ja teisendab selle samamoodi nagu Huawei Health. Huawei näeb sinu telefoni IP-aadressi ja seda, et fail laaditi alla. Iga komplekti võrreldakse edastatud orbiitidega, enne kui kell selle saab, sest valed andmed on kelli kahjustanud: satelliit, mis pole omal kohal, jäetakse välja, ja kui neid on mitu, lükatakse komplekt tagasi.</string>
+    <string name="predicted_needs">Lülita esmalt sisse „Satelliidiandmed kelladele“.</string>
+    <string name="predicted_body">Kus satelliidid lähipäevadel on. Ilma selleta võib uuendus kellas lõppeda teatega „aegunud“. Umbes 460 kB, kõige rohkem kord päevas.</string>
+    <string name="predicted_privacy">Andmed tulevad Huawei serveritest, ilma kontota. Huawei näeb sinu IP-aadressi ja seda, milline fail alla laaditakse.</string>
     <string name="predicted_none_made">Komplekti pole veel tehtud: see tehakse, kui OpenWatch küsib.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Viimane komplekt tehtud: %2$s, Huawei failist %3$s, %1$d bait.</item>
-        <item quantity="other">Viimane komplekt tehtud: %2$s, Huawei failist %3$s, %1$d baiti.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge teisendab Huawei faili samamoodi nagu Huawei Health ja võrdleb iga satelliiti selle praeguse asukohaga. Paigast ära olevad satelliidid jäetakse välja. Kui neid on üle kahe, lükatakse kogu komplekt tagasi.</string>
+    <string name="predicted_version">Huawei fail: %1$s</string>
 
     <string name="maps_title">Kaardid OpenVitalsile</string>
     <string name="maps_intro">Laadi alla piirkonna kaart koos kõrguspaanidega, mida see katab, ja anna see OpenVitalsile. OpenVitalsil pole internetiühendust, seega ei saa see neid ise alla laadida.</string>

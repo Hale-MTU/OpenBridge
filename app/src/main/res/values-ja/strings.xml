@@ -77,19 +77,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals は一部のデータを読み取れませんでした (%1$s)。表示されていないものがあるかもしれません。</string>
 
+    <string name="satellites_screen">衛星データ</string>
+    <string name="satellites_intro">Huawei のウォッチは、衛星の位置がわかっていれば数秒で現在地を見つけられます。ウォッチは OpenWatch にデータを要求しますが、OpenWatch はインターネットに接続できません。そのため、OpenBridge がデータをダウンロードし、ウォッチ用に準備します。</string>
     <string name="satellites_title">ウォッチ用の衛星データ</string>
-    <string name="satellites_body">OpenWatch に接続した Huawei のウォッチが GPS の補助データを要求すると、OpenWatch がここに問い合わせます。OpenBridge はドイツ連邦地図測地庁 BKG (igs.bkg.bund.de) から最新の公開放送暦をダウンロードし、ウォッチが受け取るファイルに変換します。送信されるのはダウンロードの要求だけです。ファイルの作成は多くても 15 分に 1 回で、1 つ約 2 MB です。各衛星は前回の放送と照合されます。1 機だけ位置がずれている場合はその衛星を除き、複数の衛星がずれている場合はウォッチにファイルを渡しません。</string>
+    <string name="satellites_body">現在の衛星の位置です。約 2 MB で、ウォッチが要求したときに、多くても 15 分に 1 回ダウンロードします。</string>
+    <string name="satellites_privacy">データの提供元は、ドイツ連邦地図測地庁 BKG です。BKG には、あなたの IP アドレスと、どのファイルがダウンロードされるかがわかります。</string>
     <string name="satellites_none_made">ファイルはまだ作成されていません。OpenWatch が要求したときに作成されます。</string>
-    <plurals name="satellites_made">
-        <item quantity="other">最後のファイルの作成: %2$s、%1$d バイト。</item>
-    </plurals>
+    <string name="satellites_last_made">前回の作成: %1$s</string>
     <string name="satellites_failed">前回は失敗しました: %1$s</string>
+    <string name="satellites_details">チェックの仕組み</string>
+    <string name="satellites_check">誤った衛星データでウォッチが故障した例があるため、各衛星のデータを、その衛星の以前の放送と照合します。位置がずれている衛星は除きます。3 機以上ずれている場合は、ウォッチにファイルを渡しません。</string>
+    <string name="satellites_size">前回のファイルのサイズ: %1$s</string>
     <string name="predicted_title">Huawei の予測軌道</string>
-    <string name="predicted_body">Huawei のウォッチは、今後数日間の衛星の予測軌道も要求します。これがないと、ウォッチの更新がタイムアウトで終わることがあります。オンにすると、OpenBridge は Huawei Health が予測軌道の作成に使うファイル (HiEE.dat、約 460 KB、多くても 1 日 1 回) をアカウントなしで Huawei のサーバーからダウンロードし、Huawei Health と同じ方法で変換します。Huawei には、スマートフォンの IP アドレスと、ファイルがダウンロードされたことがわかります。誤ったデータでウォッチが故障した例があるため、各セットはウォッチに渡す前に放送軌道と照合されます。位置がずれている衛星は除かれ、複数の衛星がずれている場合はそのセットを使いません。</string>
+    <string name="predicted_needs">先に「ウォッチ用の衛星データ」をオンにしてください。</string>
+    <string name="predicted_body">今後数日間の衛星の位置です。これがないと、ウォッチでの更新が「タイムアウト」で終わることがあります。約 460 KB で、多くても 1 日 1 回ダウンロードします。</string>
+    <string name="predicted_privacy">Huawei のサーバーから、アカウントなしでダウンロードします。Huawei には、あなたの IP アドレスと、どのファイルがダウンロードされるかがわかります。</string>
     <string name="predicted_none_made">セットはまだ作成されていません。OpenWatch が要求したときに作成されます。</string>
-    <plurals name="predicted_made">
-        <item quantity="other">最後のセットの作成: %2$s、Huawei のファイル %3$s から、%1$d バイト。</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge は Huawei のファイルを Huawei Health と同じ方法で変換し、各衛星を現在の位置と照合します。位置がずれている衛星は除きます。3 機以上ずれている場合は、セット全体を使いません。</string>
+    <string name="predicted_version">Huawei のファイル: %1$s</string>
 
     <string name="maps_title">OpenVitals 用の地図</string>
     <string name="maps_intro">地域の地図と、その範囲の標高タイルをダウンロードして、OpenVitals に渡します。OpenVitals はインターネットに接続できないため、自分ではダウンロードできません。</string>

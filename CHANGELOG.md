@@ -11,6 +11,9 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **Shared data has its own screen:** the 11 data groups are in one list, each allowed on its own.
   Tap an allowed group to see its latest values, in words instead of raw rows. "Ask for all groups"
   and "Read everything" are gone: no online service uses the groups yet, so none needs allowing.
+- **Satellite data has its own screen:** the same two switches with shorter texts. Who sees your IP
+  address stays in view, and what was checked opens with a tap. The first screen still says when
+  the last file was made, and why the predicted orbits failed.
 
 ## 0.3.0 - 2026-12-25
 

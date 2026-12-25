@@ -77,19 +77,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals 无法读取全部数据（%1$s）。可能缺少一些。</string>
 
+    <string name="satellites_screen">卫星数据</string>
+    <string name="satellites_intro">华为手表知道卫星的位置后，几秒内就能完成定位。它会向 OpenWatch 请求数据，但 OpenWatch 无法访问互联网，因此由 OpenBridge 下载数据并为手表准备好。</string>
     <string name="satellites_title">手表卫星数据</string>
-    <string name="satellites_body">当连接到 OpenWatch 的华为手表请求 GPS 辅助数据时，OpenWatch 会向这里请求，OpenBridge 则从德国联邦制图和大地测量局 BKG（igs.bkg.bund.de）下载最新的公开广播星历，并将其制成手表可接受的文件。除下载请求外，不发送任何内容。最多每 15 分钟生成一个文件，每个约 2 MB。文件中的每颗卫星都会与其上一次广播进行比对：若有一颗位置不符，则将其剔除；若有多颗不符，则手表不会收到文件。</string>
+    <string name="satellites_body">卫星当前的位置。约 2 MB，在手表请求时下载，最多每 15 分钟一次。</string>
+    <string name="satellites_privacy">数据来自德国联邦制图和大地测量局 BKG。BKG 会看到你的 IP 地址以及下载了哪个文件。</string>
     <string name="satellites_none_made">尚未生成文件：OpenWatch 请求时才会生成。</string>
-    <plurals name="satellites_made">
-        <item quantity="other">上次生成文件：%2$s，%1$d 字节。</item>
-    </plurals>
+    <string name="satellites_last_made">上次生成：%1$s</string>
     <string name="satellites_failed">上次尝试失败：%1$s</string>
+    <string name="satellites_details">检查方式</string>
+    <string name="satellites_check">错误的卫星数据曾损坏手表，因此每颗卫星的数据都会与该卫星之前广播的数据进行比对。位置不符的卫星会被剔除；若有三颗或更多不符，则手表不会收到文件。</string>
+    <string name="satellites_size">上一个文件的大小：%1$s</string>
     <string name="predicted_title">华为预测轨道</string>
-    <string name="predicted_body">华为手表还会请求未来几天的卫星预测轨道；若没有这些数据，手表的更新可能会以超时结束。开启后，OpenBridge 会从华为服务器下载华为运动健康用来生成预测轨道的文件（HiEE.dat，约 460 KB，每天最多一次），无需帐号，并按华为运动健康的方式进行转换。华为会看到你手机的 IP 地址以及该文件已被下载。由于错误数据曾损坏手表，每组数据在交给手表之前都会与广播轨道进行比对：位置不符的卫星会被剔除；若有多颗不符，则整组数据会被拒绝。</string>
+    <string name="predicted_needs">请先开启“手表卫星数据”。</string>
+    <string name="predicted_body">卫星在未来几天的位置。没有这些数据，手表上的更新可能会以“超时”结束。约 460 KB，每天最多下载一次。</string>
+    <string name="predicted_privacy">数据来自华为的服务器，无需帐号。华为会看到你的 IP 地址以及下载了哪个文件。</string>
     <string name="predicted_none_made">尚未生成数据组：OpenWatch 请求时才会生成。</string>
-    <plurals name="predicted_made">
-        <item quantity="other">上次生成数据组：%2$s，来自华为文件 %3$s，%1$d 字节。</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge 按照华为运动健康的方式转换华为的文件，并将每颗卫星与其当前位置进行比对。位置不符的卫星会被剔除；若有三颗或更多不符，则整组数据都不会使用。</string>
+    <string name="predicted_version">华为的文件：%1$s</string>
 
     <string name="maps_title">OpenVitals 地图</string>
     <string name="maps_intro">下载某个地区的地图及其覆盖范围内的海拔瓦片，并交给 OpenVitals。OpenVitals 无法访问互联网，因此无法自行下载。</string>

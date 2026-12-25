@@ -80,21 +80,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals ei voinut lukea kaikkea (%1$s). Jotain saattaa puuttua.</string>
 
+    <string name="satellites_screen">Satelliittitiedot</string>
+    <string name="satellites_intro">Huawei-kello löytää sijaintinsa sekunneissa, kun se tietää, missä satelliitit ovat. Se pyytää tietoja OpenWatchilta, jolla ei ole internetyhteyttä, joten OpenBridge lataa tiedot ja valmistelee ne kellolle.</string>
     <string name="satellites_title">Satelliittitiedot kelloille</string>
-    <string name="satellites_body">Kun OpenWatchiin yhdistetty Huawei-kello pyytää GPS-aputietoja, OpenWatch kysyy niitä täältä, ja OpenBridge lataa uusimmat julkiset lähetetyt efemeridit Saksan liittovaltion kartografia- ja geodesiavirastolta BKG:ltä (igs.bkg.bund.de) ja tekee niistä tiedoston, jonka kello hyväksyy. Vain latauspyyntö lähetetään. Tiedosto tehdään enintään 15 minuutin välein, ja se on noin 2 Mt. Jokaista satelliittia verrataan sen edelliseen lähetykseen: yksi väärässä paikassa oleva jätetään pois, ja jos niitä on useita, kello ei saa tiedostoa.</string>
+    <string name="satellites_body">Missä satelliitit ovat nyt. Noin 2 Mt, ladataan kellon pyytäessä ja enintään 15 minuutin välein.</string>
+    <string name="satellites_privacy">Tiedot tulevat BKG:ltä, Saksan liittovaltion kartografian ja geodesian virastolta. BKG näkee IP-osoitteesi ja sen, mikä tiedosto ladataan.</string>
     <string name="satellites_none_made">Tiedostoa ei ole vielä tehty: se tehdään, kun OpenWatch pyytää.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Viimeisin tiedosto tehty: %2$s, %1$d tavu.</item>
-        <item quantity="other">Viimeisin tiedosto tehty: %2$s, %1$d tavua.</item>
-    </plurals>
+    <string name="satellites_last_made">Viimeksi tehty: %1$s</string>
     <string name="satellites_failed">Viimeisin yritys epäonnistui: %1$s</string>
+    <string name="satellites_details">Miten tiedot tarkistetaan</string>
+    <string name="satellites_check">Väärät satelliittitiedot ovat vioittaneet kelloja, joten jokaista satelliittia verrataan siihen, mitä se on aiemmin lähettänyt. Väärässä paikassa olevat satelliitit jätetään pois. Jos niitä on yli kaksi, kello ei saa tiedostoa.</string>
+    <string name="satellites_size">Viimeisimmän koko: %1$s</string>
     <string name="predicted_title">Huawein ennustetut radat</string>
-    <string name="predicted_body">Huawei-kellot pyytävät myös satelliittien ennustettuja ratoja tuleville päiville; ilman niitä kellon päivitys voi päättyä aikakatkaisuun. Kun tämä on päällä, OpenBridge lataa Huawein palvelimilta, ilman tiliä, tiedoston, josta Huawei Health tekee ne (HiEE.dat, noin 460 kt, enintään kerran päivässä), ja muuntaa sen samalla tavalla kuin Huawei Health. Huawei näkee puhelimesi IP-osoitteen ja sen, että tiedosto ladattiin. Jokaista sarjaa verrataan lähetettyihin ratoihin ennen kuin kello saa sen, sillä väärät tiedot ovat vaurioittaneet kelloja: väärässä paikassa oleva satelliitti jätetään pois, ja jos niitä on useita, sarja hylätään.</string>
+    <string name="predicted_needs">Kytke ensin päälle ”Satelliittitiedot kelloille”.</string>
+    <string name="predicted_body">Missä satelliitit ovat lähipäivinä. Ilman tätä kellon päivitys voi päättyä ilmoitukseen ”aikakatkaisu”. Noin 460 kt, enintään kerran päivässä.</string>
+    <string name="predicted_privacy">Tiedot tulevat Huawein palvelimilta ilman tiliä. Huawei näkee IP-osoitteesi ja sen, mikä tiedosto ladataan.</string>
     <string name="predicted_none_made">Sarjaa ei ole vielä tehty: se tehdään, kun OpenWatch pyytää.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Viimeisin sarja tehty: %2$s, Huawein tiedostosta %3$s, %1$d tavu.</item>
-        <item quantity="other">Viimeisin sarja tehty: %2$s, Huawein tiedostosta %3$s, %1$d tavua.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge muuntaa Huawein tiedoston samalla tavalla kuin Huawei Health ja vertaa jokaista satelliittia siihen, missä se on nyt. Väärässä paikassa olevat satelliitit jätetään pois. Jos niitä on yli kaksi, koko sarja hylätään.</string>
+    <string name="predicted_version">Huawein tiedosto: %1$s</string>
 
     <string name="maps_title">Kartat OpenVitalsille</string>
     <string name="maps_intro">Lataa alueen kartta ja sen kattamat korkeusruudut ja anna ne OpenVitalsille. OpenVitalsilla ei ole internetyhteyttä, joten se ei voi ladata niitä itse.</string>

@@ -80,21 +80,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals konnte nicht alles lesen (%1$s). Einiges fehlt vielleicht.</string>
 
+    <string name="satellites_screen">Satellitendaten</string>
+    <string name="satellites_intro">Eine Huawei-Uhr findet ihre Position in Sekunden, wenn sie weiß, wo die Satelliten sind. Sie fragt OpenWatch, das keinen Internetzugang hat. Deshalb lädt OpenBridge die Daten herunter und bereitet sie für die Uhr auf.</string>
     <string name="satellites_title">Satellitendaten für Uhren</string>
-    <string name="satellites_body">Wenn eine mit OpenWatch verbundene Huawei-Uhr GPS-Hilfsdaten anfordert, fragt OpenWatch hier nach, und OpenBridge lädt die neuesten öffentlichen Broadcast-Ephemeriden vom BKG, dem Bundesamt für Kartographie und Geodäsie (igs.bkg.bund.de), herunter und macht daraus die Datei, die die Uhr annimmt. Gesendet wird nur die Download-Anfrage. Höchstens alle 15 Minuten wird eine Datei erstellt, jeweils etwa 2 MB. Jeder Satellit darin wird mit seiner vorherigen Aussendung verglichen: Einer, der nicht an seinem Platz ist, wird weggelassen, und bei mehreren bekommt die Uhr keine Datei.</string>
+    <string name="satellites_body">Wo die Satelliten jetzt sind. Etwa 2 MB, heruntergeladen, wenn eine Uhr danach fragt, und höchstens alle 15 Minuten.</string>
+    <string name="satellites_privacy">Die Daten kommen vom BKG, dem deutschen Bundesamt für Kartographie und Geodäsie. Das BKG sieht deine IP-Adresse und welche Datei heruntergeladen wird.</string>
     <string name="satellites_none_made">Noch keine Datei erstellt: Sie entsteht, wenn OpenWatch danach fragt.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Letzte Datei erstellt: %2$s, %1$d Byte.</item>
-        <item quantity="other">Letzte Datei erstellt: %2$s, %1$d Byte.</item>
-    </plurals>
+    <string name="satellites_last_made">Zuletzt erstellt: %1$s</string>
     <string name="satellites_failed">Letzter Versuch fehlgeschlagen: %1$s</string>
+    <string name="satellites_details">So wird geprüft</string>
+    <string name="satellites_check">Falsche Satellitendaten haben schon Uhren beschädigt. Deshalb wird jeder Satellit mit dem verglichen, was er zuvor ausgesendet hat. Satelliten, die nicht an ihrem Platz sind, werden weggelassen. Sind es mehr als zwei, bekommt die Uhr keine Datei.</string>
+    <string name="satellites_size">Größe der letzten Datei: %1$s</string>
     <string name="predicted_title">Vorhergesagte Bahnen von Huawei</string>
-    <string name="predicted_body">Huawei-Uhren fragen auch nach den vorhergesagten Bahnen der Satelliten für die kommenden Tage; ohne sie kann die Aktualisierung der Uhr mit „Zeitüberschreitung“ enden. Ist dies eingeschaltet, lädt OpenBridge die Datei, aus der Huawei Health sie erstellt (HiEE.dat, etwa 460 KB, höchstens einmal am Tag), ohne Konto von den Servern von Huawei herunter und wandelt sie um, wie Huawei Health es tut. Huawei sieht die IP-Adresse deines Smartphones und dass die Datei heruntergeladen wurde. Jeder Satz wird mit den ausgesendeten Bahnen verglichen, bevor eine Uhr ihn bekommt, denn falsche Daten haben schon Uhren beschädigt: Ein Satellit, der nicht an seinem Platz ist, wird weggelassen, und bei mehreren wird der Satz abgelehnt.</string>
+    <string name="predicted_needs">Schalte zuerst „Satellitendaten für Uhren“ ein.</string>
+    <string name="predicted_body">Wo die Satelliten in den kommenden Tagen sein werden. Ohne diese Daten kann eine Aktualisierung auf der Uhr mit „Zeitüberschreitung“ enden. Etwa 460 KB, höchstens einmal am Tag.</string>
+    <string name="predicted_privacy">Die Daten kommen von den Servern von Huawei, ohne Konto. Huawei sieht deine IP-Adresse und welche Datei heruntergeladen wird.</string>
     <string name="predicted_none_made">Noch kein Satz erstellt: Er entsteht, wenn OpenWatch danach fragt.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Letzter Satz erstellt: %2$s, aus Huaweis Datei %3$s, %1$d Byte.</item>
-        <item quantity="other">Letzter Satz erstellt: %2$s, aus Huaweis Datei %3$s, %1$d Byte.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge wandelt die Datei von Huawei so um, wie Huawei Health es tut, und vergleicht jeden Satelliten damit, wo er jetzt ist. Satelliten, die nicht an ihrem Platz sind, werden weggelassen. Sind es mehr als zwei, wird der ganze Satz abgelehnt.</string>
+    <string name="predicted_version">Datei von Huawei: %1$s</string>
 
     <string name="maps_title">Karten für OpenVitals</string>
     <string name="maps_intro">Lade die Karte einer Region mit den Höhenkacheln, die sie abdeckt, herunter und gib sie an OpenVitals weiter. OpenVitals hat keinen Internetzugang und kann sie daher nicht selbst herunterladen.</string>

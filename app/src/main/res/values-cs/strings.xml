@@ -86,25 +86,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals nedokázal přečíst všechno (%1$s). Některé údaje mohou chybět.</string>
 
+    <string name="satellites_screen">Satelitní data</string>
+    <string name="satellites_intro">Hodinky Huawei určí svou polohu během několika sekund, když vědí, kde jsou družice. Ptají se OpenWatch, který nemá přístup k internetu, a proto data stahuje a pro hodinky připravuje OpenBridge.</string>
     <string name="satellites_title">Satelitní data pro hodinky</string>
-    <string name="satellites_body">Když hodinky Huawei připojené k OpenWatch požádají o pomocná data pro GPS, OpenWatch se zeptá zde a OpenBridge stáhne nejnovější veřejné vysílané efemeridy od BKG, německého spolkového úřadu pro kartografii a geodézii (igs.bkg.bund.de), a vytvoří z nich soubor, který hodinky přijmou. Odesílá se jen požadavek na stažení. Soubor se vytváří nejvýše jednou za 15 minut a má asi 2 MB. Každá družice v něm se porovná se svým předchozím vysíláním: jedna, která není na svém místě, se vynechá, a pokud jich je víc, hodinky nedostanou žádný soubor.</string>
+    <string name="satellites_body">Kde jsou družice teď. Asi 2 MB, stahují se, když o ně hodinky požádají, a nejvýše jednou za 15 minut.</string>
+    <string name="satellites_privacy">Data pocházejí od BKG, německého spolkového úřadu pro kartografii a geodézii. BKG vidí vaši IP adresu a to, který soubor se stahuje.</string>
     <string name="satellites_none_made">Zatím nebyl vytvořen žádný soubor: vytvoří se, až o něj OpenWatch požádá.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Poslední soubor vytvořen: %2$s, %1$d bajt.</item>
-        <item quantity="few">Poslední soubor vytvořen: %2$s, %1$d bajty.</item>
-        <item quantity="many">Poslední soubor vytvořen: %2$s, %1$d bajtu.</item>
-        <item quantity="other">Poslední soubor vytvořen: %2$s, %1$d bajtů.</item>
-    </plurals>
+    <string name="satellites_last_made">Naposledy vytvořeno: %1$s</string>
     <string name="satellites_failed">Poslední pokus selhal: %1$s</string>
+    <string name="satellites_details">Jak se data kontrolují</string>
+    <string name="satellites_check">Chybná satelitní data už hodinky poškodila, proto se každá družice porovnává s tím, co vysílala předtím. Družice, které nejsou na svém místě, se vynechají. Pokud jich je víc než dvě, hodinky nedostanou žádný soubor.</string>
+    <string name="satellites_size">Velikost posledních dat: %1$s</string>
     <string name="predicted_title">Předpovězené dráhy od Huawei</string>
-    <string name="predicted_body">Hodinky Huawei žádají i o předpovězené dráhy družic na příští dny; bez nich může aktualizace v hodinkách skončit vypršením časového limitu. Když je tato volba zapnutá, OpenBridge stáhne ze serverů Huawei, bez účtu, soubor, ze kterého je vytváří Huawei Health (HiEE.dat, asi 460 KB, nejvýše jednou denně), a převede ho stejně jako Huawei Health. Huawei uvidí IP adresu vašeho telefonu a to, že byl soubor stažen. Každá sada se porovná s vysílanými drahami, než ji hodinky dostanou, protože chybná data už hodinky poškodila: družice, která není na svém místě, se vynechá, a pokud jich je víc, sada se odmítne.</string>
+    <string name="predicted_needs">Nejprve zapněte „Satelitní data pro hodinky“.</string>
+    <string name="predicted_body">Kde budou družice v příštích dnech. Bez toho může aktualizace v hodinkách skončit hlášením, že vypršel časový limit. Asi 460 KB, nejvýše jednou denně.</string>
+    <string name="predicted_privacy">Data pocházejí ze serverů Huawei a stahují se bez účtu. Huawei vidí vaši IP adresu a to, který soubor se stahuje.</string>
     <string name="predicted_none_made">Zatím nebyla vytvořena žádná sada: vytvoří se, až o ni OpenWatch požádá.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Poslední sada vytvořena: %2$s, ze souboru Huawei %3$s, %1$d bajt.</item>
-        <item quantity="few">Poslední sada vytvořena: %2$s, ze souboru Huawei %3$s, %1$d bajty.</item>
-        <item quantity="many">Poslední sada vytvořena: %2$s, ze souboru Huawei %3$s, %1$d bajtu.</item>
-        <item quantity="other">Poslední sada vytvořena: %2$s, ze souboru Huawei %3$s, %1$d bajtů.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge převádí soubor od Huawei stejně jako Huawei Health a každou družici porovnává s tím, kde je teď. Družice, které nejsou na svém místě, se vynechají. Pokud jich je víc než dvě, odmítne se celá sada.</string>
+    <string name="predicted_version">Soubor od Huawei: %1$s</string>
 
     <string name="maps_title">Mapy pro OpenVitals</string>
     <string name="maps_intro">Stáhněte mapu oblasti s výškovými dlaždicemi, které pokrývá, a předejte ji do OpenVitals. OpenVitals nemá přístup k internetu, takže je nemůže stáhnout sám.</string>

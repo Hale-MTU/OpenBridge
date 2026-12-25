@@ -83,23 +83,24 @@
     </plurals>
     <string name="preview_not_whole">O OpenVitals não conseguiu ler tudo (%1$s). Podem faltar dados.</string>
 
+    <string name="satellites_screen">Dados de satélites</string>
+    <string name="satellites_intro">Um relógio Huawei encontra a posição em segundos quando sabe onde estão os satélites. Pede essa informação ao OpenWatch, que não tem acesso à internet, por isso o OpenBridge transfere os dados e prepara-os para o relógio.</string>
     <string name="satellites_title">Dados de satélites para relógios</string>
-    <string name="satellites_body">Quando um relógio Huawei ligado ao OpenWatch pede dados de assistência GPS, o OpenWatch pede-os aqui e o OpenBridge transfere as efemérides públicas mais recentes do BKG, a agência federal alemã de cartografia e geodesia (igs.bkg.bund.de), e converte-as no ficheiro que o relógio aceita. Só é enviado o pedido de transferência. É criado um ficheiro no máximo a cada 15 minutos, com cerca de 2 MB cada. Cada satélite é comparado com a sua transmissão anterior: um que esteja fora do lugar é deixado de fora e, com vários fora do lugar, o relógio não recebe nenhum ficheiro.</string>
+    <string name="satellites_body">Onde estão os satélites agora. Cerca de 2 MB, transferidos quando um relógio os pede e, no máximo, a cada 15 minutos.</string>
+    <string name="satellites_privacy">Os dados vêm do BKG, a agência federal alemã de cartografia e geodesia. O BKG vê o seu endereço IP e que ficheiro é transferido.</string>
     <string name="satellites_none_made">Ainda não foi criado nenhum ficheiro: é criado quando o OpenWatch o pede.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Último ficheiro criado: %2$s, %1$d byte.</item>
-        <item quantity="many">Último ficheiro criado: %2$s, %1$d bytes.</item>
-        <item quantity="other">Último ficheiro criado: %2$s, %1$d bytes.</item>
-    </plurals>
+    <string name="satellites_last_made">Última criação: %1$s</string>
     <string name="satellites_failed">A última tentativa falhou: %1$s</string>
+    <string name="satellites_details">Como é feita a verificação</string>
+    <string name="satellites_check">Dados de satélites errados já danificaram relógios, por isso cada satélite é comparado com o que transmitiu antes. Os que não correspondem ficam de fora. Se forem mais de dois, o relógio não recebe nenhum ficheiro.</string>
+    <string name="satellites_size">Tamanho do último: %1$s</string>
     <string name="predicted_title">Órbitas previstas da Huawei</string>
-    <string name="predicted_body">Os relógios Huawei também pedem as órbitas previstas dos satélites para os próximos dias; sem elas, a atualização do relógio pode terminar em «tempo esgotado». Com esta opção, o OpenBridge transfere dos servidores da Huawei, sem conta, o ficheiro a partir do qual o Huawei Health as obtém (HiEE.dat, cerca de 460 KB, no máximo uma vez por dia) e converte-o como o Huawei Health faz. A Huawei vê o endereço IP do seu telemóvel e que o ficheiro foi transferido. Cada conjunto é comparado com as órbitas transmitidas antes de um relógio o receber, porque dados errados já danificaram relógios: um satélite fora do lugar é deixado de fora e, com vários fora do lugar, o conjunto é recusado.</string>
+    <string name="predicted_needs">Ative primeiro Dados de satélites para relógios.</string>
+    <string name="predicted_body">Onde os satélites vão estar nos próximos dias. Sem isto, uma atualização no relógio pode terminar em «tempo esgotado». Cerca de 460 KB, no máximo uma vez por dia.</string>
+    <string name="predicted_privacy">Os dados vêm dos servidores da Huawei, sem necessidade de uma conta. A Huawei vê o seu endereço IP e que ficheiro é transferido.</string>
     <string name="predicted_none_made">Ainda não foi criado nenhum conjunto: é criado quando o OpenWatch o pede.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Último conjunto criado: %2$s, do ficheiro %3$s da Huawei, %1$d byte.</item>
-        <item quantity="many">Último conjunto criado: %2$s, do ficheiro %3$s da Huawei, %1$d bytes.</item>
-        <item quantity="other">Último conjunto criado: %2$s, do ficheiro %3$s da Huawei, %1$d bytes.</item>
-    </plurals>
+    <string name="predicted_check">O OpenBridge converte o ficheiro da Huawei tal como o Huawei Health e compara cada satélite com o local onde está agora. Os que não correspondem ficam de fora. Se forem mais de dois, todo o conjunto é recusado.</string>
+    <string name="predicted_version">Ficheiro da Huawei: %1$s</string>
 
     <string name="maps_title">Mapas para o OpenVitals</string>
     <string name="maps_intro">Transfira o mapa de uma região, com os mosaicos de elevação que abrange, e passe-o ao OpenVitals. O OpenVitals não tem acesso à internet, por isso não os pode transferir sozinho.</string>

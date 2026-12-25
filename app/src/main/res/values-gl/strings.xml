@@ -80,21 +80,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals non puido lelo todo (%1$s). Pode que falten datos.</string>
 
+    <string name="satellites_screen">Datos de satélites</string>
+    <string name="satellites_intro">Un reloxo Huawei atopa a súa posición en segundos cando sabe onde están os satélites. Pregúntallo a OpenWatch, que non ten acceso a internet, así que OpenBridge descarga os datos e prepáraos para o reloxo.</string>
     <string name="satellites_title">Datos de satélites para reloxos</string>
-    <string name="satellites_body">Cando un reloxo Huawei conectado a OpenWatch pide datos de asistencia GPS, OpenWatch pídeos aquí e OpenBridge descarga as últimas efemérides públicas de difusión do BKG, a axencia federal alemá de cartografía e xeodesia (igs.bkg.bund.de), e convérteas no ficheiro que acepta o reloxo. Só se envía a petición de descarga. Créase un ficheiro cada 15 minutos como moito, duns 2 MB cada un. Cada satélite compróbase coa súa difusión anterior: se un está fóra de lugar descártase, e se hai varios fóra de lugar o reloxo non recibe ningún ficheiro.</string>
+    <string name="satellites_body">Onde están agora os satélites. Uns 2 MB, que se descargan cando un reloxo os pide e como máximo cada 15 minutos.</string>
+    <string name="satellites_privacy">Os datos veñen do BKG, a axencia federal alemá de cartografía e xeodesia. O BKG ve o teu enderezo IP e que ficheiro se descarga.</string>
     <string name="satellites_none_made">Aínda non se creou ningún ficheiro: créase cando OpenWatch o pide.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Último ficheiro creado: %2$s, %1$d byte.</item>
-        <item quantity="other">Último ficheiro creado: %2$s, %1$d bytes.</item>
-    </plurals>
+    <string name="satellites_last_made">Última creación: %1$s</string>
     <string name="satellites_failed">O último intento fallou: %1$s</string>
+    <string name="satellites_details">Como se comproba</string>
+    <string name="satellites_check">Houbo reloxos estragados por datos de satélites erróneos, así que cada satélite se compara co que emitiu antes. Os que non encaixan déixanse fóra. Se son máis de dous, o reloxo non recibe ningún ficheiro.</string>
+    <string name="satellites_size">Tamaño do último: %1$s</string>
     <string name="predicted_title">Órbitas previstas de Huawei</string>
-    <string name="predicted_body">Os reloxos Huawei tamén piden as órbitas previstas dos satélites para os próximos días; sen elas, a actualización do reloxo pode rematar en «tempo de espera esgotado». Con esta opción, OpenBridge descarga dos servidores de Huawei, sen conta, o ficheiro do que as obtén Huawei Health (HiEE.dat, uns 460 KB, unha vez ao día como moito) e convérteo como o fai Huawei Health. Huawei ve o enderezo IP do teu teléfono e que se descargou o ficheiro. Cada conxunto compróbase coas órbitas de difusión antes de darllo a un reloxo, porque os datos erróneos danaron reloxos: se un satélite está fóra de lugar descártase, e se hai varios fóra de lugar rexéitase o conxunto.</string>
+    <string name="predicted_needs">Activa primeiro Datos de satélites para reloxos.</string>
+    <string name="predicted_body">Onde estarán os satélites nos próximos días. Sen isto, unha actualización no reloxo pode rematar en «tempo de espera esgotado». Uns 460 KB, como máximo unha vez ao día.</string>
+    <string name="predicted_privacy">Os datos veñen dos servidores de Huawei, sen necesidade dunha conta. Huawei ve o teu enderezo IP e que ficheiro se descarga.</string>
     <string name="predicted_none_made">Aínda non se creou ningún conxunto: créase cando OpenWatch o pide.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Último conxunto creado: %2$s, do ficheiro %3$s de Huawei, %1$d byte.</item>
-        <item quantity="other">Último conxunto creado: %2$s, do ficheiro %3$s de Huawei, %1$d bytes.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge converte o ficheiro de Huawei igual que Huawei Health e compara cada satélite co lugar onde está agora. Os que non encaixan déixanse fóra. Se son máis de dous, rexéitase todo o conxunto.</string>
+    <string name="predicted_version">Ficheiro de Huawei: %1$s</string>
 
     <string name="maps_title">Mapas para OpenVitals</string>
     <string name="maps_intro">Descarga o mapa dunha rexión, coas teselas de elevación que cobre, e pásao a OpenVitals. OpenVitals non ten acceso a internet, así que non os pode descargar por si mesmo.</string>

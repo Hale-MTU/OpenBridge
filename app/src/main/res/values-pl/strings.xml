@@ -86,25 +86,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals nie mógł odczytać wszystkiego (%1$s). Niektórych danych może brakować.</string>
 
+    <string name="satellites_screen">Dane satelitarne</string>
+    <string name="satellites_intro">Zegarek Huawei ustala swoją pozycję w kilka sekund, gdy wie, gdzie są satelity. Zwraca się po te dane do OpenWatch, który nie ma dostępu do internetu, dlatego to OpenBridge pobiera je i przygotowuje dla zegarka.</string>
     <string name="satellites_title">Dane satelitarne dla zegarków</string>
-    <string name="satellites_body">Gdy zegarek Huawei połączony z OpenWatch prosi o dane wspomagające GPS, OpenWatch pyta tutaj, a OpenBridge pobiera najnowsze publiczne efemerydy nadawane z BKG, niemieckiej federalnej agencji kartografii i geodezji (igs.bkg.bund.de), i robi z nich plik, który zegarek przyjmuje. Wysyłane jest tylko żądanie pobrania. Plik powstaje najwyżej co 15 minut i ma około 2 MB. Każdy satelita w nim jest porównywany ze swoją poprzednią transmisją: jeden, który nie jest na swoim miejscu, zostaje pominięty, a gdy jest ich kilka, zegarek nie dostaje pliku.</string>
+    <string name="satellites_body">Gdzie satelity są teraz. Około 2 MB, pobierane, gdy zegarek o nie poprosi, i najwyżej co 15 minut.</string>
+    <string name="satellites_privacy">Dane pochodzą z BKG, niemieckiej federalnej agencji kartografii i geodezji. BKG widzi Twój adres IP i to, który plik jest pobierany.</string>
     <string name="satellites_none_made">Nie utworzono jeszcze pliku: powstaje, gdy OpenWatch o niego poprosi.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Ostatni plik utworzono: %2$s, %1$d bajt.</item>
-        <item quantity="few">Ostatni plik utworzono: %2$s, %1$d bajty.</item>
-        <item quantity="many">Ostatni plik utworzono: %2$s, %1$d bajtów.</item>
-        <item quantity="other">Ostatni plik utworzono: %2$s, %1$d bajta.</item>
-    </plurals>
+    <string name="satellites_last_made">Ostatnio utworzono: %1$s</string>
     <string name="satellites_failed">Ostatnia próba nie powiodła się: %1$s</string>
+    <string name="satellites_details">Jak dane są sprawdzane</string>
+    <string name="satellites_check">Błędne dane satelitarne uszkodziły już zegarki, dlatego każdy satelita jest porównywany z tym, co nadawał wcześniej. Satelity, które nie są na swoim miejscu, zostają pominięte. Gdy jest ich więcej niż dwa, zegarek nie dostaje pliku.</string>
+    <string name="satellites_size">Rozmiar ostatnich danych: %1$s</string>
     <string name="predicted_title">Przewidywane orbity od Huawei</string>
-    <string name="predicted_body">Zegarki Huawei proszą też o przewidywane orbity satelitów na najbliższe dni; bez nich aktualizacja w zegarku może skończyć się przekroczeniem limitu czasu. Gdy ta opcja jest włączona, OpenBridge pobiera z serwerów Huawei, bez konta, plik, z którego tworzy je Huawei Health (HiEE.dat, około 460 KB, najwyżej raz dziennie), i przetwarza go tak jak Huawei Health. Huawei widzi adres IP Twojego telefonu i to, że plik został pobrany. Każdy zestaw jest porównywany z nadawanymi orbitami, zanim dostanie go zegarek, bo błędne dane uszkodziły już zegarki: satelita, który nie jest na swoim miejscu, zostaje pominięty, a gdy jest ich kilka, zestaw jest odrzucany.</string>
+    <string name="predicted_needs">Najpierw włącz „Dane satelitarne dla zegarków”.</string>
+    <string name="predicted_body">Gdzie satelity będą w najbliższych dniach. Bez tego aktualizacja w zegarku może skończyć się komunikatem o przekroczeniu limitu czasu. Około 460 KB, najwyżej raz dziennie.</string>
+    <string name="predicted_privacy">Dane pochodzą z serwerów Huawei i są pobierane bez konta. Huawei widzi Twój adres IP i to, który plik jest pobierany.</string>
     <string name="predicted_none_made">Nie utworzono jeszcze zestawu: powstaje, gdy OpenWatch o niego poprosi.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Ostatni zestaw utworzono: %2$s, z pliku Huawei %3$s, %1$d bajt.</item>
-        <item quantity="few">Ostatni zestaw utworzono: %2$s, z pliku Huawei %3$s, %1$d bajty.</item>
-        <item quantity="many">Ostatni zestaw utworzono: %2$s, z pliku Huawei %3$s, %1$d bajtów.</item>
-        <item quantity="other">Ostatni zestaw utworzono: %2$s, z pliku Huawei %3$s, %1$d bajta.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge przetwarza plik Huawei tak jak Huawei Health i porównuje każdego satelitę z jego obecnym położeniem. Satelity, które nie są na swoim miejscu, zostają pominięte. Gdy jest ich więcej niż dwa, odrzucany jest cały zestaw.</string>
+    <string name="predicted_version">Plik Huawei: %1$s</string>
 
     <string name="maps_title">Mapy dla OpenVitals</string>
     <string name="maps_intro">Pobierz mapę regionu wraz z kafelkami wysokości, które obejmuje, i przekaż ją do OpenVitals. OpenVitals nie ma dostępu do internetu, więc nie może pobrać ich samodzielnie.</string>

@@ -80,21 +80,24 @@
     </plurals>
     <string name="preview_not_whole">OpenVitals kon niet alles lezen (%1$s). Er ontbreekt misschien iets.</string>
 
+    <string name="satellites_screen">Satellietgegevens</string>
+    <string name="satellites_intro">Een Huawei-horloge vindt zijn positie binnen enkele seconden als het weet waar de satellieten zijn. Het vraagt dat aan OpenWatch, dat geen internettoegang heeft. Daarom downloadt OpenBridge de gegevens en maakt ze klaar voor het horloge.</string>
     <string name="satellites_title">Satellietgegevens voor horloges</string>
-    <string name="satellites_body">Als een Huawei-horloge dat met OpenWatch is verbonden om GPS-hulpgegevens vraagt, vraagt OpenWatch die hier, en downloadt OpenBridge de nieuwste openbare uitgezonden efemeriden van het BKG, het Duitse federale agentschap voor cartografie en geodesie (igs.bkg.bund.de), en maakt er het bestand van dat het horloge aanneemt. Alleen het downloadverzoek wordt verstuurd. Er wordt hooguit elke 15 minuten een bestand gemaakt, van ongeveer 2 MB per stuk. Elke satelliet erin wordt vergeleken met zijn vorige uitzending: één die niet op zijn plaats staat wordt weggelaten, en bij meerdere krijgt het horloge geen bestand.</string>
+    <string name="satellites_body">Waar de satellieten nu zijn. Ongeveer 2 MB, gedownload als een horloge erom vraagt en hooguit elke 15 minuten.</string>
+    <string name="satellites_privacy">De gegevens komen van het BKG, het Duitse federale agentschap voor cartografie en geodesie. Het BKG ziet je IP-adres en welk bestand wordt gedownload.</string>
     <string name="satellites_none_made">Nog geen bestand gemaakt: dat gebeurt als OpenWatch erom vraagt.</string>
-    <plurals name="satellites_made">
-        <item quantity="one">Laatste bestand gemaakt: %2$s, %1$d byte.</item>
-        <item quantity="other">Laatste bestand gemaakt: %2$s, %1$d bytes.</item>
-    </plurals>
+    <string name="satellites_last_made">Laatst gemaakt: %1$s</string>
     <string name="satellites_failed">Laatste poging mislukt: %1$s</string>
+    <string name="satellites_details">Hoe de controle werkt</string>
+    <string name="satellites_check">Verkeerde satellietgegevens hebben horloges beschadigd. Daarom wordt elke satelliet vergeleken met wat hij eerder uitzond. Satellieten die niet op hun plaats staan, worden weggelaten. Zijn het er meer dan twee, dan krijgt het horloge geen bestand.</string>
+    <string name="satellites_size">Grootte van het laatste bestand: %1$s</string>
     <string name="predicted_title">Voorspelde banen van Huawei</string>
-    <string name="predicted_body">Huawei-horloges vragen ook om de voorspelde banen van de satellieten voor de komende dagen; zonder die banen kan de update van het horloge eindigen in een time-out. Als dit aanstaat, downloadt OpenBridge zonder account het bestand waaruit Huawei Health ze maakt (HiEE.dat, ongeveer 460 KB, hooguit één keer per dag) van de servers van Huawei en zet het om zoals Huawei Health dat doet. Huawei ziet het IP-adres van je telefoon en dat het bestand is gedownload. Elke set wordt vergeleken met de uitgezonden banen voordat een horloge hem krijgt, omdat verkeerde gegevens horloges hebben beschadigd: een satelliet die niet op zijn plaats staat wordt weggelaten, en bij meerdere wordt de set geweigerd.</string>
+    <string name="predicted_needs">Zet eerst “Satellietgegevens voor horloges” aan.</string>
+    <string name="predicted_body">Waar de satellieten de komende dagen zullen zijn. Zonder deze gegevens kan een update op het horloge eindigen met “time-out”. Ongeveer 460 KB, hooguit één keer per dag.</string>
+    <string name="predicted_privacy">De gegevens komen van de servers van Huawei, zonder account. Huawei ziet je IP-adres en welk bestand wordt gedownload.</string>
     <string name="predicted_none_made">Nog geen set gemaakt: dat gebeurt als OpenWatch erom vraagt.</string>
-    <plurals name="predicted_made">
-        <item quantity="one">Laatste set gemaakt: %2$s, uit Huawei\'s bestand %3$s, %1$d byte.</item>
-        <item quantity="other">Laatste set gemaakt: %2$s, uit Huawei\'s bestand %3$s, %1$d bytes.</item>
-    </plurals>
+    <string name="predicted_check">OpenBridge zet het bestand van Huawei om zoals Huawei Health dat doet, en vergelijkt elke satelliet met waar hij nu is. Satellieten die niet op hun plaats staan, worden weggelaten. Zijn het er meer dan twee, dan wordt de hele set geweigerd.</string>
+    <string name="predicted_version">Bestand van Huawei: %1$s</string>
 
     <string name="maps_title">Kaarten voor OpenVitals</string>
     <string name="maps_intro">Download de kaart van een regio, met de hoogtetegels die erbij horen, en geef hem door aan OpenVitals. OpenVitals heeft geen internettoegang en kan ze dus niet zelf downloaden.</string>
