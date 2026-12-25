@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Atrás</string>
     <string name="action_cancel">Cancelar</string>
-    <string name="action_close">Fechar</string>
+    <string name="action_clear">Borrar</string>
     <string name="action_delete">Eliminar</string>
     <string name="action_ok">Aceptar</string>
     <string name="action_try_again">Tentar de novo</string>
@@ -99,15 +99,13 @@
     <string name="predicted_check">OpenBridge converte o ficheiro de Huawei igual que Huawei Health e compara cada satélite co lugar onde está agora. Os que non encaixan déixanse fóra. Se son máis de dous, rexéitase todo o conxunto.</string>
     <string name="predicted_version">Ficheiro de Huawei: %1$s</string>
 
-    <string name="maps_title">Mapas para OpenVitals</string>
-    <string name="maps_intro">Descarga o mapa dunha rexión, coas teselas de elevación que cobre, e pásao a OpenVitals. OpenVitals non ten acceso a internet, así que non os pode descargar por si mesmo.</string>
+    <string name="maps_intro">Escolle unha rexión. OpenBridge descarga o seu mapa e a súa elevación, e pásallos a OpenVitals, que non ten acceso a internet.</string>
     <string name="maps_no_target">Ningún OpenVitals deste teléfono acepta mapas aínda. Podes descargalos igualmente; instala ou actualiza OpenVitals para pasarllos.</string>
     <string name="maps_no_target_to_send">Ningún OpenVitals deste teléfono acepta mapas aínda. Instala ou actualiza OpenVitals.</string>
     <string name="maps_target_too_old">Este OpenVitals aínda non acepta mapas. Actualiza OpenVitals.</string>
     <string name="maps_downloading">Descargando %1$s</string>
     <string name="maps_download_goes_on">Continúa aínda que saias de OpenBridge.</string>
     <string name="maps_not_downloaded">%1$s non se descargou</string>
-    <string name="maps_downloaded">%1$s descargouse</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d das súas celas é mar aberto, que non ten tesela de elevación.</item>
         <item quantity="other">%1$d das súas celas son mar aberto, que non ten tesela de elevación.</item>
@@ -150,7 +148,10 @@
     <string name="maps_tiles_choice">%1$d, uns %2$s. OpenVitals corrixe con elas a altitude das rutas gravadas.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, uns %2$s. OpenVitals xa ten outras %3$d. OpenVitals corrixe con elas a altitude das rutas gravadas.</string>
     <string name="maps_regions">Rexións</string>
-    <string name="maps_up">Subir</string>
+    <string name="maps_filter">Buscar unha rexión</string>
+    <string name="maps_no_match">Aquí non hai ningunha rexión con ese nome.</string>
+    <string name="maps_delete_title">Eliminar %1$s?</string>
+    <string name="maps_delete_body">Isto elimina o que descargou OpenBridge. O que OpenVitals xa ten queda alí.</string>
     <string name="maps_in_openvitals">En OpenVitals</string>
     <string name="maps_attribution">Mapas: Mapsforge, desde o servidor da Hochschule Esslingen. Datos dos mapas © colaboradores de OpenStreetMap (ODbL). Teselas de elevación: viewfinderpanoramas.org, na súa maioría de SRTM. O servidor ve que ficheiros descarga este teléfono.</string>
     <string name="maps_channel">Descargas de mapas</string>

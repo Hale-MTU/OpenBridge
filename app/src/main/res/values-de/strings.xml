@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Zurück</string>
     <string name="action_cancel">Abbrechen</string>
-    <string name="action_close">Schließen</string>
+    <string name="action_clear">Leeren</string>
     <string name="action_delete">Löschen</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Erneut versuchen</string>
@@ -99,15 +99,13 @@
     <string name="predicted_check">OpenBridge wandelt die Datei von Huawei so um, wie Huawei Health es tut, und vergleicht jeden Satelliten damit, wo er jetzt ist. Satelliten, die nicht an ihrem Platz sind, werden weggelassen. Sind es mehr als zwei, wird der ganze Satz abgelehnt.</string>
     <string name="predicted_version">Datei von Huawei: %1$s</string>
 
-    <string name="maps_title">Karten für OpenVitals</string>
-    <string name="maps_intro">Lade die Karte einer Region mit den Höhenkacheln, die sie abdeckt, herunter und gib sie an OpenVitals weiter. OpenVitals hat keinen Internetzugang und kann sie daher nicht selbst herunterladen.</string>
+    <string name="maps_intro">Wähle eine Region. OpenBridge lädt ihre Karte und Höhendaten herunter und gibt sie an OpenVitals weiter, das keinen Internetzugang hat.</string>
     <string name="maps_no_target">Kein OpenVitals auf diesem Smartphone nimmt bisher Karten an. Du kannst trotzdem herunterladen; installiere oder aktualisiere OpenVitals, um sie weiterzugeben.</string>
     <string name="maps_no_target_to_send">Kein OpenVitals auf diesem Smartphone nimmt bisher Karten an. Installiere oder aktualisiere OpenVitals.</string>
     <string name="maps_target_too_old">Dieses OpenVitals kann noch keine Karten annehmen. Aktualisiere OpenVitals.</string>
     <string name="maps_downloading">%1$s wird heruntergeladen</string>
     <string name="maps_download_goes_on">Der Download läuft weiter, wenn du OpenBridge verlässt.</string>
     <string name="maps_not_downloaded">%1$s wurde nicht heruntergeladen</string>
-    <string name="maps_downloaded">%1$s ist heruntergeladen</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d ihrer Zellen ist offenes Meer, für das es keine Höhenkachel gibt.</item>
         <item quantity="other">%1$d ihrer Zellen sind offenes Meer, für das es keine Höhenkachel gibt.</item>
@@ -150,7 +148,10 @@
     <string name="maps_tiles_choice">%1$d, etwa %2$s. OpenVitals korrigiert damit die Höhe aufgezeichneter Routen.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, etwa %2$s. Weitere %3$d hat OpenVitals bereits. OpenVitals korrigiert damit die Höhe aufgezeichneter Routen.</string>
     <string name="maps_regions">Regionen</string>
-    <string name="maps_up">Nach oben</string>
+    <string name="maps_filter">Region suchen</string>
+    <string name="maps_no_match">Hier gibt es keine Region mit diesem Namen.</string>
+    <string name="maps_delete_title">%1$s löschen?</string>
+    <string name="maps_delete_body">Das löscht, was OpenBridge heruntergeladen hat. Was OpenVitals bereits hat, bleibt dort.</string>
     <string name="maps_in_openvitals">In OpenVitals</string>
     <string name="maps_attribution">Karten: Mapsforge, vom Server der Hochschule Esslingen. Kartendaten © OpenStreetMap-Mitwirkende (ODbL). Höhenkacheln: viewfinderpanoramas.org, überwiegend aus SRTM. Der Server sieht, welche Dateien dieses Smartphone herunterlädt.</string>
     <string name="maps_channel">Karten-Downloads</string>

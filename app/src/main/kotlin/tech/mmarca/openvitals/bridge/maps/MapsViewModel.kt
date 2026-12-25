@@ -98,9 +98,8 @@ data class MapsUiState(
             RegionStatus.of(selected.entry.stem, info.createdMillis, ready.firstOrNull { it.stem == selected.entry.stem }, taken)
         }
 
-    /** The last download, while it runs, failed, or waits to be handed over; not once OpenVitals has it. */
-    val shownDownload: DownloadState?
-        get() = download?.takeIf { it.running || it.error != null || ready.any { set -> set.stem == it.progress.stem } }
+    /** The regions with something on this phone or on its way to it, one card each. */
+    val cards: List<RegionCard> get() = RegionCard.of(download, ready, stopped, sent)
 }
 
 class MapsViewModel(application: Application) : AndroidViewModel(application) {
@@ -113,6 +112,9 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
 
     /** What the last hand-off sent, so a "no" from OpenVitals can take the grants back. */
     private var handedOver: HandedOver? = null
+
+    /** The folders seen since the screen opened: going back up one shows it at once, not after another download. */
+    private val listings = mutableMapOf<String, List<MirrorEntry>>()
 
     private class HandedOver(val target: OpenVitalsBuild, val uris: List<Uri>, val set: MapSet)
 
@@ -168,9 +170,12 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun open(folder: String) {
-        _state.update { it.copy(folder = folder, entries = emptyList(), loading = true, error = null, selected = null) }
+        val kept = listings[folder]
+        _state.update { it.copy(folder = folder, entries = kept.orEmpty(), loading = kept == null, error = null, selected = null) }
+        if (kept != null) return
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) { runCatching { app.mirror.listing(folder) } }
+            result.onSuccess { listings[folder] = it }
             _state.update { state ->
                 if (state.folder != folder) return@update state
                 result.fold(

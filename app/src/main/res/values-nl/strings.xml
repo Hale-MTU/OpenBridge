@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Terug</string>
     <string name="action_cancel">Annuleren</string>
-    <string name="action_close">Sluiten</string>
+    <string name="action_clear">Wissen</string>
     <string name="action_delete">Verwijderen</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Opnieuw proberen</string>
@@ -99,15 +99,13 @@
     <string name="predicted_check">OpenBridge zet het bestand van Huawei om zoals Huawei Health dat doet, en vergelijkt elke satelliet met waar hij nu is. Satellieten die niet op hun plaats staan, worden weggelaten. Zijn het er meer dan twee, dan wordt de hele set geweigerd.</string>
     <string name="predicted_version">Bestand van Huawei: %1$s</string>
 
-    <string name="maps_title">Kaarten voor OpenVitals</string>
-    <string name="maps_intro">Download de kaart van een regio, met de hoogtetegels die erbij horen, en geef hem door aan OpenVitals. OpenVitals heeft geen internettoegang en kan ze dus niet zelf downloaden.</string>
+    <string name="maps_intro">Kies een regio. OpenBridge downloadt de kaart en de hoogtegegevens en geeft ze door aan OpenVitals, dat geen internettoegang heeft.</string>
     <string name="maps_no_target">Geen enkele OpenVitals op deze telefoon neemt al kaarten aan. Je kunt wel downloaden; installeer of update OpenVitals om ze door te geven.</string>
     <string name="maps_no_target_to_send">Geen enkele OpenVitals op deze telefoon neemt al kaarten aan. Installeer of update OpenVitals.</string>
     <string name="maps_target_too_old">Deze OpenVitals kan nog geen kaarten aannemen. Update OpenVitals.</string>
     <string name="maps_downloading">%1$s downloaden</string>
     <string name="maps_download_goes_on">Het gaat door als je OpenBridge verlaat.</string>
     <string name="maps_not_downloaded">%1$s is niet gedownload</string>
-    <string name="maps_downloaded">%1$s is gedownload</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d van de cellen is open zee, waarvoor geen hoogtetegel bestaat.</item>
         <item quantity="other">%1$d van de cellen zijn open zee, waarvoor geen hoogtetegel bestaat.</item>
@@ -150,7 +148,10 @@
     <string name="maps_tiles_choice">%1$d, ongeveer %2$s. OpenVitals corrigeert er de hoogte van opgenomen routes mee.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, ongeveer %2$s. OpenVitals heeft er al %3$d. OpenVitals corrigeert er de hoogte van opgenomen routes mee.</string>
     <string name="maps_regions">Regio\'s</string>
-    <string name="maps_up">Omhoog</string>
+    <string name="maps_filter">Regio zoeken</string>
+    <string name="maps_no_match">Er is hier geen regio met die naam.</string>
+    <string name="maps_delete_title">%1$s verwijderen?</string>
+    <string name="maps_delete_body">Dit verwijdert wat OpenBridge heeft gedownload. Wat OpenVitals al heeft, blijft daar staan.</string>
     <string name="maps_in_openvitals">In OpenVitals</string>
     <string name="maps_attribution">Kaarten: Mapsforge, van de server van Hochschule Esslingen. Kaartgegevens © OpenStreetMap-bijdragers (ODbL). Hoogtetegels: viewfinderpanoramas.org, grotendeels uit SRTM. De server ziet welke bestanden deze telefoon downloadt.</string>
     <string name="maps_channel">Kaartdownloads</string>

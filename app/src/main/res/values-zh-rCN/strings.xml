@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">返回</string>
     <string name="action_cancel">取消</string>
-    <string name="action_close">关闭</string>
+    <string name="action_clear">清除</string>
     <string name="action_delete">删除</string>
     <string name="action_ok">确定</string>
     <string name="action_try_again">重试</string>
@@ -96,15 +96,13 @@
     <string name="predicted_check">OpenBridge 按照华为运动健康的方式转换华为的文件，并将每颗卫星与其当前位置进行比对。位置不符的卫星会被剔除；若有三颗或更多不符，则整组数据都不会使用。</string>
     <string name="predicted_version">华为的文件：%1$s</string>
 
-    <string name="maps_title">OpenVitals 地图</string>
-    <string name="maps_intro">下载某个地区的地图及其覆盖范围内的海拔瓦片，并交给 OpenVitals。OpenVitals 无法访问互联网，因此无法自行下载。</string>
+    <string name="maps_intro">请选择一个地区。OpenBridge 会下载该地区的地图和海拔数据，并交给无法访问互联网的 OpenVitals。</string>
     <string name="maps_no_target">此手机上还没有可接收地图的 OpenVitals。你仍可下载地图；请安装或更新 OpenVitals 以便交付。</string>
     <string name="maps_no_target_to_send">此手机上还没有可接收地图的 OpenVitals。请安装或更新 OpenVitals。</string>
     <string name="maps_target_too_old">此 OpenVitals 还不能接收地图。请更新 OpenVitals。</string>
     <string name="maps_downloading">正在下载 %1$s</string>
     <string name="maps_download_goes_on">离开 OpenBridge 后下载仍会继续。</string>
     <string name="maps_not_downloaded">%1$s 下载失败</string>
-    <string name="maps_downloaded">%1$s 已下载</string>
     <plurals name="maps_sea_cells">
         <item quantity="other">其中 %1$d 个网格是公海，没有海拔瓦片。</item>
     </plurals>
@@ -142,7 +140,10 @@
     <string name="maps_tiles_choice">%1$d 个，约 %2$s。OpenVitals 用它们校正已记录路线的海拔。</string>
     <string name="maps_tiles_choice_some_taken">%1$d 个，约 %2$s。另有 %3$d 个已在 OpenVitals 中。OpenVitals 用它们校正已记录路线的海拔。</string>
     <string name="maps_regions">地区</string>
-    <string name="maps_up">上一级</string>
+    <string name="maps_filter">查找地区</string>
+    <string name="maps_no_match">此处没有该名称的地区。</string>
+    <string name="maps_delete_title">删除 %1$s？</string>
+    <string name="maps_delete_body">这会删除 OpenBridge 下载的内容。OpenVitals 中已有的内容会保留。</string>
     <string name="maps_in_openvitals">已在 OpenVitals 中</string>
     <string name="maps_attribution">地图：Mapsforge，来自 Hochschule Esslingen 的服务器。地图数据 © OpenStreetMap 贡献者（ODbL）。海拔瓦片：viewfinderpanoramas.org，主要来自 SRTM。服务器会看到此手机下载了哪些文件。</string>
     <string name="maps_channel">地图下载</string>

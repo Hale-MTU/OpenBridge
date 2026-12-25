@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Indietro</string>
     <string name="action_cancel">Annulla</string>
-    <string name="action_close">Chiudi</string>
+    <string name="action_clear">Cancella</string>
     <string name="action_delete">Elimina</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Riprova</string>
@@ -102,15 +102,13 @@
     <string name="predicted_check">OpenBridge converte il file di Huawei come fa Huawei Health, e confronta ogni satellite con la sua posizione attuale. I satelliti fuori posto vengono esclusi. Se sono più di due, l\'intero set viene rifiutato.</string>
     <string name="predicted_version">File di Huawei: %1$s</string>
 
-    <string name="maps_title">Mappe per OpenVitals</string>
-    <string name="maps_intro">Scarica la mappa di una regione, con i riquadri di elevazione che copre, e passala a OpenVitals. OpenVitals non ha accesso a internet, quindi non può scaricarli da solo.</string>
+    <string name="maps_intro">Scegli una regione. OpenBridge scarica la mappa e i dati di elevazione e li passa a OpenVitals, che non ha accesso a internet.</string>
     <string name="maps_no_target">Nessun OpenVitals su questo telefono accetta ancora mappe. Puoi comunque scaricarle; installa o aggiorna OpenVitals per passargliele.</string>
     <string name="maps_no_target_to_send">Nessun OpenVitals su questo telefono accetta ancora mappe. Installa o aggiorna OpenVitals.</string>
     <string name="maps_target_too_old">Questo OpenVitals non accetta ancora mappe. Aggiorna OpenVitals.</string>
     <string name="maps_downloading">Download di %1$s</string>
     <string name="maps_download_goes_on">Continua anche se esci da OpenBridge.</string>
     <string name="maps_not_downloaded">Download di %1$s non riuscito</string>
-    <string name="maps_downloaded">Download di %1$s completato</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d delle sue celle è mare aperto, che non ha un riquadro di elevazione.</item>
         <item quantity="many">%1$d delle sue celle sono mare aperto, che non ha un riquadro di elevazione.</item>
@@ -158,7 +156,10 @@
     <string name="maps_tiles_choice">%1$d, circa %2$s. OpenVitals li usa per correggere l\'altitudine dei percorsi registrati.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, circa %2$s. OpenVitals ne ha già altri %3$d. OpenVitals li usa per correggere l\'altitudine dei percorsi registrati.</string>
     <string name="maps_regions">Regioni</string>
-    <string name="maps_up">Su</string>
+    <string name="maps_filter">Cerca una regione</string>
+    <string name="maps_no_match">Qui nessuna regione ha questo nome.</string>
+    <string name="maps_delete_title">Eliminare %1$s?</string>
+    <string name="maps_delete_body">Viene eliminato ciò che OpenBridge ha scaricato. Ciò che OpenVitals ha già resta lì.</string>
     <string name="maps_in_openvitals">In OpenVitals</string>
     <string name="maps_attribution">Mappe: Mapsforge, dal server della Hochschule Esslingen. Dati delle mappe © collaboratori di OpenStreetMap (ODbL). Riquadri di elevazione: viewfinderpanoramas.org, per lo più da SRTM. Il server vede quali file scarica questo telefono.</string>
     <string name="maps_channel">Download di mappe</string>

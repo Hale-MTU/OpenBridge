@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Назад</string>
     <string name="action_cancel">Отмена</string>
-    <string name="action_close">Закрыть</string>
+    <string name="action_clear">Очистить</string>
     <string name="action_delete">Удалить</string>
     <string name="action_ok">ОК</string>
     <string name="action_try_again">Повторить</string>
@@ -105,15 +105,13 @@
     <string name="predicted_check">OpenBridge преобразует файл Huawei так же, как Huawei Health, и сверяет каждый спутник с его нынешним положением. Спутники не на своём месте исключаются. Если их больше двух, отклоняется весь набор.</string>
     <string name="predicted_version">Файл Huawei: %1$s</string>
 
-    <string name="maps_title">Карты для OpenVitals</string>
-    <string name="maps_intro">Загрузите карту региона с тайлами высот, которые она охватывает, и передайте её в OpenVitals. У OpenVitals нет доступа к интернету, поэтому сам он загрузить их не может.</string>
+    <string name="maps_intro">Выберите регион. OpenBridge загрузит его карту и данные высот и передаст их в OpenVitals, у которого нет доступа к интернету.</string>
     <string name="maps_no_target">Ни один OpenVitals на этом телефоне пока не принимает карты. Загружать их всё равно можно; установите или обновите OpenVitals, чтобы передать их.</string>
     <string name="maps_no_target_to_send">Ни один OpenVitals на этом телефоне пока не принимает карты. Установите или обновите OpenVitals.</string>
     <string name="maps_target_too_old">Этот OpenVitals пока не принимает карты. Обновите OpenVitals.</string>
     <string name="maps_downloading">Загрузка: %1$s</string>
     <string name="maps_download_goes_on">Загрузка продолжится, если вы выйдете из OpenBridge.</string>
     <string name="maps_not_downloaded">Не загружено: %1$s</string>
-    <string name="maps_downloaded">Загружено: %1$s</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d ячейка карты — открытое море, для которого нет тайла высот.</item>
         <item quantity="few">%1$d ячейки карты — открытое море, для которого нет тайла высот.</item>
@@ -166,7 +164,10 @@
     <string name="maps_tiles_choice">%1$d, около %2$s. OpenVitals корректирует по ним высоту записанных маршрутов.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, около %2$s. Ещё %3$d уже есть в OpenVitals. OpenVitals корректирует по ним высоту записанных маршрутов.</string>
     <string name="maps_regions">Регионы</string>
-    <string name="maps_up">Вверх</string>
+    <string name="maps_filter">Найти регион</string>
+    <string name="maps_no_match">Здесь нет региона с таким названием.</string>
+    <string name="maps_delete_title">Удалить %1$s?</string>
+    <string name="maps_delete_body">Будет удалено то, что загрузил OpenBridge. То, что уже есть в OpenVitals, останется там.</string>
     <string name="maps_in_openvitals">В OpenVitals</string>
     <string name="maps_attribution">Карты: Mapsforge, с сервера Hochschule Esslingen. Картографические данные © участники OpenStreetMap (ODbL). Тайлы высот: viewfinderpanoramas.org, в основном из SRTM. Сервер видит, какие файлы загружает этот телефон.</string>
     <string name="maps_channel">Загрузка карт</string>

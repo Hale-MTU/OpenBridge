@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Wstecz</string>
     <string name="action_cancel">Anuluj</string>
-    <string name="action_close">Zamknij</string>
+    <string name="action_clear">Wyczyść</string>
     <string name="action_delete">Usuń</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Spróbuj ponownie</string>
@@ -105,15 +105,13 @@
     <string name="predicted_check">OpenBridge przetwarza plik Huawei tak jak Huawei Health i porównuje każdego satelitę z jego obecnym położeniem. Satelity, które nie są na swoim miejscu, zostają pominięte. Gdy jest ich więcej niż dwa, odrzucany jest cały zestaw.</string>
     <string name="predicted_version">Plik Huawei: %1$s</string>
 
-    <string name="maps_title">Mapy dla OpenVitals</string>
-    <string name="maps_intro">Pobierz mapę regionu wraz z kafelkami wysokości, które obejmuje, i przekaż ją do OpenVitals. OpenVitals nie ma dostępu do internetu, więc nie może pobrać ich samodzielnie.</string>
+    <string name="maps_intro">Wybierz region. OpenBridge pobiera jego mapę i dane wysokości, a potem przekazuje je do OpenVitals, który nie ma dostępu do internetu.</string>
     <string name="maps_no_target">Żaden OpenVitals na tym telefonie nie przyjmuje jeszcze map. Możesz mimo to pobierać; zainstaluj lub zaktualizuj OpenVitals, aby je przekazać.</string>
     <string name="maps_no_target_to_send">Żaden OpenVitals na tym telefonie nie przyjmuje jeszcze map. Zainstaluj lub zaktualizuj OpenVitals.</string>
     <string name="maps_target_too_old">Ten OpenVitals nie przyjmuje jeszcze map. Zaktualizuj OpenVitals.</string>
     <string name="maps_downloading">Pobieranie: %1$s</string>
     <string name="maps_download_goes_on">Pobieranie trwa, nawet jeśli opuścisz OpenBridge.</string>
     <string name="maps_not_downloaded">Nie pobrano: %1$s</string>
-    <string name="maps_downloaded">Pobrano: %1$s</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d z jej komórek to otwarte morze, dla którego nie ma kafelka wysokości.</item>
         <item quantity="few">%1$d z jej komórek to otwarte morze, dla którego nie ma kafelka wysokości.</item>
@@ -166,7 +164,10 @@
     <string name="maps_tiles_choice">%1$d, około %2$s. OpenVitals koryguje nimi wysokość zapisanych tras.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, około %2$s. Kolejne już w OpenVitals: %3$d. OpenVitals koryguje nimi wysokość zapisanych tras.</string>
     <string name="maps_regions">Regiony</string>
-    <string name="maps_up">W górę</string>
+    <string name="maps_filter">Znajdź region</string>
+    <string name="maps_no_match">Nie ma tu regionu o takiej nazwie.</string>
+    <string name="maps_delete_title">Usunąć %1$s?</string>
+    <string name="maps_delete_body">Usunięte zostanie to, co pobrał OpenBridge. To, co OpenVitals już ma, zostanie tam.</string>
     <string name="maps_in_openvitals">W OpenVitals</string>
     <string name="maps_attribution">Mapy: Mapsforge, z serwera Hochschule Esslingen. Dane map © współtwórcy OpenStreetMap (ODbL). Kafelki wysokości: viewfinderpanoramas.org, głównie z SRTM. Serwer widzi, które pliki pobiera ten telefon.</string>
     <string name="maps_channel">Pobieranie map</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Retour</string>
     <string name="action_cancel">Annuler</string>
-    <string name="action_close">Fermer</string>
+    <string name="action_clear">Effacer</string>
     <string name="action_delete">Supprimer</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Réessayer</string>
@@ -102,15 +102,13 @@
     <string name="predicted_check">OpenBridge convertit le fichier de Huawei comme le fait Huawei Health, et compare chaque satellite à sa position actuelle. Les satellites qui ne sont pas à leur place sont écartés. S\'il y en a plus de deux, l\'ensemble entier est refusé.</string>
     <string name="predicted_version">Fichier de Huawei : %1$s</string>
 
-    <string name="maps_title">Cartes pour OpenVitals</string>
-    <string name="maps_intro">Téléchargez la carte d\'une région, avec les tuiles d\'altitude qu\'elle couvre, et transmettez-la à OpenVitals. OpenVitals n\'a pas accès à internet et ne peut donc pas les télécharger lui-même.</string>
+    <string name="maps_intro">Choisissez une région. OpenBridge télécharge sa carte et ses données d\'altitude, et les transmet à OpenVitals, qui n\'a pas accès à internet.</string>
     <string name="maps_no_target">Aucun OpenVitals sur ce téléphone n\'accepte encore de cartes. Vous pouvez quand même les télécharger ; installez ou mettez à jour OpenVitals pour les lui transmettre.</string>
     <string name="maps_no_target_to_send">Aucun OpenVitals sur ce téléphone n\'accepte encore de cartes. Installez ou mettez à jour OpenVitals.</string>
     <string name="maps_target_too_old">Cet OpenVitals n\'accepte pas encore de cartes. Mettez à jour OpenVitals.</string>
     <string name="maps_downloading">Téléchargement de %1$s</string>
     <string name="maps_download_goes_on">Il continue si vous quittez OpenBridge.</string>
     <string name="maps_not_downloaded">Échec du téléchargement de %1$s</string>
-    <string name="maps_downloaded">Téléchargement de %1$s terminé</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d de ses cellules est en pleine mer, où il n\'y a pas de tuile d\'altitude.</item>
         <item quantity="many">%1$d de ses cellules sont en pleine mer, où il n\'y a pas de tuile d\'altitude.</item>
@@ -158,7 +156,10 @@
     <string name="maps_tiles_choice">%1$d, environ %2$s. OpenVitals s\'en sert pour corriger l\'altitude des parcours enregistrés.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, environ %2$s. OpenVitals en a déjà %3$d autres. OpenVitals s\'en sert pour corriger l\'altitude des parcours enregistrés.</string>
     <string name="maps_regions">Régions</string>
-    <string name="maps_up">Remonter</string>
+    <string name="maps_filter">Rechercher une région</string>
+    <string name="maps_no_match">Aucune région ici ne porte ce nom.</string>
+    <string name="maps_delete_title">Supprimer %1$s ?</string>
+    <string name="maps_delete_body">Cela supprime ce qu\'OpenBridge a téléchargé. Ce qu\'OpenVitals a déjà y reste.</string>
     <string name="maps_in_openvitals">Dans OpenVitals</string>
     <string name="maps_attribution">Cartes : Mapsforge, depuis le serveur de la Hochschule Esslingen. Données cartographiques © les contributeurs d\'OpenStreetMap (ODbL). Tuiles d\'altitude : viewfinderpanoramas.org, principalement issues de SRTM. Le serveur voit quels fichiers ce téléphone télécharge.</string>
     <string name="maps_channel">Téléchargements de cartes</string>

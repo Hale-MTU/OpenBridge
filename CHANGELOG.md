@@ -14,6 +14,9 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **Satellite data has its own screen:** the same two switches with shorter texts. Who sees your IP
   address stays in view, and what was checked opens with a tap. The first screen still says when
   the last file was made, and why the predicted orbits failed.
+- **Maps:** a region opens in a sheet over the list, and has one card from its download until
+  OpenVitals has it. Back goes up a folder instead of leaving the maps, a long list can be searched,
+  and Delete asks first.
 
 ## 0.3.0 - 2026-12-25
 

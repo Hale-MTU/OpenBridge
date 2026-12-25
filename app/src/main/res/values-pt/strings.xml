@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Voltar</string>
     <string name="action_cancel">Cancelar</string>
-    <string name="action_close">Fechar</string>
+    <string name="action_clear">Limpar</string>
     <string name="action_delete">Eliminar</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Tentar novamente</string>
@@ -102,15 +102,13 @@
     <string name="predicted_check">O OpenBridge converte o ficheiro da Huawei tal como o Huawei Health e compara cada satélite com o local onde está agora. Os que não correspondem ficam de fora. Se forem mais de dois, todo o conjunto é recusado.</string>
     <string name="predicted_version">Ficheiro da Huawei: %1$s</string>
 
-    <string name="maps_title">Mapas para o OpenVitals</string>
-    <string name="maps_intro">Transfira o mapa de uma região, com os mosaicos de elevação que abrange, e passe-o ao OpenVitals. O OpenVitals não tem acesso à internet, por isso não os pode transferir sozinho.</string>
+    <string name="maps_intro">Escolha uma região. O OpenBridge transfere o mapa e a elevação e passa-os ao OpenVitals, que não tem acesso à internet.</string>
     <string name="maps_no_target">Nenhum OpenVitals neste telemóvel aceita mapas ainda. Pode transferi-los na mesma; instale ou atualize o OpenVitals para lhos passar.</string>
     <string name="maps_no_target_to_send">Nenhum OpenVitals neste telemóvel aceita mapas ainda. Instale ou atualize o OpenVitals.</string>
     <string name="maps_target_too_old">Este OpenVitals ainda não aceita mapas. Atualize o OpenVitals.</string>
     <string name="maps_downloading">A transferir %1$s</string>
     <string name="maps_download_goes_on">Continua mesmo que saia do OpenBridge.</string>
     <string name="maps_not_downloaded">%1$s não foi transferido</string>
-    <string name="maps_downloaded">%1$s foi transferido</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d das suas células é mar aberto, que não tem mosaico de elevação.</item>
         <item quantity="many">%1$d das suas células são mar aberto, que não tem mosaico de elevação.</item>
@@ -158,7 +156,10 @@
     <string name="maps_tiles_choice">%1$d, cerca de %2$s. O OpenVitals corrige com eles a altitude dos percursos gravados.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, cerca de %2$s. O OpenVitals já tem outros %3$d. O OpenVitals corrige com eles a altitude dos percursos gravados.</string>
     <string name="maps_regions">Regiões</string>
-    <string name="maps_up">Subir</string>
+    <string name="maps_filter">Procurar uma região</string>
+    <string name="maps_no_match">Não há aqui nenhuma região com esse nome.</string>
+    <string name="maps_delete_title">Eliminar %1$s?</string>
+    <string name="maps_delete_body">Isto elimina o que o OpenBridge transferiu. O que o OpenVitals já tem continua lá.</string>
     <string name="maps_in_openvitals">No OpenVitals</string>
     <string name="maps_attribution">Mapas: Mapsforge, a partir do servidor da Hochschule Esslingen. Dados dos mapas © contribuidores do OpenStreetMap (ODbL). Mosaicos de elevação: viewfinderpanoramas.org, na maioria do SRTM. O servidor vê que ficheiros este telemóvel transfere.</string>
     <string name="maps_channel">Transferências de mapas</string>

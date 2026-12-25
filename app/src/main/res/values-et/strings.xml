@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Tagasi</string>
     <string name="action_cancel">Tühista</string>
-    <string name="action_close">Sulge</string>
+    <string name="action_clear">Tühjenda</string>
     <string name="action_delete">Kustuta</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Proovi uuesti</string>
@@ -99,15 +99,13 @@
     <string name="predicted_check">OpenBridge teisendab Huawei faili samamoodi nagu Huawei Health ja võrdleb iga satelliiti selle praeguse asukohaga. Paigast ära olevad satelliidid jäetakse välja. Kui neid on üle kahe, lükatakse kogu komplekt tagasi.</string>
     <string name="predicted_version">Huawei fail: %1$s</string>
 
-    <string name="maps_title">Kaardid OpenVitalsile</string>
-    <string name="maps_intro">Laadi alla piirkonna kaart koos kõrguspaanidega, mida see katab, ja anna see OpenVitalsile. OpenVitalsil pole internetiühendust, seega ei saa see neid ise alla laadida.</string>
+    <string name="maps_intro">Vali piirkond. OpenBridge laadib alla selle kaardi ja kõrgusandmed ning annab need OpenVitalsile, millel pole internetiühendust.</string>
     <string name="maps_no_target">Ükski selle telefoni OpenVitals ei võta veel kaarte vastu. Saad neid siiski alla laadida; paigalda või uuenda OpenVitals, et need üle anda.</string>
     <string name="maps_no_target_to_send">Ükski selle telefoni OpenVitals ei võta veel kaarte vastu. Paigalda või uuenda OpenVitals.</string>
     <string name="maps_target_too_old">See OpenVitals ei võta veel kaarte vastu. Uuenda OpenVitalsit.</string>
     <string name="maps_downloading">Allalaadimine: %1$s</string>
     <string name="maps_download_goes_on">Allalaadimine jätkub ka siis, kui lahkud OpenBridge\'ist.</string>
     <string name="maps_not_downloaded">Alla laadimata: %1$s</string>
-    <string name="maps_downloaded">Alla laaditud: %1$s</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d kaardi ruutudest on avameri, mille kohta kõrguspaani pole.</item>
         <item quantity="other">%1$d kaardi ruutudest on avameri, mille kohta kõrguspaani pole.</item>
@@ -150,7 +148,10 @@
     <string name="maps_tiles_choice">%1$d, umbes %2$s. OpenVitals korrigeerib nende järgi salvestatud marsruutide kõrgust.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, umbes %2$s. OpenVitalsil on juba veel %3$d. OpenVitals korrigeerib nende järgi salvestatud marsruutide kõrgust.</string>
     <string name="maps_regions">Piirkonnad</string>
-    <string name="maps_up">Üles</string>
+    <string name="maps_filter">Otsi piirkonda</string>
+    <string name="maps_no_match">Siin pole sellise nimega piirkonda.</string>
+    <string name="maps_delete_title">Kas kustutada piirkond %1$s?</string>
+    <string name="maps_delete_body">Kustutatakse see, mille OpenBridge alla laadis. See, mis on OpenVitalsil juba olemas, jääb sinna alles.</string>
     <string name="maps_in_openvitals">OpenVitalsis</string>
     <string name="maps_attribution">Kaardid: Mapsforge, Hochschule Esslingeni serverist. Kaardiandmed © OpenStreetMapi kaastöölised (ODbL). Kõrguspaanid: viewfinderpanoramas.org, peamiselt SRTM-ist. Server näeb, milliseid faile see telefon alla laadib.</string>
     <string name="maps_channel">Kaartide allalaadimine</string>

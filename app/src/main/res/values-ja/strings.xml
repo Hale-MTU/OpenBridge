@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">戻る</string>
     <string name="action_cancel">キャンセル</string>
-    <string name="action_close">閉じる</string>
+    <string name="action_clear">クリア</string>
     <string name="action_delete">削除</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">再試行</string>
@@ -96,15 +96,13 @@
     <string name="predicted_check">OpenBridge は Huawei のファイルを Huawei Health と同じ方法で変換し、各衛星を現在の位置と照合します。位置がずれている衛星は除きます。3 機以上ずれている場合は、セット全体を使いません。</string>
     <string name="predicted_version">Huawei のファイル: %1$s</string>
 
-    <string name="maps_title">OpenVitals 用の地図</string>
-    <string name="maps_intro">地域の地図と、その範囲の標高タイルをダウンロードして、OpenVitals に渡します。OpenVitals はインターネットに接続できないため、自分ではダウンロードできません。</string>
+    <string name="maps_intro">地域を選んでください。OpenBridge がその地図と標高データをダウンロードし、インターネットに接続できない OpenVitals に渡します。</string>
     <string name="maps_no_target">このスマートフォンには、地図を受け取れる OpenVitals がまだありません。ダウンロードはできます。地図を渡すには、OpenVitals をインストールまたは更新してください。</string>
     <string name="maps_no_target_to_send">このスマートフォンには、地図を受け取れる OpenVitals がまだありません。OpenVitals をインストールまたは更新してください。</string>
     <string name="maps_target_too_old">この OpenVitals はまだ地図を受け取れません。OpenVitals を更新してください。</string>
     <string name="maps_downloading">%1$s をダウンロード中</string>
     <string name="maps_download_goes_on">OpenBridge を離れてもダウンロードは続きます。</string>
     <string name="maps_not_downloaded">%1$s をダウンロードできませんでした</string>
-    <string name="maps_downloaded">%1$s をダウンロードしました</string>
     <plurals name="maps_sea_cells">
         <item quantity="other">区画のうち %1$d 個は外洋で、標高タイルがありません。</item>
     </plurals>
@@ -142,7 +140,10 @@
     <string name="maps_tiles_choice">%1$d 個、約 %2$s。OpenVitals は、記録したルートの高度をこのタイルで補正します。</string>
     <string name="maps_tiles_choice_some_taken">%1$d 個、約 %2$s。ほかの %3$d 個はすでに OpenVitals にあります。OpenVitals は、記録したルートの高度をこのタイルで補正します。</string>
     <string name="maps_regions">地域</string>
-    <string name="maps_up">上へ</string>
+    <string name="maps_filter">地域を検索</string>
+    <string name="maps_no_match">その名前の地域はここにありません。</string>
+    <string name="maps_delete_title">%1$s を削除しますか？</string>
+    <string name="maps_delete_body">OpenBridge がダウンロードしたものを削除します。すでに OpenVitals にあるものは、そのまま残ります。</string>
     <string name="maps_in_openvitals">OpenVitals にあり</string>
     <string name="maps_attribution">地図: Mapsforge (Hochschule Esslingen のサーバーから)。地図データ © OpenStreetMap の貢献者 (ODbL)。標高タイル: viewfinderpanoramas.org (主に SRTM)。サーバーには、このスマートフォンがどのファイルをダウンロードするかがわかります。</string>
     <string name="maps_channel">地図のダウンロード</string>

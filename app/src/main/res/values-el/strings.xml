@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Πίσω</string>
     <string name="action_cancel">Ακύρωση</string>
-    <string name="action_close">Κλείσιμο</string>
+    <string name="action_clear">Καθαρισμός</string>
     <string name="action_delete">Διαγραφή</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Δοκιμή ξανά</string>
@@ -99,15 +99,13 @@
     <string name="predicted_check">Το OpenBridge μετατρέπει το αρχείο της Huawei όπως το κάνει το Huawei Health και συγκρίνει κάθε δορυφόρο με τη θέση όπου βρίσκεται τώρα. Όσοι είναι εκτός θέσης παραλείπονται. Αν είναι περισσότεροι από δύο, απορρίπτεται ολόκληρο το σύνολο.</string>
     <string name="predicted_version">Αρχείο της Huawei: %1$s</string>
 
-    <string name="maps_title">Χάρτες για το OpenVitals</string>
-    <string name="maps_intro">Κατεβάστε τον χάρτη μιας περιοχής, με τα πλακίδια υψομέτρου που καλύπτει, και δώστε τον στο OpenVitals. Το OpenVitals δεν έχει πρόσβαση στο διαδίκτυο, οπότε δεν μπορεί να τα κατεβάσει μόνο του.</string>
+    <string name="maps_intro">Επιλέξτε μια περιοχή. Το OpenBridge κατεβάζει τον χάρτη και τα δεδομένα υψομέτρου της και τα δίνει στο OpenVitals, που δεν έχει πρόσβαση στο διαδίκτυο.</string>
     <string name="maps_no_target">Κανένα OpenVitals σε αυτό το τηλέφωνο δεν δέχεται ακόμη χάρτες. Μπορείτε παρ\' όλα αυτά να κατεβάσετε· εγκαταστήστε ή ενημερώστε το OpenVitals για να του τους δώσετε.</string>
     <string name="maps_no_target_to_send">Κανένα OpenVitals σε αυτό το τηλέφωνο δεν δέχεται ακόμη χάρτες. Εγκαταστήστε ή ενημερώστε το OpenVitals.</string>
     <string name="maps_target_too_old">Αυτό το OpenVitals δεν δέχεται ακόμη χάρτες. Ενημερώστε το OpenVitals.</string>
     <string name="maps_downloading">Λήψη: %1$s</string>
     <string name="maps_download_goes_on">Η λήψη συνεχίζεται ακόμη κι αν βγείτε από το OpenBridge.</string>
     <string name="maps_not_downloaded">Η λήψη απέτυχε: %1$s</string>
-    <string name="maps_downloaded">Η λήψη ολοκληρώθηκε: %1$s</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d από τα κελιά του είναι ανοιχτή θάλασσα, για την οποία δεν υπάρχει πλακίδιο υψομέτρου.</item>
         <item quantity="other">%1$d από τα κελιά του είναι ανοιχτή θάλασσα, για την οποία δεν υπάρχει πλακίδιο υψομέτρου.</item>
@@ -150,7 +148,10 @@
     <string name="maps_tiles_choice">%1$d, περίπου %2$s. Με αυτά το OpenVitals διορθώνει το υψόμετρο των καταγεγραμμένων διαδρομών.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, περίπου %2$s. Το OpenVitals έχει ήδη άλλα %3$d. Με αυτά το OpenVitals διορθώνει το υψόμετρο των καταγεγραμμένων διαδρομών.</string>
     <string name="maps_regions">Περιοχές</string>
-    <string name="maps_up">Επάνω</string>
+    <string name="maps_filter">Αναζήτηση περιοχής</string>
+    <string name="maps_no_match">Καμία περιοχή εδώ δεν έχει αυτό το όνομα.</string>
+    <string name="maps_delete_title">Διαγραφή περιοχής: %1$s;</string>
+    <string name="maps_delete_body">Διαγράφονται όσα κατέβασε το OpenBridge. Όσα έχει ήδη το OpenVitals παραμένουν εκεί.</string>
     <string name="maps_in_openvitals">Στο OpenVitals</string>
     <string name="maps_attribution">Χάρτες: Mapsforge, από τον διακομιστή του Hochschule Esslingen. Δεδομένα χαρτών © συνεισφέροντες του OpenStreetMap (ODbL). Πλακίδια υψομέτρου: viewfinderpanoramas.org, κυρίως από το SRTM. Ο διακομιστής βλέπει ποια αρχεία κατεβάζει αυτό το τηλέφωνο.</string>
     <string name="maps_channel">Λήψεις χαρτών</string>

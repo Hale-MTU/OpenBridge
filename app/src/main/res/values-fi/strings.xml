@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Takaisin</string>
     <string name="action_cancel">Peruuta</string>
-    <string name="action_close">Sulje</string>
+    <string name="action_clear">Tyhjennä</string>
     <string name="action_delete">Poista</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Yritä uudelleen</string>
@@ -99,15 +99,13 @@
     <string name="predicted_check">OpenBridge muuntaa Huawein tiedoston samalla tavalla kuin Huawei Health ja vertaa jokaista satelliittia siihen, missä se on nyt. Väärässä paikassa olevat satelliitit jätetään pois. Jos niitä on yli kaksi, koko sarja hylätään.</string>
     <string name="predicted_version">Huawein tiedosto: %1$s</string>
 
-    <string name="maps_title">Kartat OpenVitalsille</string>
-    <string name="maps_intro">Lataa alueen kartta ja sen kattamat korkeusruudut ja anna ne OpenVitalsille. OpenVitalsilla ei ole internetyhteyttä, joten se ei voi ladata niitä itse.</string>
+    <string name="maps_intro">Valitse alue. OpenBridge lataa sen kartan ja korkeustiedot ja antaa ne OpenVitalsille, jolla ei ole internetyhteyttä.</string>
     <string name="maps_no_target">Mikään tämän puhelimen OpenVitals ei vielä ota vastaan karttoja. Voit silti ladata niitä; asenna tai päivitä OpenVitals, jotta voit antaa ne sille.</string>
     <string name="maps_no_target_to_send">Mikään tämän puhelimen OpenVitals ei vielä ota vastaan karttoja. Asenna tai päivitä OpenVitals.</string>
     <string name="maps_target_too_old">Tämä OpenVitals ei vielä ota vastaan karttoja. Päivitä OpenVitals.</string>
     <string name="maps_downloading">Ladataan: %1$s</string>
     <string name="maps_download_goes_on">Lataus jatkuu, vaikka poistut OpenBridgestä.</string>
     <string name="maps_not_downloaded">Lataus epäonnistui: %1$s</string>
-    <string name="maps_downloaded">Ladattu: %1$s</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d kartan ruuduista on avomerta, jolle ei ole korkeusruutua.</item>
         <item quantity="other">%1$d kartan ruuduista on avomerta, jolle ei ole korkeusruutua.</item>
@@ -150,7 +148,10 @@
     <string name="maps_tiles_choice">%1$d, noin %2$s. OpenVitals korjaa niillä tallennettujen reittien korkeuden.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, noin %2$s. OpenVitalsilla on jo ennestään %3$d. OpenVitals korjaa niillä tallennettujen reittien korkeuden.</string>
     <string name="maps_regions">Alueet</string>
-    <string name="maps_up">Ylös</string>
+    <string name="maps_filter">Etsi alue</string>
+    <string name="maps_no_match">Täällä ei ole sen nimistä aluetta.</string>
+    <string name="maps_delete_title">Poistetaanko alue %1$s?</string>
+    <string name="maps_delete_body">Tämä poistaa sen, minkä OpenBridge latasi. Se, mikä OpenVitalsilla jo on, säilyy siellä.</string>
     <string name="maps_in_openvitals">OpenVitalsissa</string>
     <string name="maps_attribution">Kartat: Mapsforge, Hochschule Esslingenin palvelimelta. Karttatiedot © OpenStreetMapin tekijät (ODbL). Korkeusruudut: viewfinderpanoramas.org, enimmäkseen SRTM-aineistosta. Palvelin näkee, mitä tiedostoja tämä puhelin lataa.</string>
     <string name="maps_channel">Karttojen lataukset</string>

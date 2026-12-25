@@ -2,7 +2,7 @@
 <resources>
     <string name="action_back">Zpět</string>
     <string name="action_cancel">Zrušit</string>
-    <string name="action_close">Zavřít</string>
+    <string name="action_clear">Vymazat</string>
     <string name="action_delete">Smazat</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Zkusit znovu</string>
@@ -105,15 +105,13 @@
     <string name="predicted_check">OpenBridge převádí soubor od Huawei stejně jako Huawei Health a každou družici porovnává s tím, kde je teď. Družice, které nejsou na svém místě, se vynechají. Pokud jich je víc než dvě, odmítne se celá sada.</string>
     <string name="predicted_version">Soubor od Huawei: %1$s</string>
 
-    <string name="maps_title">Mapy pro OpenVitals</string>
-    <string name="maps_intro">Stáhněte mapu oblasti s výškovými dlaždicemi, které pokrývá, a předejte ji do OpenVitals. OpenVitals nemá přístup k internetu, takže je nemůže stáhnout sám.</string>
+    <string name="maps_intro">Vyberte oblast. OpenBridge stáhne její mapu a výšková data a předá je do OpenVitals, který nemá přístup k internetu.</string>
     <string name="maps_no_target">Žádný OpenVitals v tomto telefonu zatím mapy nepřijímá. Stahovat můžete i tak; nainstalujte nebo aktualizujte OpenVitals, abyste mu je mohli předat.</string>
     <string name="maps_no_target_to_send">Žádný OpenVitals v tomto telefonu zatím mapy nepřijímá. Nainstalujte nebo aktualizujte OpenVitals.</string>
     <string name="maps_target_too_old">Tento OpenVitals zatím mapy nepřijímá. Aktualizujte OpenVitals.</string>
     <string name="maps_downloading">Stahuje se %1$s</string>
     <string name="maps_download_goes_on">Stahování pokračuje, i když OpenBridge opustíte.</string>
     <string name="maps_not_downloaded">%1$s: stažení se nezdařilo</string>
-    <string name="maps_downloaded">%1$s: staženo</string>
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d její buňka je otevřené moře, pro které neexistuje výšková dlaždice.</item>
         <item quantity="few">%1$d její buňky jsou otevřené moře, pro které neexistuje výšková dlaždice.</item>
@@ -166,7 +164,10 @@
     <string name="maps_tiles_choice">%1$d, asi %2$s. OpenVitals podle nich opravuje nadmořskou výšku zaznamenaných tras.</string>
     <string name="maps_tiles_choice_some_taken">%1$d, asi %2$s. OpenVitals jich už má dalších %3$d. OpenVitals podle nich opravuje nadmořskou výšku zaznamenaných tras.</string>
     <string name="maps_regions">Oblasti</string>
-    <string name="maps_up">Nahoru</string>
+    <string name="maps_filter">Najít oblast</string>
+    <string name="maps_no_match">Žádná oblast tu nemá takový název.</string>
+    <string name="maps_delete_title">Smazat %1$s?</string>
+    <string name="maps_delete_body">Smaže se to, co stáhl OpenBridge. Co už má OpenVitals, tam zůstane.</string>
     <string name="maps_in_openvitals">V OpenVitals</string>
     <string name="maps_attribution">Mapy: Mapsforge, ze serveru Hochschule Esslingen. Mapová data © přispěvatelé OpenStreetMap (ODbL). Výškové dlaždice: viewfinderpanoramas.org, převážně ze SRTM. Server vidí, které soubory tento telefon stahuje.</string>
     <string name="maps_channel">Stahování map</string>

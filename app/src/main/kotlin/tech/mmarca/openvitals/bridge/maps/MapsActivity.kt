@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -48,12 +49,17 @@ class MapsActivity : ComponentActivity() {
                 }
                 LaunchedEffect(caller) { viewModel.setCaller(caller) }
                 LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
-                BridgeScaffold(title = stringResource(R.string.maps_title), onBack = ::finish) {
+                // Back is a folder up, and leaves only from the first one.
+                val inFolder = state.folder.isNotEmpty()
+                BackHandler(enabled = inFolder, onBack = viewModel::up)
+                BridgeScaffold(
+                    title = if (inFolder) MapsforgeMirror.displayName(state.folder) else stringResource(R.string.home_maps),
+                    onBack = { if (inFolder) viewModel.up() else finish() },
+                ) {
                     MapsScreen(
                         state = state,
                         actions = MapsActions(
                             onOpen = viewModel::open,
-                            onUp = viewModel::up,
                             onSelect = viewModel::select,
                             onCloseSelected = viewModel::closeSelected,
                             onWithElevation = viewModel::setWithElevation,

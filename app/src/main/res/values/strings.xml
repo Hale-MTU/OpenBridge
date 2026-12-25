@@ -5,7 +5,7 @@
     <!-- Buttons used on more than one screen -->
     <string name="action_back">Back</string>
     <string name="action_cancel">Cancel</string>
-    <string name="action_close">Close</string>
+    <string name="action_clear">Clear</string>
     <string name="action_delete">Delete</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Try again</string>
@@ -129,16 +129,14 @@
     <string name="predicted_version">Huawei\'s file: %1$s</string>
 
     <!-- Maps for OpenVitals -->
-    <string name="maps_title">Maps for OpenVitals</string>
-    <string name="maps_intro">Download the map of a region, with the elevation tiles it covers, and hand it to OpenVitals. OpenVitals has no internet access, so it cannot download them itself.</string>
+    <string name="maps_intro">Pick a region. OpenBridge downloads its map and elevation, and hands them to OpenVitals, which has no internet access.</string>
     <string name="maps_no_target">No OpenVitals on this phone takes maps yet. You can still download; install or update OpenVitals to hand them over.</string>
     <string name="maps_no_target_to_send">No OpenVitals on this phone takes maps yet. Install or update OpenVitals.</string>
     <string name="maps_target_too_old">This OpenVitals cannot take maps yet. Update OpenVitals.</string>
-    <!-- %1$s: a region's name, such as Spain -->
+    <!-- %1$s: a region's name, such as Spain. On the first screen and in the notification -->
     <string name="maps_downloading">Downloading %1$s</string>
     <string name="maps_download_goes_on">It goes on if you leave OpenBridge.</string>
     <string name="maps_not_downloaded">%1$s did not download</string>
-    <string name="maps_downloaded">%1$s is downloaded</string>
     <!-- The map's one-degree cells without an elevation tile -->
     <plurals name="maps_sea_cells">
         <item quantity="one">%1$d of its cells is open sea, which has no elevation tile.</item>
@@ -191,8 +189,12 @@
     <!-- The same, with %3$d tiles OpenVitals already has -->
     <string name="maps_tiles_choice_some_taken">%1$d, about %2$s. OpenVitals already has another %3$d. OpenVitals corrects a recorded route\'s altitude with them.</string>
     <string name="maps_regions">Regions</string>
-    <!-- To the folder above -->
-    <string name="maps_up">Up</string>
+    <!-- The field above a long list of regions, and what stands there when nothing matches it -->
+    <string name="maps_filter">Find a region</string>
+    <string name="maps_no_match">No region here has that name.</string>
+    <!-- %1$s: a region's name -->
+    <string name="maps_delete_title">Delete %1$s?</string>
+    <string name="maps_delete_body">This deletes what OpenBridge downloaded. What OpenVitals already has stays there.</string>
     <!-- Beside a map OpenVitals has -->
     <string name="maps_in_openvitals">In OpenVitals</string>
     <string name="maps_attribution">Maps: Mapsforge, from the mirror of Hochschule Esslingen. Map data © OpenStreetMap contributors (ODbL). Elevation tiles: viewfinderpanoramas.org, mostly from SRTM. The mirror sees which files this phone downloads.</string>
