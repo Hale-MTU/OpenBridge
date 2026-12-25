@@ -23,7 +23,9 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **Four more languages:** Arabic, Brazilian Portuguese, Hebrew and Korean, so OpenBridge has every
   language OpenVitals has.
 - **Fixes:** on a phone in Arabic, OpenBridge could not find BKG's daily file, which it uses when the
-  latest satellite data cannot be downloaded: it wrote the day in Arabic digits.
+  latest satellite data cannot be downloaded: it wrote the day in Arabic digits. The APK and the
+  bundle no longer carry the list of dependencies that the Android build tools encrypt for Google,
+  which F-Droid refuses.
 
 ## 0.3.0 - 2026-12-25
 

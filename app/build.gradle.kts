@@ -134,6 +134,13 @@ android {
         compose = true
     }
 
+    // AGP adds a list of the dependencies, encrypted for Google, to the signature of the APK and
+    // the bundle. Nobody else can read it, and F-Droid refuses an APK that has it.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     // Lists the languages of res/values-* to Android, whose settings then let the user pick
     // OpenBridge's own (Android 13 and later). res/resources.properties says values/ is English.
     androidResources {
