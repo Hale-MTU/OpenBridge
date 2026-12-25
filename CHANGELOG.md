@@ -17,6 +17,9 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **Maps:** a region opens in a sheet over the list, and has one card from its download until
   OpenVitals has it. Back goes up a folder instead of leaving the maps, a long list can be searched,
   and Delete asks first.
+- **VertMatch**, still off until VertMatch approves OpenBridge: the connection comes first, then the
+  training summary, then the workouts in short rows with one button each. What is sent can be read
+  before connecting, and how a send ended is said at the bottom of the screen.
 
 ## 0.3.0 - 2026-12-25
 

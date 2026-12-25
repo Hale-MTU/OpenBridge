@@ -14,9 +14,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -26,9 +29,15 @@ import tech.mmarca.openvitals.bridge.R
 /** A screen: its title in a top bar, with a back arrow unless it is the first one. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun BridgeScaffold(title: String, onBack: (() -> Unit)?, content: @Composable () -> Unit) {
+fun BridgeScaffold(
+    title: String,
+    onBack: (() -> Unit)?,
+    messages: SnackbarHostState = remember { SnackbarHostState() },
+    content: @Composable () -> Unit,
+) {
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
+        snackbarHost = { SnackbarHost(messages) },
         topBar = {
             TopAppBar(
                 title = { Text(title) },

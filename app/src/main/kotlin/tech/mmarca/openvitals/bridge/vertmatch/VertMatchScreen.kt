@@ -1,34 +1,51 @@
 package tech.mmarca.openvitals.bridge.vertmatch
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import java.time.Duration
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
 import tech.mmarca.openvitals.bridge.R
 import tech.mmarca.openvitals.bridge.openvitals.OpenVitalsBuild
+import tech.mmarca.openvitals.bridge.shared.GroupPreview
 import tech.mmarca.openvitals.bridge.ui.BridgeCard
+import tech.mmarca.openvitals.bridge.ui.DetailText
+import tech.mmarca.openvitals.bridge.ui.Details
+import tech.mmarca.openvitals.bridge.ui.SectionHeader
+import tech.mmarca.openvitals.bridge.ui.screenContent
+import tech.mmarca.openvitals.bridge.ui.shortMoment
+import tech.mmarca.openvitals.bridge.ui.theme.Spacing
 import tech.mmarca.openvitals.bridge.vertmatch.api.VertMatchSummary
 
 /** What the screen can ask its host to do. Workouts are named by their session id. */
@@ -45,6 +62,7 @@ internal class VertMatchActions(
     val onRemove: (String) -> Unit,
 )
 
+/** The connection first, then the training summary, then the workouts, each with the one thing to do with it. */
 @Composable
 internal fun VertMatchScreen(
     connection: VertMatchUiState,
@@ -54,98 +72,121 @@ internal fun VertMatchScreen(
 ) {
     val connected = connection.status == VertMatchStatus.Connected
     LazyColumn(
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(Spacing.sm),
+        modifier = Modifier.screenContent(),
     ) {
         if (connection.busy || workouts.loading) {
             item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
         }
-        item { AboutCard() }
         item { ConnectionCard(connection, actions) }
         if (connected && canReadSummary) {
             item { SummaryCard(connection.summary, connection.busy, actions.onReloadSummary) }
         }
         if (connection.status != VertMatchStatus.NotConfigured) {
-            item { WorkoutsHeader(workouts, actions) }
+            item { SectionHeader(stringResource(R.string.group_workouts)) }
+            item { WorkoutsStatus(workouts, connected, actions) }
             items(workouts.workouts, key = { it.sessionId }) { workout ->
-                WorkoutCard(workout, connection, workouts.confirmNoDistance == workout.sessionId, actions)
+                WorkoutCard(workout, WorkoutState.of(workout.sessionId, connection), busy = connection.busy, actions = actions)
+            }
+        }
+    }
+    workouts.confirmNoDistance?.let { sessionId ->
+        AlertDialog(
+            onDismissRequest = actions.onCancelSend,
+            title = { Text(stringResource(R.string.vertmatch_no_distance_title)) },
+            text = { Text(stringResource(R.string.vertmatch_no_distance)) },
+            confirmButton = {
+                TextButton(onClick = { actions.onSendAnyway(sessionId) }) { Text(stringResource(R.string.vertmatch_send_anyway)) }
+            },
+            dismissButton = { TextButton(onClick = actions.onCancelSend) { Text(stringResource(R.string.action_cancel)) } },
+        )
+    }
+}
+
+/** Before connecting, what is sent and received stands open to be read; once connected, a tap away. */
+@Composable
+private fun ConnectionCard(state: VertMatchUiState, actions: VertMatchActions) {
+    BridgeCard {
+        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text(stringResource(statusText(state.status)), style = MaterialTheme.typography.titleMedium)
+            when (state.status) {
+                VertMatchStatus.Connected -> {
+                    Muted(stringResource(R.string.vertmatch_connected_body))
+                    OutlinedButton(onClick = actions.onDisconnect, enabled = !state.busy) {
+                        Text(stringResource(R.string.vertmatch_disconnect))
+                    }
+                    Details(stringResource(R.string.vertmatch_what_is_sent)) {
+                        DetailText(stringResource(R.string.vertmatch_about_privacy))
+                        DetailText(stringResource(R.string.vertmatch_about_deleting))
+                    }
+                }
+                VertMatchStatus.Disconnected, VertMatchStatus.AppStopped -> {
+                    Muted(stringResource(R.string.vertmatch_about_body))
+                    Muted(stringResource(R.string.vertmatch_about_privacy))
+                    Muted(stringResource(R.string.vertmatch_about_deleting))
+                    Button(onClick = actions.onConnect, enabled = !state.busy) {
+                        Text(stringResource(R.string.vertmatch_connect))
+                    }
+                }
+                VertMatchStatus.NotConfigured -> Unit
             }
         }
     }
 }
 
 @Composable
-private fun AboutCard() {
-    Section(R.string.vertmatch_about) {
-        Text(stringResource(R.string.vertmatch_about_body))
-        Text(
-            stringResource(R.string.vertmatch_about_privacy),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun ConnectionCard(state: VertMatchUiState, actions: VertMatchActions) {
-    Section(R.string.vertmatch_connection) {
-        Text(stringResource(statusText(state.status)))
-        state.message?.let { Text(stringResource(it)) }
-        when (state.status) {
-            VertMatchStatus.Connected ->
-                OutlinedButton(onClick = actions.onDisconnect, enabled = !state.busy) {
-                    Text(stringResource(R.string.vertmatch_disconnect))
-                }
-            VertMatchStatus.Disconnected, VertMatchStatus.AppStopped ->
-                Button(onClick = actions.onConnect, enabled = !state.busy) {
-                    Text(stringResource(R.string.vertmatch_connect))
-                }
-            VertMatchStatus.NotConfigured -> Unit
-        }
-    }
-}
-
-@Composable
 private fun SummaryCard(summary: VertMatchSummary?, busy: Boolean, onReload: () -> Unit) {
-    Section(R.string.vertmatch_summary) {
-        if (summary == null) {
-            Text(stringResource(R.string.vertmatch_summary_none))
-        } else {
-            val race = summary.targetRace
-            Text(
-                if (race?.name != null) {
-                    stringResource(R.string.vertmatch_goal_race, race.name.orEmpty(), race.date.orEmpty())
-                } else {
-                    stringResource(R.string.vertmatch_no_goal_race)
-                },
-            )
-            val week = summary.week
-            Text(
+    BridgeCard {
+        Column(modifier = Modifier.padding(Spacing.lg), verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+            Text(stringResource(R.string.vertmatch_summary), style = MaterialTheme.typography.titleMedium)
+            if (summary == null) {
+                Muted(stringResource(R.string.vertmatch_summary_none))
+            } else {
+                val race = summary.targetRace
+                Muted(
+                    if (race?.name != null) {
+                        stringResource(R.string.vertmatch_goal_race, race.name.orEmpty(), race.date.orEmpty())
+                    } else {
+                        stringResource(R.string.vertmatch_no_goal_race)
+                    },
+                )
+                val week = summary.week
                 if (week == null) {
-                    stringResource(R.string.vertmatch_load_premium)
+                    Muted(stringResource(R.string.vertmatch_load_premium))
                 } else {
-                    stringResource(
-                        R.string.vertmatch_load,
-                        week.load.formatted(0),
-                        week.ctl.formatted(1),
-                        week.atl.formatted(1),
-                    )
-                },
-            )
+                    Text(stringResource(R.string.vertmatch_week), style = MaterialTheme.typography.titleSmall)
+                    Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                        Figure(stringResource(R.string.vertmatch_load), week.load.formatted(0), Modifier.weight(1f))
+                        Figure(stringResource(R.string.vertmatch_fitness), week.ctl.formatted(1), Modifier.weight(1f))
+                        Figure(stringResource(R.string.vertmatch_fatigue), week.atl.formatted(1), Modifier.weight(1f))
+                    }
+                }
+            }
+            OutlinedButton(onClick = onReload, enabled = !busy) { Text(stringResource(R.string.vertmatch_summary_reload)) }
         }
-        OutlinedButton(onClick = onReload, enabled = !busy) { Text(stringResource(R.string.vertmatch_summary_reload)) }
     }
 }
 
 @Composable
-private fun WorkoutsHeader(state: VertMatchWorkoutsState, actions: VertMatchActions) {
-    Section(R.string.group_workouts) {
+private fun Figure(name: String, value: String, modifier: Modifier) {
+    // One stop for TalkBack: a number without its name says nothing.
+    Column(modifier = modifier.semantics(mergeDescendants = true) {}) {
+        Text(value, style = MaterialTheme.typography.titleLarge)
+        Muted(name)
+    }
+}
+
+/** Why the list may be short or empty, and the one thing to do about it. */
+@Composable
+private fun WorkoutsStatus(state: VertMatchWorkoutsState, connected: Boolean, actions: VertMatchActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
         if (state.build == null) {
             Text(stringResource(R.string.vertmatch_no_openvitals))
-            return@Section
+            return@Column
         }
         if (state.builds.size > 1) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                 state.builds.forEach { build ->
                     FilterChip(
                         selected = build == state.build,
@@ -158,63 +199,72 @@ private fun WorkoutsHeader(state: VertMatchWorkoutsState, actions: VertMatchActi
         if (!state.workoutsGranted) {
             Text(stringResource(R.string.vertmatch_workouts_not_allowed))
             Button(onClick = actions.onAskWorkouts) { Text(stringResource(R.string.vertmatch_allow_workouts)) }
-            return@Section
+            return@Column
         }
+        if (!connected) Muted(stringResource(R.string.vertmatch_connect_first))
         if (!state.routesGranted) {
-            Text(stringResource(R.string.vertmatch_routes_not_allowed))
+            Muted(stringResource(R.string.vertmatch_routes_not_allowed))
             OutlinedButton(onClick = actions.onAskRoutes) { Text(stringResource(R.string.vertmatch_allow_routes)) }
         }
-        problemText(state.problem)?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+        problemText(state.problem)?.let {
+            Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+        }
         if (state.workouts.isEmpty() && !state.loading && state.problem == null) {
-            Text(stringResource(R.string.vertmatch_no_workouts))
+            Muted(stringResource(R.string.vertmatch_no_workouts))
         }
     }
 }
 
+/** A workout in one row. One already on VertMatch opens to send it again or to remove it. */
 @Composable
-private fun WorkoutCard(workout: WorkoutRow, state: VertMatchUiState, confirmNoDistance: Boolean, actions: VertMatchActions) {
-    val externalId = VertMatchConnection.externalIdFor(workout.sessionId)
-    val connected = state.status == VertMatchStatus.Connected
-    val sent = externalId != null && externalId in state.sent
-    val deletedThere = externalId != null && externalId in state.known
-    val formatter = remember { DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT) }
+private fun WorkoutCard(workout: WorkoutRow, state: WorkoutState, busy: Boolean, actions: VertMatchActions) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    val sent = state == WorkoutState.Sent
     BridgeCard {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(workout.title ?: workout.type.replace('_', ' '), style = MaterialTheme.typography.titleMedium)
-            Text(
-                stringResource(
-                    R.string.vertmatch_workout_time,
-                    formatter.format(workout.start.atZone(ZoneId.systemDefault())),
-                    Duration.between(workout.start, workout.end).toMinutes(),
-                ),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            when {
-                externalId == null -> Text(stringResource(R.string.vertmatch_cannot_send))
-                deletedThere -> Text(stringResource(R.string.vertmatch_known))
-                !connected -> Text(stringResource(R.string.vertmatch_connect_first))
-                confirmNoDistance -> {
-                    Text(stringResource(R.string.vertmatch_no_distance))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { actions.onSendAnyway(workout.sessionId) }, enabled = !state.busy) {
-                            Text(stringResource(R.string.vertmatch_send_anyway))
-                        }
-                        TextButton(onClick = actions.onCancelSend) { Text(stringResource(R.string.action_cancel)) }
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (sent) Modifier.clickable(role = Role.Button) { open = !open } else Modifier)
+                .heightIn(min = 56.dp)
+                .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(workout.title ?: GroupPreview.readable(workout.type), style = MaterialTheme.typography.titleSmall)
+                Muted(
+                    stringResource(
+                        R.string.vertmatch_workout_time,
+                        shortMoment(LocalContext.current, workout.start),
+                        Duration.between(workout.start, workout.end).toMinutes(),
+                    ),
+                )
+                if (state == WorkoutState.DeletedThere) Muted(stringResource(R.string.vertmatch_known))
+                if (state == WorkoutState.CannotSend) Muted(stringResource(R.string.vertmatch_cannot_send))
+            }
+            if (state == WorkoutState.CanSend) {
+                Button(onClick = { actions.onSend(workout.sessionId) }, enabled = !busy) { Text(stringResource(R.string.vertmatch_send)) }
+            }
+            if (sent) {
+                Muted(stringResource(R.string.vertmatch_on_vertmatch))
+                Icon(
+                    painterResource(R.drawable.ic_expand_more),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.rotate(if (open) 180f else 0f),
+                )
+            }
+        }
+        if (sent && open) {
+            Column(modifier = Modifier.padding(start = Spacing.lg, end = Spacing.lg, bottom = Spacing.sm)) {
+                Muted(stringResource(R.string.vertmatch_workout_sent))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+                    OutlinedButton(onClick = { actions.onSend(workout.sessionId) }, enabled = !busy) {
+                        Text(stringResource(R.string.vertmatch_send_again))
                     }
-                }
-                sent -> {
-                    Text(stringResource(R.string.vertmatch_workout_sent))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { actions.onSend(workout.sessionId) }, enabled = !state.busy) {
-                            Text(stringResource(R.string.vertmatch_send_again))
-                        }
-                        TextButton(onClick = { actions.onRemove(workout.sessionId) }, enabled = !state.busy) {
-                            Text(stringResource(R.string.vertmatch_remove))
-                        }
+                    TextButton(onClick = { actions.onRemove(workout.sessionId) }, enabled = !busy) {
+                        Text(stringResource(R.string.vertmatch_remove))
                     }
-                }
-                else -> Button(onClick = { actions.onSend(workout.sessionId) }, enabled = !state.busy) {
-                    Text(stringResource(R.string.vertmatch_send))
                 }
             }
         }
@@ -222,13 +272,8 @@ private fun WorkoutCard(workout: WorkoutRow, state: VertMatchUiState, confirmNoD
 }
 
 @Composable
-private fun Section(@StringRes title: Int, content: @Composable () -> Unit) {
-    BridgeCard {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-            content()
-        }
-    }
+private fun Muted(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 @StringRes

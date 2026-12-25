@@ -72,7 +72,7 @@ VertMatch is off in every build until VertMatch issues OpenBridge a client id ([
 
 1. On the bridge's first screen, tap **VertMatch**, then **Connect VertMatch**. Sign-in happens in your browser, at `auth.vertmatch.run`.
 2. Allow **workouts**. Allow **workout routes** too if a workout should go with its GPS track.
-3. Tap **Send to VertMatch** on a workout of the last 30 days.
+3. Tap **Send** on a workout of the last 30 days. One that is on VertMatch says **Sent**: tap it to send it again or remove it.
 
 How it behaves:
 

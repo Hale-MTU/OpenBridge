@@ -218,15 +218,16 @@
 
     <!-- VertMatch, a training service for runners. Off until VertMatch approves the app. -->
     <string name="vertmatch_name" translatable="false">VertMatch</string>
-    <string name="vertmatch_about">What this does</string>
-    <string name="vertmatch_about_body">Send a workout from OpenVitals to your VertMatch training, and see your VertMatch training summary here. Deleting a sent workout in OpenVitals deletes it on VertMatch too, the next time you open this screen.</string>
-    <string name="vertmatch_about_privacy">Sent to VertMatch: the workout you choose, as a FIT file with its time, heart rate, speed, cadence and, if you allow workout routes, its route. Received from VertMatch: your goal race and your training load for the last seven days. Nothing else is sent, and nothing is sent until you tap Send. Disconnecting deletes the sign-in from this phone.</string>
-    <string name="vertmatch_connection">Connection</string>
+    <string name="vertmatch_what_is_sent">What is sent</string>
+    <string name="vertmatch_about_body">Send a workout from OpenVitals to your VertMatch training, and see your VertMatch training summary here.</string>
+    <string name="vertmatch_about_privacy">Sent to VertMatch, only when you tap Send: the workout you choose, with its time, heart rate, speed, cadence and, if you allow workout routes, its route. Received: your goal race and your training load for the last seven days. Disconnecting deletes the sign-in from this phone.</string>
+    <string name="vertmatch_about_deleting">Deleting a sent workout in OpenVitals deletes it on VertMatch too, the next time you open this screen.</string>
     <string name="vertmatch_connect">Connect VertMatch</string>
     <string name="vertmatch_disconnect">Disconnect VertMatch</string>
     <string name="vertmatch_status_not_configured">This build of OpenBridge is not set up for VertMatch.</string>
-    <string name="vertmatch_status_disconnected">Not connected.</string>
-    <string name="vertmatch_status_connected">Connected. Workouts are only sent when you tap Send on one.</string>
+    <string name="vertmatch_status_disconnected">Not connected</string>
+    <string name="vertmatch_status_connected">Connected</string>
+    <string name="vertmatch_connected_body">Workouts are only sent when you tap Send on one.</string>
     <string name="vertmatch_status_stopped">VertMatch has switched off access for OpenBridge. Nothing is sent until it is switched on again.</string>
     <string name="vertmatch_summary">Training summary</string>
     <string name="vertmatch_summary_none">No summary loaded yet.</string>
@@ -234,8 +235,11 @@
     <!-- %1$s: the race's name. %2$s: its date -->
     <string name="vertmatch_goal_race">Goal race: %1$s, %2$s</string>
     <string name="vertmatch_no_goal_race">No goal race set on VertMatch.</string>
-    <!-- Three numbers, or a dash for one VertMatch does not have -->
-    <string name="vertmatch_load">Last 7 days: load %1$s, fitness %2$s, fatigue %3$s</string>
+    <!-- Three figures side by side under "Last 7 days", in VertMatch's own words -->
+    <string name="vertmatch_week">Last 7 days</string>
+    <string name="vertmatch_load">Load</string>
+    <string name="vertmatch_fitness">Fitness</string>
+    <string name="vertmatch_fatigue">Fatigue</string>
     <string name="vertmatch_load_premium">Training load is part of VertMatch Premium.</string>
     <string name="vertmatch_no_openvitals">No OpenVitals that shares data is installed.</string>
     <string name="vertmatch_workouts_not_allowed">OpenBridge may not read your workouts from OpenVitals yet.</string>
@@ -245,9 +249,12 @@
     <string name="vertmatch_no_workouts">No workouts in the last 30 days.</string>
     <!-- %1$s: date and time. %2$d: minutes, shortened -->
     <string name="vertmatch_workout_time">%1$s · %2$d min</string>
-    <string name="vertmatch_connect_first">Connect VertMatch to send this workout.</string>
-    <string name="vertmatch_no_distance">This workout has no distance, so VertMatch cannot match it with a copy it may already have from Health Connect. If the VertMatch app also reads Health Connect, the workout can show up there twice.</string>
-    <string name="vertmatch_send">Send to VertMatch</string>
+    <string name="vertmatch_connect_first">Connect VertMatch to send a workout.</string>
+    <string name="vertmatch_no_distance_title">This workout has no distance</string>
+    <string name="vertmatch_no_distance">VertMatch cannot match it with a copy it may already have from Health Connect. If the VertMatch app also reads Health Connect, the workout can show up there twice.</string>
+    <!-- On a workout that is not on VertMatch yet, and beside one that is -->
+    <string name="vertmatch_send">Send</string>
+    <string name="vertmatch_on_vertmatch">Sent</string>
     <string name="vertmatch_send_anyway">Send anyway</string>
     <string name="vertmatch_send_again">Send again</string>
     <string name="vertmatch_remove">Remove from VertMatch</string>

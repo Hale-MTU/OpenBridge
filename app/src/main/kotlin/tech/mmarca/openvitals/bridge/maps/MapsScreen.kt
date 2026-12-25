@@ -255,7 +255,10 @@ private fun Ready(card: RegionCard.Ready, canSend: Boolean, actions: MapsActions
         Text(stringResource(R.string.maps_sent), style = MaterialTheme.typography.bodyMedium)
         return
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+    ) {
         Button(onClick = { actions.onSend(set) }, enabled = canSend) { Text(stringResource(R.string.maps_send)) }
         OutlinedButton(onClick = { onDelete(set.stem) }) { Text(stringResource(R.string.action_delete)) }
     }

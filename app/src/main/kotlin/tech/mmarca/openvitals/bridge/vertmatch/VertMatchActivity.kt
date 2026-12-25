@@ -8,8 +8,11 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -48,7 +51,15 @@ class VertMatchActivity : ComponentActivity() {
                 LaunchedEffect(connectionState.status) {
                     if (connectionState.status == VertMatchStatus.Connected) connection.loadSummary()
                 }
-                BridgeScaffold(title = stringResource(R.string.vertmatch_name), onBack = ::finish) {
+                // How the last action went, over the list: the workout it was for may be far from the top.
+                val messages = remember { SnackbarHostState() }
+                val message = connectionState.message
+                LaunchedEffect(message) {
+                    if (message == null) return@LaunchedEffect
+                    messages.showSnackbar(getString(message), duration = SnackbarDuration.Long)
+                    connection.clearMessage()
+                }
+                BridgeScaffold(title = stringResource(R.string.vertmatch_name), onBack = ::finish, messages = messages) {
                     VertMatchScreen(
                         connection = connectionState,
                         workouts = workouts,
