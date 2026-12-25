@@ -3,6 +3,7 @@ package tech.mmarca.openvitals.bridge.satellites
 import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import java.time.Instant
+import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -26,6 +27,18 @@ class SatelliteDataTest {
             lines[at] = lines[at].take(61) + " 1.234567890120e+00"
         }
         return lines.joinToString("\n")
+    }
+
+    @Test
+    fun `BKG's daily file is found on a phone in any language`() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.forLanguageTag("ar-EG"))
+            assertThat(SatelliteData.sources(Instant.parse("2026-02-03T10:00:00Z")).last())
+                .isEqualTo("https://igs.bkg.bund.de/root_ftp/IGS/BRDC/2026/034/BRDC00WRD_S_20260340000_01D_MN.rnx.gz")
+        } finally {
+            Locale.setDefault(before)
+        }
     }
 
     @Test

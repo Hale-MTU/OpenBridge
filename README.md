@@ -129,7 +129,7 @@ export JAVA_HOME=/opt/android-studio/jbr ANDROID_HOME=$HOME/Android/Sdk LC_ALL=e
 
 ## Languages
 
-The app's texts are in `app/src/main/res/values/strings.xml`, in English, with a `values-<language>/strings.xml` for each of the 16 languages OpenVitals also offers. A new text goes in all of them in the same commit: lint, part of `verifyCi`, fails on a text a language lacks, on a missing plural form and on a placeholder that does not match. Use OpenVitals' words for what the two apps share, such as the data groups and the offline maps. Android lists the languages in the app's settings from Android 13 on (`generateLocaleConfig` in `app/build.gradle.kts`).
+The app's texts are in `app/src/main/res/values/strings.xml`, in English, with a `values-<language>/strings.xml` for each of the 20 languages OpenVitals also offers. A new text goes in all of them in the same commit: lint, part of `verifyCi`, fails on a text a language lacks, on a missing plural form and on a placeholder that does not match. Arabic and Hebrew (`values-iw`) are written from right to left, so an icon that points somewhere needs `autoMirrored`. Use OpenVitals' words for what the two apps share, such as the data groups and the offline maps. Android lists the languages in the app's settings from Android 13 on (`generateLocaleConfig` in `app/build.gradle.kts`).
 
 These stay in English in every language: the satellite checks' notes and refusals, which are measurements for a bug report, and the reasons that come from a server, from Android or from OpenVitals, such as `sharing_off`.
 

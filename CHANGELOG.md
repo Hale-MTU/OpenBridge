@@ -20,6 +20,10 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **VertMatch**, still off until VertMatch approves OpenBridge: the connection comes first, then the
   training summary, then the workouts in short rows with one button each. What is sent can be read
   before connecting, and how a send ended is said at the bottom of the screen.
+- **Four more languages:** Arabic, Brazilian Portuguese, Hebrew and Korean, so OpenBridge has every
+  language OpenVitals has.
+- **Fixes:** on a phone in Arabic, OpenBridge could not find BKG's daily file, which it uses when the
+  latest satellite data cannot be downloaded: it wrote the day in Arabic digits.
 
 ## 0.3.0 - 2026-12-25
 

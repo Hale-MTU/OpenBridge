@@ -10,6 +10,7 @@ import java.net.URL
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset
+import java.util.Locale
 import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -165,7 +166,8 @@ class SatelliteData internal constructor(
         fun sources(at: Instant): List<String> {
             val day = at.atZone(ZoneOffset.UTC)
             val year = day.year
-            val doy = "%03d".format(day.dayOfYear)
+            // Not in the phone's language: Arabic would write the day in its own digits.
+            val doy = "%03d".format(Locale.ROOT, day.dayOfYear)
             return listOf(
                 "https://igs.bkg.bund.de/root_ftp/NTRIP/BRDC/brdc_last.rnx.Z",
                 "https://igs.bkg.bund.de/root_ftp/IGS/BRDC/$year/$doy/BRDC00WRD_S_$year${doy}0000_01D_MN.rnx.gz",
