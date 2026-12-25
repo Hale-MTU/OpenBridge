@@ -93,9 +93,11 @@
         <!-- The screens behind the first one's cards. -->
         <activity
             android:name=".shared.SharedDataActivity"
+            android:label="@string/shared_title"
             android:exported="false" />
         <activity
             android:name=".satellites.SatellitesActivity"
+            android:label="@string/satellites_screen"
             android:exported="false" />
 
         <!--
@@ -106,6 +108,7 @@
         -->
         <activity
             android:name=".vertmatch.VertMatchActivity"
+            android:label="@string/vertmatch_name"
             android:enabled="${vertMatchEnabled}"
             android:exported="true"
             android:launchMode="singleTask">
@@ -128,6 +131,7 @@
         -->
         <activity
             android:name=".maps.MapsActivity"
+            android:label="@string/home_maps"
             android:exported="true"
             android:launchMode="singleTop">
             <intent-filter>

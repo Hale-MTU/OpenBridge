@@ -34,6 +34,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import java.time.Duration
 import tech.mmarca.openvitals.bridge.R
@@ -220,13 +221,14 @@ private fun WorkoutsStatus(state: VertMatchWorkoutsState, connected: Boolean, ac
 private fun WorkoutCard(workout: WorkoutRow, state: WorkoutState, busy: Boolean, actions: VertMatchActions) {
     var open by rememberSaveable { mutableStateOf(false) }
     val sent = state == WorkoutState.Sent
+    val openOrClosed = stringResource(if (open) R.string.details_open else R.string.details_closed)
     BridgeCard {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (sent) Modifier.clickable(role = Role.Button) { open = !open } else Modifier)
+                .then(if (sent) Modifier.clickable(role = Role.Button) { open = !open }.semantics { stateDescription = openOrClosed } else Modifier)
                 .heightIn(min = 56.dp)
                 .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
         ) {
