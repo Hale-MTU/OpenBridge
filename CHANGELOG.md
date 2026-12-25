@@ -5,6 +5,13 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 
 ## Unreleased
 
+- **A first screen that says what to do next:** one card for OpenVitals, then Offline maps, Shared
+  data and Satellite data, each with how it stands: a download under way, a map OpenVitals does not
+  have yet, when the last satellite file was made, or what went wrong.
+- **Shared data has its own screen:** the 11 data groups are in one list, each allowed on its own.
+  Tap an allowed group to see its latest values, in words instead of raw rows. "Ask for all groups"
+  and "Read everything" are gone: no online service uses the groups yet, so none needs allowing.
+
 ## 0.3.0 - 2026-12-25
 
 - **Satellite data for OpenWatch:** with "Satellite data for watches" on, when a Huawei watch asks

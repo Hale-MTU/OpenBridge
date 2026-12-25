@@ -23,46 +23,85 @@
     <string name="group_cycle">Cycle</string>
     <string name="group_sexual_activity">Sexual activity</string>
 
-    <!-- First screen -->
-    <string name="bridge_no_openvitals">No OpenVitals with the data sharing API is installed. Install or update OpenVitals, then come back.</string>
+    <!-- Words more than one screen uses -->
+    <string name="openvitals_name" translatable="false">OpenVitals</string>
+    <string name="openvitals_not_answering">OpenVitals did not answer.</string>
+    <!-- %1$s: the reason, in English -->
+    <string name="openvitals_not_answering_reason">OpenVitals did not answer: %1$s</string>
+    <string name="bridge_sharing_off">Sharing is off in OpenVitals. Turn it on there first.</string>
+    <string name="bridge_open_sharing_settings">Open OpenVitals sharing settings</string>
+    <string name="bridge_no_sharing_settings">This OpenVitals has no sharing settings.</string>
+    <!-- A part of a screen that opens with a tap, and TalkBack's words for whether it is open -->
+    <string name="details_technical">Technical details</string>
+    <string name="details_open">Open</string>
+    <string name="details_closed">Closed</string>
+
+    <!-- First screen: how OpenVitals stands -->
+    <string name="home_openvitals_missing">OpenVitals is not installed, or is too old to work with OpenBridge. Install or update it to use maps and shared data.</string>
+    <string name="home_get_openvitals">Get OpenVitals</string>
+    <string name="home_openvitals_sharing_off">Installed. It does not share your health data, and maps work without that.</string>
+    <!-- %1$d: the data groups the user allowed. %2$d: all of them, always 11 -->
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">Sharing is on. OpenBridge may read %1$d of %2$d data groups.</item>
+        <item quantity="other">Sharing is on. OpenBridge may read %1$d of %2$d data groups.</item>
+    </plurals>
+    <!-- First screen: the titles above its cards -->
+    <string name="home_for_openvitals">For OpenVitals</string>
+    <string name="home_for_openwatch">For OpenWatch</string>
+    <string name="home_online_services">Online services</string>
+    <!-- First screen: its cards. %1$s: a region's name, such as Spain. %2$d: per cent -->
+    <string name="home_maps">Offline maps</string>
+    <string name="home_maps_body">Download the map of a region and its elevation, and hand them to OpenVitals.</string>
+    <string name="home_maps_downloading">Downloading %1$s, %2$d%%</string>
+    <string name="home_maps_stopped">%1$s: the download stopped part way.</string>
+    <!-- %1$s: one or more regions, separated by commas -->
+    <string name="home_maps_waiting">Downloaded, not in OpenVitals yet: %1$s</string>
+    <string name="home_shared_body">See and choose what OpenBridge may read.</string>
+    <string name="home_satellites_off">Off. Helps a Huawei watch\'s GPS find its position sooner.</string>
+    <string name="home_satellites_none_made">On. The first file is made when a watch asks.</string>
+    <!-- %1$s: a time, with its day unless it is today -->
+    <string name="home_satellites_made">On. Last file made: %1$s</string>
+    <!-- %1$s: the reason, in English -->
+    <string name="home_predicted_failed">The predicted orbits failed: %1$s</string>
+    <string name="home_vertmatch_body">Send a workout to your training, and see your training summary.</string>
+
+    <!-- Shared data -->
+    <string name="shared_title">Shared data</string>
+    <string name="shared_intro">OpenVitals shares your health data in groups. OpenBridge reads only the groups you allow, and what you look at here is not sent anywhere.</string>
+    <string name="shared_not_used">No online service uses them in this version, so there is no need to allow any.</string>
+    <string name="shared_used_by_vertmatch">VertMatch uses Workouts and, if you allow it, Workout routes. Nothing uses the others yet.</string>
+    <string name="shared_refused">Android did not allow it. If it did not ask you, allow the group in Android\'s settings for OpenBridge.</string>
+    <string name="shared_take_back">Take a permission back in Android\'s settings, or turn all sharing off in OpenVitals.</string>
+    <string name="shared_open_app_settings">Open Android\'s settings for OpenBridge</string>
+    <!-- Whether the user allowed a data group, and the button that asks for it. %1$s: the group, for TalkBack -->
+    <string name="group_allowed">Allowed</string>
+    <string name="group_allow">Allow</string>
+    <string name="group_allow_named">Allow %1$s</string>
     <!-- %1$s: the app's package name -->
     <string name="bridge_reading_from">Reading from %1$s</string>
     <!-- %1$s: the API's status, such as ok or sharing_off. %2$s: the API version -->
     <string name="bridge_sharing_status">Sharing status: %1$s · API version %2$s</string>
-    <string name="bridge_sharing_off">Sharing is off in OpenVitals. Turn it on there first.</string>
-    <string name="bridge_ask_all">Ask for all groups</string>
-    <string name="bridge_read_all">Read everything</string>
-    <string name="bridge_open_sharing_settings">Open OpenVitals sharing settings</string>
-    <string name="bridge_no_sharing_settings">This OpenVitals has no sharing settings.</string>
-    <string name="bridge_services">Services</string>
-    <string name="bridge_maps_body">Maps for OpenVitals: download the map of a region and its elevation tiles, and hand them to OpenVitals.</string>
-    <string name="bridge_open_maps">Open maps</string>
-    <string name="bridge_vertmatch_body">VertMatch: send a workout to your training, and see your training summary.</string>
-    <string name="bridge_open_vertmatch">Open VertMatch</string>
-    <!-- Whether the user allowed a data group -->
-    <string name="group_allowed">allowed</string>
-    <string name="group_not_allowed">not allowed</string>
-    <!-- Buttons of a data group: ask Android for its permission, and read its data -->
-    <string name="group_ask">Ask</string>
-    <string name="group_read">Read</string>
-    <!-- The tables of a data group -->
-    <string name="table_daily">Daily values</string>
-    <string name="table_samples">Samples</string>
-    <string name="table_sessions">Sessions</string>
-    <!-- %1$s: the workout's id -->
-    <string name="table_route">Route %1$s</string>
-    <!-- %1$d: rows. %2$s: the table. %3$s: the API's status, such as ok -->
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d row, %3$s</item>
-        <item quantity="other">%2$s: %1$d rows, %3$s</item>
+
+    <!-- What one data group gives, a table to a card -->
+    <string name="preview_intro">This is what OpenBridge gets from this group. It stays on this screen.</string>
+    <string name="preview_daily">Last 7 days, latest of each</string>
+    <string name="preview_samples">Last 24 hours, latest of each</string>
+    <string name="preview_sessions">Last 30 days</string>
+    <string name="preview_routes">Latest workout routes</string>
+    <string name="preview_empty">Nothing in this time.</string>
+    <!-- %1$d: minutes, shortened -->
+    <string name="preview_minutes">%1$d min</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d point</item>
+        <item quantity="other">%1$d points</item>
     </plurals>
-    <!-- %1$s: the line above. %2$s: a date -->
-    <string name="read_history">%1$s, history from %2$s</string>
-    <string name="read_no_status">no status</string>
-    <!-- %1$s: the reason, in English -->
-    <string name="read_denied">denied (%1$s)</string>
-    <string name="read_failed">failed (%1$s)</string>
-    <string name="read_unavailable">unavailable</string>
+    <!-- Under a list of the latest ones -->
+    <plurals name="preview_more">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <!-- %1$s: the API's status, such as partial -->
+    <string name="preview_not_whole">OpenVitals could not read everything (%1$s). Some may be missing.</string>
 
     <!-- Satellite data for watches. OpenWatch names these two switches in its own texts. -->
     <string name="satellites_title">Satellite data for watches</string>
@@ -226,8 +265,8 @@
     <string name="vertmatch_app_stopped">VertMatch has switched off access for OpenBridge.</string>
     <string name="vertmatch_try_later">VertMatch could not be reached. Try again later.</string>
     <string name="vertmatch_not_allowed">Allow OpenBridge to read workouts from OpenVitals first.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals may not read Health Connect while it is closed. Allow background reads in its sharing settings.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect is asking OpenVitals to slow down. Try again in a few minutes.</string>
+    <string name="openvitals_background_read_missing">OpenVitals may not read Health Connect while it is closed. Allow background reads in its sharing settings.</string>
+    <string name="openvitals_busy">Health Connect is asking OpenVitals to slow down. Try again in a few minutes.</string>
     <string name="vertmatch_workout_gone">OpenVitals no longer has this workout.</string>
     <string name="vertmatch_too_large">This workout\'s file is larger than VertMatch accepts.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals could not write this workout\'s file. Try again.</string>

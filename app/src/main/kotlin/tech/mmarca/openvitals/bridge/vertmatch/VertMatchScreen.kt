@@ -244,8 +244,8 @@ internal fun statusText(status: VertMatchStatus): Int = when (status) {
 private fun problemText(problem: String?): Int? = when (problem) {
     null -> null
     "sharing_off" -> R.string.bridge_sharing_off
-    "background_read_missing" -> R.string.vertmatch_background_read_missing
-    "rate_limited" -> R.string.vertmatch_openvitals_busy
+    "background_read_missing" -> R.string.openvitals_background_read_missing
+    "rate_limited" -> R.string.openvitals_busy
     "denied" -> R.string.vertmatch_not_allowed
     "unavailable" -> R.string.vertmatch_not_shared
     else -> R.string.vertmatch_some_missing

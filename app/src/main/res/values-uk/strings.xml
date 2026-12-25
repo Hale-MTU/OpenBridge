@@ -6,6 +6,7 @@
     <string name="action_delete">Видалити</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Спробувати ще раз</string>
+
     <string name="group_activity">Активність</string>
     <string name="group_workouts">Тренування</string>
     <string name="group_routes">Маршрути тренувань</string>
@@ -17,38 +18,74 @@
     <string name="group_recovery">Відновлення</string>
     <string name="group_cycle">Цикл</string>
     <string name="group_sexual_activity">Статева активність</string>
-    <string name="bridge_no_openvitals">Не встановлено OpenVitals з інтерфейсом обміну даними. Встановіть або оновіть OpenVitals і поверніться сюди.</string>
-    <string name="bridge_reading_from">Читання з %1$s</string>
-    <string name="bridge_sharing_status">Стан доступу: %1$s · версія API %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals не відповів.</string>
+    <string name="openvitals_not_answering_reason">OpenVitals не відповів: %1$s</string>
     <string name="bridge_sharing_off">Доступ до даних вимкнено в OpenVitals. Спочатку ввімкніть його там.</string>
-    <string name="bridge_ask_all">Запитати всі групи</string>
-    <string name="bridge_read_all">Прочитати все</string>
     <string name="bridge_open_sharing_settings">Відкрити налаштування доступу в OpenVitals</string>
     <string name="bridge_no_sharing_settings">Цей OpenVitals не має налаштувань доступу.</string>
-    <string name="bridge_services">Сервіси</string>
-    <string name="bridge_maps_body">Карти для OpenVitals: завантажте карту регіону та її плитки висот і передайте їх до OpenVitals.</string>
-    <string name="bridge_open_maps">Відкрити карти</string>
-    <string name="bridge_vertmatch_body">VertMatch: надішліть тренування до свого плану й перегляньте підсумок тренувань.</string>
-    <string name="bridge_open_vertmatch">Відкрити VertMatch</string>
-    <string name="group_allowed">дозволено</string>
-    <string name="group_not_allowed">не дозволено</string>
-    <string name="group_ask">Запитати</string>
-    <string name="group_read">Прочитати</string>
-    <string name="table_daily">Значення за днями</string>
-    <string name="table_samples">Вимірювання</string>
-    <string name="table_sessions">Сесії</string>
-    <string name="table_route">Маршрут %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d рядок, %3$s</item>
-        <item quantity="few">%2$s: %1$d рядки, %3$s</item>
-        <item quantity="many">%2$s: %1$d рядків, %3$s</item>
-        <item quantity="other">%2$s: %1$d рядка, %3$s</item>
+    <string name="details_technical">Технічні відомості</string>
+    <string name="details_open">Розгорнуто</string>
+    <string name="details_closed">Згорнуто</string>
+
+    <string name="home_openvitals_missing">OpenVitals не встановлено, або він застарий для роботи з OpenBridge. Встановіть або оновіть його, щоб користуватися картами та спільними даними.</string>
+    <string name="home_get_openvitals">Отримати OpenVitals</string>
+    <string name="home_openvitals_sharing_off">Встановлено. Він не ділиться вашими даними про здоров’я, але карти працюють і без цього.</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">Доступ до даних увімкнено. OpenBridge дозволено читати %1$d з %2$d груп даних.</item>
+        <item quantity="few">Доступ до даних увімкнено. OpenBridge дозволено читати %1$d з %2$d груп даних.</item>
+        <item quantity="many">Доступ до даних увімкнено. OpenBridge дозволено читати %1$d з %2$d груп даних.</item>
+        <item quantity="other">Доступ до даних увімкнено. OpenBridge дозволено читати %1$d з %2$d груп даних.</item>
     </plurals>
-    <string name="read_history">%1$s, історія з %2$s</string>
-    <string name="read_no_status">немає стану</string>
-    <string name="read_denied">відмовлено (%1$s)</string>
-    <string name="read_failed">помилка (%1$s)</string>
-    <string name="read_unavailable">недоступно</string>
+    <string name="home_for_openvitals">Для OpenVitals</string>
+    <string name="home_for_openwatch">Для OpenWatch</string>
+    <string name="home_online_services">Онлайн-сервіси</string>
+    <string name="home_maps">Офлайн-карти</string>
+    <string name="home_maps_body">Завантажте карту регіону з даними висот і передайте їх до OpenVitals.</string>
+    <string name="home_maps_downloading">Завантаження: %1$s, %2$d%%</string>
+    <string name="home_maps_stopped">%1$s: завантаження зупинилося на півдорозі.</string>
+    <string name="home_maps_waiting">Завантажено, але ще не в OpenVitals: %1$s</string>
+    <string name="home_shared_body">Перегляньте й виберіть, що OpenBridge дозволено читати.</string>
+    <string name="home_satellites_off">Вимкнено. З ними GPS годинника Huawei швидше визначає місцезнаходження.</string>
+    <string name="home_satellites_none_made">Увімкнено. Перший файл буде створено на запит годинника.</string>
+    <string name="home_satellites_made">Увімкнено. Останній файл створено: %1$s</string>
+    <string name="home_predicted_failed">Не вдалося підготувати прогнозовані орбіти: %1$s</string>
+    <string name="home_vertmatch_body">Надішліть тренування до VertMatch і перегляньте підсумок тренувань.</string>
+
+    <string name="shared_title">Спільні дані</string>
+    <string name="shared_intro">OpenVitals ділиться вашими даними про здоров’я за групами. OpenBridge читає лише ті групи, які ви дозволите, а те, що ви тут переглядаєте, нікуди не надсилається.</string>
+    <string name="shared_not_used">У цій версії жоден онлайн-сервіс не використовує ці групи, тож дозволяти їх не потрібно.</string>
+    <string name="shared_used_by_vertmatch">VertMatch використовує групу «Тренування» і, якщо ви дозволите, «Маршрути тренувань». Інші групи поки ніщо не використовує.</string>
+    <string name="shared_refused">Android цього не дозволив. Якщо запит не з’явився, дозвольте групу в налаштуваннях Android для OpenBridge.</string>
+    <string name="shared_take_back">Можна відкликати дозвіл у налаштуваннях Android або вимкнути весь доступ до даних в OpenVitals.</string>
+    <string name="shared_open_app_settings">Відкрити налаштування Android для OpenBridge</string>
+    <string name="group_allowed">Дозволено</string>
+    <string name="group_allow">Дозволити</string>
+    <string name="group_allow_named">Дозволити: %1$s</string>
+    <string name="bridge_reading_from">Читання з %1$s</string>
+    <string name="bridge_sharing_status">Стан доступу: %1$s · версія API %2$s</string>
+
+    <string name="preview_intro">Ось що OpenBridge отримує з цієї групи. Дані залишаються на цьому екрані.</string>
+    <string name="preview_daily">Останні 7 днів, найновіше значення кожного показника</string>
+    <string name="preview_samples">Останні 24 години, найновіше значення кожного показника</string>
+    <string name="preview_sessions">Останні 30 днів</string>
+    <string name="preview_routes">Останні маршрути тренувань</string>
+    <string name="preview_empty">За цей час нічого немає.</string>
+    <string name="preview_minutes">%1$d хв</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d точка</item>
+        <item quantity="few">%1$d точки</item>
+        <item quantity="many">%1$d точок</item>
+        <item quantity="other">%1$d точки</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="one">і ще %1$d</item>
+        <item quantity="few">і ще %1$d</item>
+        <item quantity="many">і ще %1$d</item>
+        <item quantity="other">і ще %1$d</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals не зміг прочитати все (%1$s). Деяких даних може бракувати.</string>
+
     <string name="satellites_title">Супутникові дані для годинників</string>
     <string name="satellites_body">Коли годинник Huawei, під’єднаний до OpenWatch, запитує допоміжні дані GPS, OpenWatch звертається сюди, а OpenBridge завантажує найновіші загальнодоступні бортові ефемериди від BKG, Федерального агентства картографії та геодезії Німеччини (igs.bkg.bund.de), і робить із них файл, який приймає годинник. Надсилається лише запит на завантаження. Файл створюється не частіше ніж раз на 15 хвилин, розміром приблизно 2 МБ. Кожен супутник звіряється з його попередньою передачею: якщо один не на своєму місці, його вилучають, а якщо таких кілька, годинник не отримує файлу.</string>
     <string name="satellites_none_made">Файл ще не створено: він створюється на запит OpenWatch.</string>
@@ -68,6 +105,7 @@
         <item quantity="many">Останній набір створено: %2$s, з файлу Huawei %3$s, %1$d байтів.</item>
         <item quantity="other">Останній набір створено: %2$s, з файлу Huawei %3$s, %1$d байта.</item>
     </plurals>
+
     <string name="maps_title">Карти для OpenVitals</string>
     <string name="maps_intro">Завантажте карту регіону з плитками висот, які вона охоплює, і передайте її до OpenVitals. OpenVitals не має доступу до інтернету, тож не може завантажити їх самостійно.</string>
     <string name="maps_no_target">Жоден OpenVitals на цьому телефоні поки не приймає карт. Завантажувати їх усе одно можна; встановіть або оновіть OpenVitals, щоб передати їх.</string>
@@ -144,6 +182,7 @@
     <string name="maps_error_space">Недостатньо вільного місця: карті потрібно %1$s.</string>
     <string name="maps_error_gone">На сервері більше немає цієї карти.</string>
     <string name="maps_error_stopped">Зупинено.</string>
+
     <string name="vertmatch_about">Що це робить</string>
     <string name="vertmatch_about_body">Надішліть тренування з OpenVitals до свого плану VertMatch і перегляньте тут підсумок тренувань VertMatch. Якщо видалити надіслане тренування в OpenVitals, воно видалиться і у VertMatch, коли ви наступного разу відкриєте цей екран.</string>
     <string name="vertmatch_about_privacy">Надсилається до VertMatch: вибране вами тренування як файл FIT із часом, пульсом, швидкістю, каденсом і, якщо ви дозволите маршрути тренувань, його маршрутом. Отримується з VertMatch: ваш цільовий забіг і тренувальне навантаження за останні сім днів. Більше нічого не надсилається, і нічого не надсилається, доки ви не торкнетеся «Надіслати». Після від’єднання дані входу видаляються з цього телефону.</string>
@@ -194,8 +233,8 @@
     <string name="vertmatch_app_stopped">VertMatch вимкнув доступ для OpenBridge.</string>
     <string name="vertmatch_try_later">Не вдалося зв’язатися з VertMatch. Спробуйте пізніше.</string>
     <string name="vertmatch_not_allowed">Спочатку дозвольте OpenBridge читати тренування з OpenVitals.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals не може читати Health Connect, поки він закритий. Дозвольте читання у фоні в його налаштуваннях доступу.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect просить OpenVitals зменшити частоту запитів. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="openvitals_background_read_missing">OpenVitals не може читати Health Connect, поки він закритий. Дозвольте читання у фоні в його налаштуваннях доступу.</string>
+    <string name="openvitals_busy">Health Connect просить OpenVitals зменшити частоту запитів. Спробуйте ще раз за кілька хвилин.</string>
     <string name="vertmatch_workout_gone">OpenVitals більше не має цього тренування.</string>
     <string name="vertmatch_too_large">Файл цього тренування більший, ніж приймає VertMatch.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals не зміг створити файл цього тренування. Спробуйте ще раз.</string>

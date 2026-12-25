@@ -6,6 +6,7 @@
     <string name="action_delete">删除</string>
     <string name="action_ok">确定</string>
     <string name="action_try_again">重试</string>
+
     <string name="group_activity">活动</string>
     <string name="group_workouts">锻炼</string>
     <string name="group_routes">锻炼路线</string>
@@ -17,35 +18,65 @@
     <string name="group_recovery">恢复</string>
     <string name="group_cycle">周期</string>
     <string name="group_sexual_activity">性活动</string>
-    <string name="bridge_no_openvitals">未安装带有数据共享接口的 OpenVitals。请安装或更新 OpenVitals，然后返回此处。</string>
-    <string name="bridge_reading_from">读取来源：%1$s</string>
-    <string name="bridge_sharing_status">共享状态：%1$s · API 版本 %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals 没有响应。</string>
+    <string name="openvitals_not_answering_reason">OpenVitals 没有响应：%1$s</string>
     <string name="bridge_sharing_off">OpenVitals 中的共享已关闭。请先在其中开启。</string>
-    <string name="bridge_ask_all">请求所有数据组的权限</string>
-    <string name="bridge_read_all">全部读取</string>
     <string name="bridge_open_sharing_settings">打开 OpenVitals 的共享设置</string>
     <string name="bridge_no_sharing_settings">此 OpenVitals 没有共享设置。</string>
-    <string name="bridge_services">服务</string>
-    <string name="bridge_maps_body">OpenVitals 地图：下载某个地区的地图及其海拔瓦片，并交给 OpenVitals。</string>
-    <string name="bridge_open_maps">打开地图</string>
-    <string name="bridge_vertmatch_body">VertMatch：将锻炼发送到你的训练计划，并查看训练摘要。</string>
-    <string name="bridge_open_vertmatch">打开 VertMatch</string>
-    <string name="group_allowed">已允许</string>
-    <string name="group_not_allowed">未允许</string>
-    <string name="group_ask">请求权限</string>
-    <string name="group_read">读取</string>
-    <string name="table_daily">每日数值</string>
-    <string name="table_samples">测量值</string>
-    <string name="table_sessions">会话</string>
-    <string name="table_route">路线 %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="other">%2$s：%1$d 行，%3$s</item>
+    <string name="details_technical">技术详情</string>
+    <string name="details_open">已展开</string>
+    <string name="details_closed">已收起</string>
+
+    <string name="home_openvitals_missing">未安装 OpenVitals，或其版本过旧，无法与 OpenBridge 配合使用。请安装或更新 OpenVitals，以使用地图和共享数据。</string>
+    <string name="home_get_openvitals">获取 OpenVitals</string>
+    <string name="home_openvitals_sharing_off">已安装。它未共享你的健康数据，但不共享也能使用地图。</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="other">共享已开启。OpenBridge 可以读取 %2$d 个数据组中的 %1$d 个。</item>
     </plurals>
-    <string name="read_history">%1$s，历史记录始于 %2$s</string>
-    <string name="read_no_status">无状态</string>
-    <string name="read_denied">被拒绝（%1$s）</string>
-    <string name="read_failed">失败（%1$s）</string>
-    <string name="read_unavailable">不可用</string>
+    <string name="home_for_openvitals">用于 OpenVitals</string>
+    <string name="home_for_openwatch">用于 OpenWatch</string>
+    <string name="home_online_services">在线服务</string>
+    <string name="home_maps">离线地图</string>
+    <string name="home_maps_body">下载某个地区的地图和海拔数据，并交给 OpenVitals。</string>
+    <string name="home_maps_downloading">正在下载 %1$s，%2$d%%</string>
+    <string name="home_maps_stopped">%1$s：下载中途停止。</string>
+    <string name="home_maps_waiting">已下载，但 OpenVitals 中还没有：%1$s</string>
+    <string name="home_shared_body">查看并选择 OpenBridge 可以读取的数据。</string>
+    <string name="home_satellites_off">已关闭。可帮助华为手表的 GPS 更快定位。</string>
+    <string name="home_satellites_none_made">已开启。手表请求时会生成第一个文件。</string>
+    <string name="home_satellites_made">已开启。上次生成文件：%1$s</string>
+    <string name="home_predicted_failed">未能生成预测轨道：%1$s</string>
+    <string name="home_vertmatch_body">将锻炼发送到你的训练中，并查看训练摘要。</string>
+
+    <string name="shared_title">共享数据</string>
+    <string name="shared_intro">OpenVitals 按数据组共享你的健康数据。OpenBridge 只读取你允许的数据组，你在此处查看的内容不会发送到任何地方。</string>
+    <string name="shared_not_used">此版本中没有在线服务使用这些数据组，因此无需允许任何一个。</string>
+    <string name="shared_used_by_vertmatch">VertMatch 会使用“锻炼”；如果你允许，还会使用“锻炼路线”。其他数据组目前还没有任何用途。</string>
+    <string name="shared_refused">Android 未允许此操作。如果它没有询问你，请在 Android 的 OpenBridge 设置中允许该数据组。</string>
+    <string name="shared_take_back">你可以在 Android 设置中收回权限，也可以在 OpenVitals 中关闭全部共享。</string>
+    <string name="shared_open_app_settings">打开 Android 的 OpenBridge 设置</string>
+    <string name="group_allowed">已允许</string>
+    <string name="group_allow">允许</string>
+    <string name="group_allow_named">允许%1$s</string>
+    <string name="bridge_reading_from">读取来源：%1$s</string>
+    <string name="bridge_sharing_status">共享状态：%1$s · API 版本 %2$s</string>
+
+    <string name="preview_intro">这是 OpenBridge 从此数据组获取的内容，只会显示在此屏幕上。</string>
+    <string name="preview_daily">过去 7 天，每项的最新数据</string>
+    <string name="preview_samples">过去 24 小时，每项的最新数据</string>
+    <string name="preview_sessions">过去 30 天</string>
+    <string name="preview_routes">最近的锻炼路线</string>
+    <string name="preview_empty">这段时间内没有数据。</string>
+    <string name="preview_minutes">%1$d 分钟</string>
+    <plurals name="preview_points">
+        <item quantity="other">%1$d 个点</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="other">还有 %1$d 条</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals 无法读取全部数据（%1$s）。可能缺少一些。</string>
+
     <string name="satellites_title">手表卫星数据</string>
     <string name="satellites_body">当连接到 OpenWatch 的华为手表请求 GPS 辅助数据时，OpenWatch 会向这里请求，OpenBridge 则从德国联邦制图和大地测量局 BKG（igs.bkg.bund.de）下载最新的公开广播星历，并将其制成手表可接受的文件。除下载请求外，不发送任何内容。最多每 15 分钟生成一个文件，每个约 2 MB。文件中的每颗卫星都会与其上一次广播进行比对：若有一颗位置不符，则将其剔除；若有多颗不符，则手表不会收到文件。</string>
     <string name="satellites_none_made">尚未生成文件：OpenWatch 请求时才会生成。</string>
@@ -59,6 +90,7 @@
     <plurals name="predicted_made">
         <item quantity="other">上次生成数据组：%2$s，来自华为文件 %3$s，%1$d 字节。</item>
     </plurals>
+
     <string name="maps_title">OpenVitals 地图</string>
     <string name="maps_intro">下载某个地区的地图及其覆盖范围内的海拔瓦片，并交给 OpenVitals。OpenVitals 无法访问互联网，因此无法自行下载。</string>
     <string name="maps_no_target">此手机上还没有可接收地图的 OpenVitals。你仍可下载地图；请安装或更新 OpenVitals 以便交付。</string>
@@ -120,6 +152,7 @@
     <string name="maps_error_space">可用空间不足：此地图需要 %1$s。</string>
     <string name="maps_error_gone">服务器上已没有此地图。</string>
     <string name="maps_error_stopped">已停止。</string>
+
     <string name="vertmatch_about">功能说明</string>
     <string name="vertmatch_about_body">将 OpenVitals 中的锻炼发送到你的 VertMatch 训练计划，并在此查看 VertMatch 训练摘要。如果在 OpenVitals 中删除已发送的锻炼，下次打开此屏幕时，它也会从 VertMatch 中删除。</string>
     <string name="vertmatch_about_privacy">发送到 VertMatch：你选择的锻炼，以 FIT 文件形式发送，包含时间、心率、速度、步频，以及路线（如果你允许锻炼路线）。从 VertMatch 接收：你的目标赛事和过去七天的训练负荷。不会发送其他任何内容，在你点按“发送”之前也不会发送任何内容。断开连接会从此手机删除登录信息。</string>
@@ -170,8 +203,8 @@
     <string name="vertmatch_app_stopped">VertMatch 已关闭 OpenBridge 的访问权限。</string>
     <string name="vertmatch_try_later">无法连接到 VertMatch。请稍后重试。</string>
     <string name="vertmatch_not_allowed">请先允许 OpenBridge 从 OpenVitals 读取锻炼。</string>
-    <string name="vertmatch_background_read_missing">OpenVitals 关闭时无法读取 Health Connect。请在其共享设置中允许后台读取。</string>
-    <string name="vertmatch_openvitals_busy">Health Connect 要求 OpenVitals 放慢速度。请几分钟后重试。</string>
+    <string name="openvitals_background_read_missing">OpenVitals 关闭时无法读取 Health Connect。请在其共享设置中允许后台读取。</string>
+    <string name="openvitals_busy">Health Connect 要求 OpenVitals 放慢速度。请几分钟后重试。</string>
     <string name="vertmatch_workout_gone">OpenVitals 中已没有此锻炼。</string>
     <string name="vertmatch_too_large">此锻炼的文件超过 VertMatch 接受的大小。</string>
     <string name="vertmatch_openvitals_failed">OpenVitals 无法创建此锻炼的文件。请重试。</string>

@@ -7,23 +7,23 @@ OpenVitals is offline: it has no internet permission. OpenBridge is a separate a
 OpenVitals shares data through a read-only content provider, split into 11 groups: activity, workouts, routes, sleep, heart, vitals, body, nutrition, recovery, cycle and sexual activity.
 
 1. In OpenVitals, turn on Settings, Share with other apps. It starts off.
-2. In the bridge, tap **Ask for all groups**, or **Ask** on one group. Android shows its own dialog for each group. Change a group later in Android's settings for the bridge.
-3. Tap **Read** on a group, or **Read everything**.
+2. In the bridge, open **Shared data** and tap **Allow** on a group. Android shows its own dialog for each group. Take a permission back in Android's settings for the bridge, which the same screen opens.
+3. Tap a group you allowed to see what it gives: the latest values, the workouts and nights by name and length, and for a route only how many points it has. What is read stays on that screen. Nothing uses the groups until a service does, so there is no need to allow any before that.
 
-The bridge reads, per group:
+The bridge reads, when you open a group:
 
 - **daily:** the last 7 days
 - **samples:** the last 24 hours
 - **sessions:** the last 30 days (workouts, sleep and mindfulness)
 - **routes:** the latest 3 workouts of the last 30 days; this also needs the workouts group
 
-Every answer carries a status. `sharing_off` means the switch in OpenVitals is off. `background_read_missing` means OpenVitals may not read Health Connect while it is closed, so only its own data comes through. `partial` means some reads failed, but the rows that came back are right.
+Every answer carries a status, which the screen says in words and, under **Technical details**, as OpenVitals gave it. `sharing_off` means the switch in OpenVitals is off. `background_read_missing` means OpenVitals may not read Health Connect while it is closed, so only its own data comes through. `partial` means some reads failed, but the rows that came back are right.
 
 ## Maps for OpenVitals
 
 OpenVitals draws routes on offline maps and corrects their altitude with elevation tiles, but cannot download either. The bridge can.
 
-1. In OpenVitals, Settings, Activities, Offline maps, tap **Download with OpenBridge**, or on the bridge's first screen tap **Open maps**.
+1. In OpenVitals, Settings, Activities, Offline maps, tap **Download with OpenBridge**, or on the bridge's first screen tap **Offline maps**.
 2. Pick a region: a continent, then a country or a part of one. The bridge reads the first 60 bytes of the map, where a Mapsforge file keeps its area and the time it was made, to show its exact size, how many one-degree elevation tiles it covers, and whether OpenVitals already has it.
 3. Tap **Download**, with **Elevation tiles** on or off. A region of more than 400 tiles gets none: pick a smaller one. A download of three minutes or more says how long it takes, at the 3 MB a second the mirror sends one connection (measured 2026-12-18: 3.9 MB/s to curl, 2.5 to 3.3 MB/s to the bridge, on a line that took 14 MB/s from a nearby server), and a country split into regions, as Spain is, offers them: its whole map stays one tap away.
 4. Tap **Send to OpenVitals**. OpenVitals asks, then imports the map and the tiles in the background.
@@ -70,7 +70,7 @@ VertMatch is off in every build until VertMatch issues OpenBridge a client id ([
 
 [VertMatch](https://vertmatch.run) is a training service for runners. Through its [partner API](https://vertmatch.run/developers), the bridge can send a workout to your VertMatch training and show your VertMatch training summary.
 
-1. On the bridge's first screen, tap **Open VertMatch**, then **Connect VertMatch**. Sign-in happens in your browser, at `auth.vertmatch.run`.
+1. On the bridge's first screen, tap **VertMatch**, then **Connect VertMatch**. Sign-in happens in your browser, at `auth.vertmatch.run`.
 2. Allow **workouts**. Allow **workout routes** too if a workout should go with its GPS track.
 3. Tap **Send to VertMatch** on a workout of the last 30 days.
 
@@ -96,7 +96,7 @@ echo "openbridge.vertmatch.clientId=<client id>" >> local.properties
 export OPENBRIDGE_VERTMATCH_CLIENT_ID=<client id>
 ```
 
-Without one the app builds without VertMatch: the first screen has no VertMatch button, and its screen, with the sign-in redirect, is turned off in the manifest. `openbridge.vertmatch.refreshTokens=true` asks for a refresh token, once VertMatch agreed them for the app; without it you sign in again when the access token expires.
+Without one the app builds without VertMatch: the first screen has no VertMatch card, and its screen, with the sign-in redirect, is turned off in the manifest. `openbridge.vertmatch.refreshTokens=true` asks for a refresh token, once VertMatch agreed them for the app; without it you sign in again when the access token expires.
 
 The sign-in comes back to `<application id>://vertmatch/callback`, so VertMatch registers one redirect for each build: `tech.mmarca.openvitals.bridge://vertmatch/callback` and `tech.mmarca.openvitals.bridge.debug://vertmatch/callback`.
 
@@ -110,7 +110,8 @@ Install OpenVitals before the bridge. Android may not offer a permission that an
 
 - `openvitals/OpenVitalsApi.kt`: the API's names, copied from `sharing/contract/DataSharingContract.kt` in the [OpenVitals](https://github.com/Hale-MTU/OpenVitals) repository. Keep the two in step.
 - `openvitals/OpenVitalsReader.kt`: finds the installed build and reads any table into rows.
-- `ui/`: the first screen and its ViewModel, the top bar and card every screen uses, and the theme (OpenVitals' colours, light or dark as the phone is).
+- `ui/`: the first screen, which says in one line each how OpenVitals, the maps, the shared data and the satellite data stand (`HomeState`), the pieces every screen uses (`BridgeScaffold`, `Components.kt`), and the theme (OpenVitals' colours and type sizes, light or dark as the phone is).
+- `shared/`: the Shared data screen, and the preview of what a group gives (`GroupPreview`).
 - `maps/`: the mirror (its listings, a map's header, the elevation tiles of an area, resumable downloads), the download job, the maps waiting on the phone, the hand-off to OpenVitals, and the map screen.
 - `satellites/`: the broadcast ephemerides read (RINEX 3 and 4, `.Z` and `.gz`), made into RTCM 3 and checked fresh (`Agnss`, a port of weinav-forge's public-data path), the download and its 15-minute reuse, the provider OpenWatch calls, and the switches on the first screen. `satellites/predicted/`: Huawei's `HiEE.dat` (`HuaweiSeed`), the port of huac's converter (`Pgnss*`, `PredictedOrbits`) and the check against the broadcast orbits (`PredictedOrbitsCheck`, `OrbitPositions`); `PredictedData` downloads, converts, checks and keeps the set.
 - `vertmatch/` (in `app`): the VertMatch screen, the connection (sign-in, send, delete, summary) and the encrypted token store.

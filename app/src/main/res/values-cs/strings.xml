@@ -6,6 +6,7 @@
     <string name="action_delete">Smazat</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Zkusit znovu</string>
+
     <string name="group_activity">Aktivita</string>
     <string name="group_workouts">Tréninky</string>
     <string name="group_routes">Trasy tréninků</string>
@@ -17,38 +18,74 @@
     <string name="group_recovery">Zotavení</string>
     <string name="group_cycle">Cyklus</string>
     <string name="group_sexual_activity">Sexuální aktivita</string>
-    <string name="bridge_no_openvitals">Není nainstalován žádný OpenVitals s rozhraním pro sdílení dat. Nainstalujte nebo aktualizujte OpenVitals a pak se vraťte.</string>
-    <string name="bridge_reading_from">Čte se z %1$s</string>
-    <string name="bridge_sharing_status">Stav sdílení: %1$s · verze API %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals neodpověděl.</string>
+    <string name="openvitals_not_answering_reason">OpenVitals neodpověděl: %1$s</string>
     <string name="bridge_sharing_off">Sdílení je v OpenVitals vypnuté. Nejprve ho tam zapněte.</string>
-    <string name="bridge_ask_all">Požádat o všechny skupiny</string>
-    <string name="bridge_read_all">Přečíst vše</string>
     <string name="bridge_open_sharing_settings">Otevřít nastavení sdílení v OpenVitals</string>
     <string name="bridge_no_sharing_settings">Tento OpenVitals nemá nastavení sdílení.</string>
-    <string name="bridge_services">Služby</string>
-    <string name="bridge_maps_body">Mapy pro OpenVitals: stáhněte mapu oblasti a její výškové dlaždice a předejte je do OpenVitals.</string>
-    <string name="bridge_open_maps">Otevřít mapy</string>
-    <string name="bridge_vertmatch_body">VertMatch: odešlete trénink do svého tréninkového plánu a podívejte se na souhrn tréninku.</string>
-    <string name="bridge_open_vertmatch">Otevřít VertMatch</string>
-    <string name="group_allowed">povoleno</string>
-    <string name="group_not_allowed">nepovoleno</string>
-    <string name="group_ask">Požádat</string>
-    <string name="group_read">Přečíst</string>
-    <string name="table_daily">Denní hodnoty</string>
-    <string name="table_samples">Vzorky</string>
-    <string name="table_sessions">Relace</string>
-    <string name="table_route">Trasa %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d řádek, %3$s</item>
-        <item quantity="few">%2$s: %1$d řádky, %3$s</item>
-        <item quantity="many">%2$s: %1$d řádku, %3$s</item>
-        <item quantity="other">%2$s: %1$d řádků, %3$s</item>
+    <string name="details_technical">Technické podrobnosti</string>
+    <string name="details_open">Rozbaleno</string>
+    <string name="details_closed">Sbaleno</string>
+
+    <string name="home_openvitals_missing">OpenVitals není nainstalovaný, nebo je na spolupráci s OpenBridge příliš starý. Nainstalujte ho nebo aktualizujte, abyste mohli používat mapy a sdílená data.</string>
+    <string name="home_get_openvitals">Získat OpenVitals</string>
+    <string name="home_openvitals_sharing_off">Nainstalováno. Vaše zdravotní data nesdílí, mapy fungují i bez toho.</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">Sdílení je zapnuté. OpenBridge smí číst %1$d z %2$d skupin dat.</item>
+        <item quantity="few">Sdílení je zapnuté. OpenBridge smí číst %1$d z %2$d skupin dat.</item>
+        <item quantity="many">Sdílení je zapnuté. OpenBridge smí číst %1$d z %2$d skupin dat.</item>
+        <item quantity="other">Sdílení je zapnuté. OpenBridge smí číst %1$d z %2$d skupin dat.</item>
     </plurals>
-    <string name="read_history">%1$s, historie od %2$s</string>
-    <string name="read_no_status">bez stavu</string>
-    <string name="read_denied">odepřeno (%1$s)</string>
-    <string name="read_failed">selhalo (%1$s)</string>
-    <string name="read_unavailable">nedostupné</string>
+    <string name="home_for_openvitals">Pro OpenVitals</string>
+    <string name="home_for_openwatch">Pro OpenWatch</string>
+    <string name="home_online_services">Online služby</string>
+    <string name="home_maps">Offline mapy</string>
+    <string name="home_maps_body">Stáhněte mapu oblasti s výškovými daty a předejte je do OpenVitals.</string>
+    <string name="home_maps_downloading">Stahuje se %1$s, %2$d\u00A0%%</string>
+    <string name="home_maps_stopped">%1$s: stahování se zastavilo v průběhu.</string>
+    <string name="home_maps_waiting">Staženo, zatím není v OpenVitals: %1$s</string>
+    <string name="home_shared_body">Podívejte se a vyberte, co smí OpenBridge číst.</string>
+    <string name="home_satellites_off">Vypnuto. Díky nim GPS v hodinkách Huawei určí polohu rychleji.</string>
+    <string name="home_satellites_none_made">Zapnuto. První soubor se vytvoří, až o něj hodinky požádají.</string>
+    <string name="home_satellites_made">Zapnuto. Poslední soubor vytvořen: %1$s</string>
+    <string name="home_predicted_failed">Předpovězené dráhy se nepodařilo připravit: %1$s</string>
+    <string name="home_vertmatch_body">Odešlete trénink do VertMatch a podívejte se na souhrn tréninku.</string>
+
+    <string name="shared_title">Sdílená data</string>
+    <string name="shared_intro">OpenVitals sdílí vaše zdravotní data po skupinách. OpenBridge čte jen skupiny, které povolíte, a co si zde prohlížíte, se nikam neodesílá.</string>
+    <string name="shared_not_used">V této verzi tyto skupiny nepoužívá žádná online služba, takže je povolovat nemusíte.</string>
+    <string name="shared_used_by_vertmatch">VertMatch používá skupinu „Tréninky“ a, pokud to povolíte, i „Trasy tréninků“. Ostatní zatím nic nepoužívá.</string>
+    <string name="shared_refused">Android to nepovolil. Pokud se vás nezeptal, povolte skupinu v nastavení Androidu pro OpenBridge.</string>
+    <string name="shared_take_back">Povolení můžete odebrat v nastavení Androidu, nebo v OpenVitals vypnout veškeré sdílení.</string>
+    <string name="shared_open_app_settings">Otevřít nastavení Androidu pro OpenBridge</string>
+    <string name="group_allowed">Povoleno</string>
+    <string name="group_allow">Povolit</string>
+    <string name="group_allow_named">Povolit: %1$s</string>
+    <string name="bridge_reading_from">Čte se z %1$s</string>
+    <string name="bridge_sharing_status">Stav sdílení: %1$s · verze API %2$s</string>
+
+    <string name="preview_intro">Toto OpenBridge dostává z této skupiny. Data zůstávají na této obrazovce.</string>
+    <string name="preview_daily">Posledních 7 dní, nejnovější hodnota každého údaje</string>
+    <string name="preview_samples">Posledních 24 hodin, nejnovější hodnota každého údaje</string>
+    <string name="preview_sessions">Posledních 30 dní</string>
+    <string name="preview_routes">Nejnovější trasy tréninků</string>
+    <string name="preview_empty">Za tuto dobu tu nic není.</string>
+    <string name="preview_minutes">%1$d min</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d bod</item>
+        <item quantity="few">%1$d body</item>
+        <item quantity="many">%1$d bodu</item>
+        <item quantity="other">%1$d bodů</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="one">a %1$d další</item>
+        <item quantity="few">a %1$d další</item>
+        <item quantity="many">a %1$d dalšího</item>
+        <item quantity="other">a %1$d dalších</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals nedokázal přečíst všechno (%1$s). Některé údaje mohou chybět.</string>
+
     <string name="satellites_title">Satelitní data pro hodinky</string>
     <string name="satellites_body">Když hodinky Huawei připojené k OpenWatch požádají o pomocná data pro GPS, OpenWatch se zeptá zde a OpenBridge stáhne nejnovější veřejné vysílané efemeridy od BKG, německého spolkového úřadu pro kartografii a geodézii (igs.bkg.bund.de), a vytvoří z nich soubor, který hodinky přijmou. Odesílá se jen požadavek na stažení. Soubor se vytváří nejvýše jednou za 15 minut a má asi 2 MB. Každá družice v něm se porovná se svým předchozím vysíláním: jedna, která není na svém místě, se vynechá, a pokud jich je víc, hodinky nedostanou žádný soubor.</string>
     <string name="satellites_none_made">Zatím nebyl vytvořen žádný soubor: vytvoří se, až o něj OpenWatch požádá.</string>
@@ -68,6 +105,7 @@
         <item quantity="many">Poslední sada vytvořena: %2$s, ze souboru Huawei %3$s, %1$d bajtu.</item>
         <item quantity="other">Poslední sada vytvořena: %2$s, ze souboru Huawei %3$s, %1$d bajtů.</item>
     </plurals>
+
     <string name="maps_title">Mapy pro OpenVitals</string>
     <string name="maps_intro">Stáhněte mapu oblasti s výškovými dlaždicemi, které pokrývá, a předejte ji do OpenVitals. OpenVitals nemá přístup k internetu, takže je nemůže stáhnout sám.</string>
     <string name="maps_no_target">Žádný OpenVitals v tomto telefonu zatím mapy nepřijímá. Stahovat můžete i tak; nainstalujte nebo aktualizujte OpenVitals, abyste mu je mohli předat.</string>
@@ -144,6 +182,7 @@
     <string name="maps_error_space">Není dost volného místa: mapa potřebuje %1$s.</string>
     <string name="maps_error_gone">Server už tuto mapu nemá.</string>
     <string name="maps_error_stopped">Zastaveno.</string>
+
     <string name="vertmatch_about">Co to dělá</string>
     <string name="vertmatch_about_body">Odešlete trénink z OpenVitals do svého tréninkového plánu ve VertMatch a podívejte se zde na souhrn tréninku z VertMatch. Když odeslaný trénink smažete v OpenVitals, smaže se i ve VertMatch, až příště otevřete tuto obrazovku.</string>
     <string name="vertmatch_about_privacy">Do VertMatch se odesílá: trénink, který vyberete, jako soubor FIT s časem, tepovou frekvencí, rychlostí, kadencí a, pokud povolíte trasy tréninků, s trasou. Z VertMatch se přijímá: váš cílový závod a tréninková zátěž za posledních sedm dní. Nic jiného se neodesílá a neodešle se nic, dokud neklepnete na Odeslat. Odpojením se přihlášení z tohoto telefonu smaže.</string>
@@ -194,8 +233,8 @@
     <string name="vertmatch_app_stopped">VertMatch vypnul přístup pro OpenBridge.</string>
     <string name="vertmatch_try_later">VertMatch nebyl dostupný. Zkuste to znovu později.</string>
     <string name="vertmatch_not_allowed">Nejprve povolte, aby OpenBridge mohl číst tréninky z OpenVitals.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals nesmí číst Health Connect, když je zavřený. Povolte čtení na pozadí v jeho nastavení sdílení.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect žádá OpenVitals, aby zpomalil. Zkuste to znovu za pár minut.</string>
+    <string name="openvitals_background_read_missing">OpenVitals nesmí číst Health Connect, když je zavřený. Povolte čtení na pozadí v jeho nastavení sdílení.</string>
+    <string name="openvitals_busy">Health Connect žádá OpenVitals, aby zpomalil. Zkuste to znovu za pár minut.</string>
     <string name="vertmatch_workout_gone">OpenVitals už tento trénink nemá.</string>
     <string name="vertmatch_too_large">Soubor tohoto tréninku je větší, než VertMatch přijímá.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals nedokázal vytvořit soubor tohoto tréninku. Zkuste to znovu.</string>

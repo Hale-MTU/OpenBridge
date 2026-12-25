@@ -21,6 +21,9 @@ object OpenVitalsApi {
     /** Every read ran: an empty answer means there is nothing, not that something failed. */
     const val STATUS_OK = "ok"
 
+    /** The switch in OpenVitals' sharing settings is off. */
+    const val STATUS_SHARING_OFF = "sharing_off"
+
     /** A status only a file answer gives: no workout has this id. */
     const val STATUS_NOT_FOUND = "not_found"
 

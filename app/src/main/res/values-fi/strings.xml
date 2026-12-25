@@ -6,6 +6,7 @@
     <string name="action_delete">Poista</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Yritä uudelleen</string>
+
     <string name="group_activity">Aktiivisuus</string>
     <string name="group_workouts">Treenit</string>
     <string name="group_routes">Treenien reitit</string>
@@ -17,36 +18,68 @@
     <string name="group_recovery">Palautuminen</string>
     <string name="group_cycle">Kierto</string>
     <string name="group_sexual_activity">Seksuaalinen aktiivisuus</string>
-    <string name="bridge_no_openvitals">Puhelimessa ei ole OpenVitalsia, jossa on tietojen jakamisen rajapinta. Asenna tai päivitä OpenVitals ja palaa sitten tänne.</string>
-    <string name="bridge_reading_from">Lukee sovelluksesta %1$s</string>
-    <string name="bridge_sharing_status">Jakamisen tila: %1$s · rajapinnan versio %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals ei vastannut.</string>
+    <string name="openvitals_not_answering_reason">OpenVitals ei vastannut: %1$s</string>
     <string name="bridge_sharing_off">Jakaminen on pois päältä OpenVitalsissa. Kytke se ensin päälle siellä.</string>
-    <string name="bridge_ask_all">Pyydä kaikkia ryhmiä</string>
-    <string name="bridge_read_all">Lue kaikki</string>
     <string name="bridge_open_sharing_settings">Avaa OpenVitalsin jakamisasetukset</string>
     <string name="bridge_no_sharing_settings">Tässä OpenVitalsissa ei ole jakamisasetuksia.</string>
-    <string name="bridge_services">Palvelut</string>
-    <string name="bridge_maps_body">Kartat OpenVitalsille: lataa alueen kartta ja sen korkeusruudut ja anna ne OpenVitalsille.</string>
-    <string name="bridge_open_maps">Avaa kartat</string>
-    <string name="bridge_vertmatch_body">VertMatch: lähetä treeni harjoitusohjelmaasi ja katso harjoittelusi yhteenveto.</string>
-    <string name="bridge_open_vertmatch">Avaa VertMatch</string>
-    <string name="group_allowed">sallittu</string>
-    <string name="group_not_allowed">ei sallittu</string>
-    <string name="group_ask">Pyydä</string>
-    <string name="group_read">Lue</string>
-    <string name="table_daily">Päivittäiset arvot</string>
-    <string name="table_samples">Mittaukset</string>
-    <string name="table_sessions">Harjoituskerrat</string>
-    <string name="table_route">Reitti %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d rivi, %3$s</item>
-        <item quantity="other">%2$s: %1$d riviä, %3$s</item>
+    <string name="details_technical">Tekniset tiedot</string>
+    <string name="details_open">Auki</string>
+    <string name="details_closed">Kiinni</string>
+
+    <string name="home_openvitals_missing">OpenVitalsia ei ole asennettu, tai se on liian vanha toimimaan OpenBridgen kanssa. Asenna tai päivitä se, jotta voit käyttää karttoja ja jaettuja tietoja.</string>
+    <string name="home_get_openvitals">Hanki OpenVitals</string>
+    <string name="home_openvitals_sharing_off">Asennettu. Se ei jaa terveystietojasi, ja kartat toimivat ilman sitäkin.</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">Jakaminen on päällä. OpenBridge saa lukea %1$d tietoryhmän %2$d:stä.</item>
+        <item quantity="other">Jakaminen on päällä. OpenBridge saa lukea %1$d tietoryhmää %2$d:stä.</item>
     </plurals>
-    <string name="read_history">%1$s, historia alkaen %2$s</string>
-    <string name="read_no_status">ei tilaa</string>
-    <string name="read_denied">evätty (%1$s)</string>
-    <string name="read_failed">epäonnistui (%1$s)</string>
-    <string name="read_unavailable">ei saatavilla</string>
+    <string name="home_for_openvitals">OpenVitalsille</string>
+    <string name="home_for_openwatch">OpenWatchille</string>
+    <string name="home_online_services">Verkkopalvelut</string>
+    <string name="home_maps">Offline-kartat</string>
+    <string name="home_maps_body">Lataa alueen kartta ja korkeustiedot ja anna ne OpenVitalsille.</string>
+    <string name="home_maps_downloading">Ladataan: %1$s, %2$d%%</string>
+    <string name="home_maps_stopped">%1$s: lataus pysähtyi kesken.</string>
+    <string name="home_maps_waiting">Ladattu, ei vielä OpenVitalsissa: %1$s</string>
+    <string name="home_shared_body">Katso ja valitse, mitä OpenBridge saa lukea.</string>
+    <string name="home_satellites_off">Pois päältä. Auttaa Huawei-kellon GPS:ää löytämään sijaintinsa nopeammin.</string>
+    <string name="home_satellites_none_made">Päällä. Ensimmäinen tiedosto tehdään, kun kello pyytää.</string>
+    <string name="home_satellites_made">Päällä. Viimeisin tiedosto tehty: %1$s</string>
+    <string name="home_predicted_failed">Ennustetut radat epäonnistuivat: %1$s</string>
+    <string name="home_vertmatch_body">Lähetä treeni osaksi harjoitteluasi ja katso harjoittelusi yhteenveto.</string>
+
+    <string name="shared_title">Jaetut tiedot</string>
+    <string name="shared_intro">OpenVitals jakaa terveystietosi ryhminä. OpenBridge lukee vain sallimasi ryhmät, eikä täällä katsomiasi tietoja lähetetä minnekään.</string>
+    <string name="shared_not_used">Mikään verkkopalvelu ei käytä ryhmiä tässä versiossa, joten sinun ei tarvitse sallia niistä yhtäkään.</string>
+    <string name="shared_used_by_vertmatch">VertMatch käyttää ryhmää ”Treenit” ja, jos sallit sen, ryhmää ”Treenien reitit”. Muita ei vielä käytä mikään.</string>
+    <string name="shared_refused">Android ei sallinut sitä. Jos sinulta ei kysytty, salli ryhmä OpenBridgen Android-asetuksissa.</string>
+    <string name="shared_take_back">Peru lupa Androidin asetuksissa tai kytke kaikki jakaminen pois päältä OpenVitalsissa.</string>
+    <string name="shared_open_app_settings">Avaa OpenBridgen Android-asetukset</string>
+    <string name="group_allowed">Sallittu</string>
+    <string name="group_allow">Salli</string>
+    <string name="group_allow_named">Salli: %1$s</string>
+    <string name="bridge_reading_from">Lukee sovelluksesta %1$s</string>
+    <string name="bridge_sharing_status">Jakamisen tila: %1$s · rajapinnan versio %2$s</string>
+
+    <string name="preview_intro">Nämä tiedot OpenBridge saa tästä ryhmästä. Ne pysyvät tässä näkymässä.</string>
+    <string name="preview_daily">Viimeiset 7 päivää, uusin arvo kustakin</string>
+    <string name="preview_samples">Viimeiset 24 tuntia, uusin arvo kustakin</string>
+    <string name="preview_sessions">Viimeiset 30 päivää</string>
+    <string name="preview_routes">Uusimmat treenien reitit</string>
+    <string name="preview_empty">Ei mitään tältä ajalta.</string>
+    <string name="preview_minutes">%1$d min</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d piste</item>
+        <item quantity="other">%1$d pistettä</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="one">ja vielä %1$d</item>
+        <item quantity="other">ja vielä %1$d</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals ei voinut lukea kaikkea (%1$s). Jotain saattaa puuttua.</string>
+
     <string name="satellites_title">Satelliittitiedot kelloille</string>
     <string name="satellites_body">Kun OpenWatchiin yhdistetty Huawei-kello pyytää GPS-aputietoja, OpenWatch kysyy niitä täältä, ja OpenBridge lataa uusimmat julkiset lähetetyt efemeridit Saksan liittovaltion kartografia- ja geodesiavirastolta BKG:ltä (igs.bkg.bund.de) ja tekee niistä tiedoston, jonka kello hyväksyy. Vain latauspyyntö lähetetään. Tiedosto tehdään enintään 15 minuutin välein, ja se on noin 2 Mt. Jokaista satelliittia verrataan sen edelliseen lähetykseen: yksi väärässä paikassa oleva jätetään pois, ja jos niitä on useita, kello ei saa tiedostoa.</string>
     <string name="satellites_none_made">Tiedostoa ei ole vielä tehty: se tehdään, kun OpenWatch pyytää.</string>
@@ -62,6 +95,7 @@
         <item quantity="one">Viimeisin sarja tehty: %2$s, Huawein tiedostosta %3$s, %1$d tavu.</item>
         <item quantity="other">Viimeisin sarja tehty: %2$s, Huawein tiedostosta %3$s, %1$d tavua.</item>
     </plurals>
+
     <string name="maps_title">Kartat OpenVitalsille</string>
     <string name="maps_intro">Lataa alueen kartta ja sen kattamat korkeusruudut ja anna ne OpenVitalsille. OpenVitalsilla ei ole internetyhteyttä, joten se ei voi ladata niitä itse.</string>
     <string name="maps_no_target">Mikään tämän puhelimen OpenVitals ei vielä ota vastaan karttoja. Voit silti ladata niitä; asenna tai päivitä OpenVitals, jotta voit antaa ne sille.</string>
@@ -128,6 +162,7 @@
     <string name="maps_error_space">Vapaata tilaa ei ole tarpeeksi: kartta tarvitsee %1$s.</string>
     <string name="maps_error_gone">Palvelimella ei ole enää tätä karttaa.</string>
     <string name="maps_error_stopped">Pysäytetty.</string>
+
     <string name="vertmatch_about">Mitä tämä tekee</string>
     <string name="vertmatch_about_body">Lähetä treeni OpenVitalsista VertMatch-harjoitusohjelmaasi ja katso VertMatch-harjoittelusi yhteenveto täällä. Kun poistat lähetetyn treenin OpenVitalsista, se poistetaan myös VertMatchista, kun seuraavan kerran avaat tämän näytön.</string>
     <string name="vertmatch_about_privacy">VertMatchiin lähetetään: valitsemasi treeni FIT-tiedostona, jossa on sen aika, syke, nopeus, askeltiheys ja, jos sallit treenien reitit, sen reitti. VertMatchista vastaanotetaan: tavoitekisasi ja viimeisten seitsemän päivän harjoituskuormasi. Mitään muuta ei lähetetä, eikä mitään lähetetä, ennen kuin napautat Lähetä. Yhteyden katkaiseminen poistaa kirjautumisen tästä puhelimesta.</string>
@@ -178,8 +213,8 @@
     <string name="vertmatch_app_stopped">VertMatch on poistanut OpenBridgen käyttöoikeuden käytöstä.</string>
     <string name="vertmatch_try_later">VertMatchiin ei saatu yhteyttä. Yritä myöhemmin uudelleen.</string>
     <string name="vertmatch_not_allowed">Salli ensin OpenBridgen lukea treenejä OpenVitalsista.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals ei saa lukea Health Connectia, kun se on suljettu. Salli lukeminen taustalla sen jakamisasetuksissa.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect pyytää OpenVitalsia hidastamaan. Yritä uudelleen muutaman minuutin kuluttua.</string>
+    <string name="openvitals_background_read_missing">OpenVitals ei saa lukea Health Connectia, kun se on suljettu. Salli lukeminen taustalla sen jakamisasetuksissa.</string>
+    <string name="openvitals_busy">Health Connect pyytää OpenVitalsia hidastamaan. Yritä uudelleen muutaman minuutin kuluttua.</string>
     <string name="vertmatch_workout_gone">OpenVitalsissa ei ole enää tätä treeniä.</string>
     <string name="vertmatch_too_large">Tämän treenin tiedosto on suurempi kuin VertMatch hyväksyy.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals ei voinut luoda tämän treenin tiedostoa. Yritä uudelleen.</string>

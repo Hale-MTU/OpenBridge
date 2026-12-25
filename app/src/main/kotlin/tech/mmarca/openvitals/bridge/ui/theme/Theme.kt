@@ -91,6 +91,7 @@ internal val LightColorScheme = lightColorScheme(
 fun OpenBridgeTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (isSystemInDarkTheme()) DarkColorScheme else LightColorScheme,
+        typography = AppTypography,
         content = content,
     )
 }

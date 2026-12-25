@@ -9,8 +9,8 @@ The maps are Mapsforge maps from the mirror of Hochschule Esslingen; map data ©
 What OpenVitals shares
 
 - In OpenVitals, turn on Settings, Share with other apps.
-- In OpenBridge, allow the kinds of data you want it to read. Android asks you about each one on its own: activity, workouts, workout routes, sleep, heart, vitals, body, nutrition, recovery, cycle and sexual activity.
-- OpenBridge shows what comes back, so you can check that sharing works. It sends none of it anywhere.
+- In OpenBridge, open Shared data and allow the kinds of data you want it to read. Android asks you about each one on its own: activity, workouts, workout routes, sleep, heart, vitals, body, nutrition, recovery, cycle and sexual activity.
+- Tap a kind you allowed to see its latest values. OpenBridge sends none of it anywhere.
 
 There is no OpenBridge account, no ads and no analytics.
 

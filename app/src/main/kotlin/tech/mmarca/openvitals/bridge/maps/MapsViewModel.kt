@@ -52,7 +52,28 @@ data class DownloadState(
     val running: Boolean,
     val error: MapsError? = null,
     val missingTiles: Int = 0,
-)
+) {
+    companion object {
+        /** Null for a download the user cancelled. */
+        fun of(info: WorkInfo): DownloadState? {
+            val stem = info.tags.firstOrNull { it.startsWith(MapDownloadWorker.StemTag) }
+                ?.removePrefix(MapDownloadWorker.StemTag)
+                .orEmpty()
+            return when (info.state) {
+                WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED, WorkInfo.State.RUNNING ->
+                    DownloadState(MapDownloadProgress.from(info.progress, stem), running = true)
+                WorkInfo.State.SUCCEEDED -> DownloadState(
+                    MapDownloadProgress(stem = stem),
+                    running = false,
+                    missingTiles = info.outputData.getInt(MapDownloadWorker.KeyMissingTiles, 0),
+                )
+                WorkInfo.State.FAILED ->
+                    DownloadState(MapDownloadProgress(stem = stem), running = false, error = MapsError.from(info.outputData))
+                WorkInfo.State.CANCELLED -> null
+            }
+        }
+    }
+}
 
 data class MapsUiState(
     val folder: String = "",
@@ -293,29 +314,10 @@ class MapsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun onWork(info: WorkInfo?) {
-        if (info == null) {
-            _state.update { it.copy(download = null) }
-            return
-        }
-        val stem = info.tags.firstOrNull { it.startsWith(MapDownloadWorker.StemTag) }
-            ?.removePrefix(MapDownloadWorker.StemTag)
-            .orEmpty()
-        val download = when (info.state) {
-            WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED, WorkInfo.State.RUNNING ->
-                DownloadState(MapDownloadProgress.from(info.progress, stem), running = true)
-            WorkInfo.State.SUCCEEDED ->
-                DownloadState(
-                    MapDownloadProgress(stem = stem),
-                    running = false,
-                    missingTiles = info.outputData.getInt(MapDownloadWorker.KeyMissingTiles, 0),
-                )
-            WorkInfo.State.FAILED ->
-                DownloadState(MapDownloadProgress(stem = stem), running = false, error = MapsError.from(info.outputData))
-            WorkInfo.State.CANCELLED -> null
-        }
+        val download = info?.let(DownloadState::of)
         _state.update { it.copy(download = download) }
         // Progress comes many times a second: read the disk again only when the state changes.
-        if (info.state != lastWorkState) {
+        if (info != null && info.state != lastWorkState) {
             lastWorkState = info.state
             refresh()
         }

@@ -6,6 +6,7 @@
     <string name="action_delete">削除</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">再試行</string>
+
     <string name="group_activity">アクティビティ</string>
     <string name="group_workouts">ワークアウト</string>
     <string name="group_routes">ワークアウトのルート</string>
@@ -17,35 +18,65 @@
     <string name="group_recovery">回復</string>
     <string name="group_cycle">周期</string>
     <string name="group_sexual_activity">性行為</string>
-    <string name="bridge_no_openvitals">データ共有 API に対応した OpenVitals がインストールされていません。OpenVitals をインストールまたは更新してから、ここに戻ってください。</string>
-    <string name="bridge_reading_from">読み取り元: %1$s</string>
-    <string name="bridge_sharing_status">共有の状態: %1$s · API バージョン %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals が応答しませんでした。</string>
+    <string name="openvitals_not_answering_reason">OpenVitals が応答しませんでした: %1$s</string>
     <string name="bridge_sharing_off">OpenVitals で共有がオフになっています。先に OpenVitals でオンにしてください。</string>
-    <string name="bridge_ask_all">すべてのグループの許可を求める</string>
-    <string name="bridge_read_all">すべて読み取る</string>
     <string name="bridge_open_sharing_settings">OpenVitals の共有設定を開く</string>
     <string name="bridge_no_sharing_settings">この OpenVitals には共有設定がありません。</string>
-    <string name="bridge_services">サービス</string>
-    <string name="bridge_maps_body">OpenVitals 用の地図: 地域の地図と標高タイルをダウンロードして、OpenVitals に渡します。</string>
-    <string name="bridge_open_maps">地図を開く</string>
-    <string name="bridge_vertmatch_body">VertMatch: ワークアウトをトレーニングに送信し、トレーニングの概要を確認できます。</string>
-    <string name="bridge_open_vertmatch">VertMatch を開く</string>
-    <string name="group_allowed">許可済み</string>
-    <string name="group_not_allowed">未許可</string>
-    <string name="group_ask">許可を求める</string>
-    <string name="group_read">読み取る</string>
-    <string name="table_daily">日ごとの値</string>
-    <string name="table_samples">測定値</string>
-    <string name="table_sessions">セッション</string>
-    <string name="table_route">ルート %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="other">%2$s: %1$d 行、%3$s</item>
+    <string name="details_technical">技術的な詳細</string>
+    <string name="details_open">開いています</string>
+    <string name="details_closed">閉じています</string>
+
+    <string name="home_openvitals_missing">OpenVitals がインストールされていないか、古すぎて OpenBridge と連携できません。地図と共有データを使うには、OpenVitals をインストールまたは更新してください。</string>
+    <string name="home_get_openvitals">OpenVitals を入手</string>
+    <string name="home_openvitals_sharing_off">インストール済み。健康データは共有されていませんが、地図は共有なしで使えます。</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="other">共有はオンです。OpenBridge は %2$d 個のデータグループのうち %1$d 個を読み取れます。</item>
     </plurals>
-    <string name="read_history">%1$s、履歴の開始日 %2$s</string>
-    <string name="read_no_status">状態なし</string>
-    <string name="read_denied">拒否されました (%1$s)</string>
-    <string name="read_failed">失敗しました (%1$s)</string>
-    <string name="read_unavailable">利用できません</string>
+    <string name="home_for_openvitals">OpenVitals 用</string>
+    <string name="home_for_openwatch">OpenWatch 用</string>
+    <string name="home_online_services">オンラインサービス</string>
+    <string name="home_maps">オフライン地図</string>
+    <string name="home_maps_body">地域の地図と標高データをダウンロードして、OpenVitals に渡します。</string>
+    <string name="home_maps_downloading">%1$s をダウンロード中、%2$d%%</string>
+    <string name="home_maps_stopped">%1$s: ダウンロードが途中で止まりました。</string>
+    <string name="home_maps_waiting">ダウンロード済み、OpenVitals にはまだありません: %1$s</string>
+    <string name="home_shared_body">OpenBridge が読み取れるデータを確認して選べます。</string>
+    <string name="home_satellites_off">オフ。Huawei のウォッチの GPS が現在地を早く見つけられるようにします。</string>
+    <string name="home_satellites_none_made">オン。最初のファイルは、ウォッチが要求したときに作成されます。</string>
+    <string name="home_satellites_made">オン。前回のファイル作成: %1$s</string>
+    <string name="home_predicted_failed">予測軌道を作成できませんでした: %1$s</string>
+    <string name="home_vertmatch_body">ワークアウトをトレーニングに送信し、トレーニングの概要を確認できます。</string>
+
+    <string name="shared_title">共有データ</string>
+    <string name="shared_intro">OpenVitals は健康データをグループに分けて共有します。OpenBridge が読み取るのは許可したグループだけです。ここで見る内容は、どこにも送信されません。</string>
+    <string name="shared_not_used">このバージョンには、これらのグループを使うオンラインサービスがないため、許可する必要はありません。</string>
+    <string name="shared_used_by_vertmatch">VertMatch は「ワークアウト」を使い、許可した場合は「ワークアウトのルート」も使います。ほかのグループはまだ何にも使われていません。</string>
+    <string name="shared_refused">Android で許可されませんでした。確認の画面が表示されなかった場合は、Android の OpenBridge の設定でこのグループを許可してください。</string>
+    <string name="shared_take_back">許可は Android の設定で取り消せます。OpenVitals ですべての共有をオフにすることもできます。</string>
+    <string name="shared_open_app_settings">Android の OpenBridge の設定を開く</string>
+    <string name="group_allowed">許可済み</string>
+    <string name="group_allow">許可</string>
+    <string name="group_allow_named">%1$sを許可</string>
+    <string name="bridge_reading_from">読み取り元: %1$s</string>
+    <string name="bridge_sharing_status">共有の状態: %1$s · API バージョン %2$s</string>
+
+    <string name="preview_intro">OpenBridge がこのグループから受け取る内容です。この画面に表示されるだけです。</string>
+    <string name="preview_daily">過去 7 日間、各項目の最新</string>
+    <string name="preview_samples">過去 24 時間、各項目の最新</string>
+    <string name="preview_sessions">過去 30 日間</string>
+    <string name="preview_routes">最近のワークアウトのルート</string>
+    <string name="preview_empty">この期間のデータはありません。</string>
+    <string name="preview_minutes">%1$d 分</string>
+    <plurals name="preview_points">
+        <item quantity="other">%1$d ポイント</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="other">ほか %1$d 件</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals は一部のデータを読み取れませんでした (%1$s)。表示されていないものがあるかもしれません。</string>
+
     <string name="satellites_title">ウォッチ用の衛星データ</string>
     <string name="satellites_body">OpenWatch に接続した Huawei のウォッチが GPS の補助データを要求すると、OpenWatch がここに問い合わせます。OpenBridge はドイツ連邦地図測地庁 BKG (igs.bkg.bund.de) から最新の公開放送暦をダウンロードし、ウォッチが受け取るファイルに変換します。送信されるのはダウンロードの要求だけです。ファイルの作成は多くても 15 分に 1 回で、1 つ約 2 MB です。各衛星は前回の放送と照合されます。1 機だけ位置がずれている場合はその衛星を除き、複数の衛星がずれている場合はウォッチにファイルを渡しません。</string>
     <string name="satellites_none_made">ファイルはまだ作成されていません。OpenWatch が要求したときに作成されます。</string>
@@ -59,6 +90,7 @@
     <plurals name="predicted_made">
         <item quantity="other">最後のセットの作成: %2$s、Huawei のファイル %3$s から、%1$d バイト。</item>
     </plurals>
+
     <string name="maps_title">OpenVitals 用の地図</string>
     <string name="maps_intro">地域の地図と、その範囲の標高タイルをダウンロードして、OpenVitals に渡します。OpenVitals はインターネットに接続できないため、自分ではダウンロードできません。</string>
     <string name="maps_no_target">このスマートフォンには、地図を受け取れる OpenVitals がまだありません。ダウンロードはできます。地図を渡すには、OpenVitals をインストールまたは更新してください。</string>
@@ -120,6 +152,7 @@
     <string name="maps_error_space">空き容量が足りません。この地図には %1$s 必要です。</string>
     <string name="maps_error_gone">この地図はサーバーにもうありません。</string>
     <string name="maps_error_stopped">停止しました。</string>
+
     <string name="vertmatch_about">できること</string>
     <string name="vertmatch_about_body">OpenVitals のワークアウトを VertMatch のトレーニングに送信し、VertMatch のトレーニングの概要をここで確認できます。送信したワークアウトを OpenVitals で削除すると、次にこの画面を開いたときに VertMatch からも削除されます。</string>
     <string name="vertmatch_about_privacy">VertMatch に送信するもの: 選んだワークアウト。時刻、心拍数、速度、ケイデンス、およびワークアウトのルートを許可している場合はルートを含む FIT ファイルとして送信します。VertMatch から受信するもの: 目標レースと、過去 7 日間のトレーニング負荷。それ以外は送信されず、送信ボタンをタップするまで何も送信されません。接続を解除すると、ログイン情報がこのスマートフォンから削除されます。</string>
@@ -170,8 +203,8 @@
     <string name="vertmatch_app_stopped">VertMatch が OpenBridge のアクセスをオフにしました。</string>
     <string name="vertmatch_try_later">VertMatch に接続できませんでした。後でもう一度お試しください。</string>
     <string name="vertmatch_not_allowed">先に、OpenBridge が OpenVitals のワークアウトを読み取ることを許可してください。</string>
-    <string name="vertmatch_background_read_missing">OpenVitals は、閉じているときに Health Connect を読み取れません。OpenVitals の共有設定でバックグラウンドでの読み取りを許可してください。</string>
-    <string name="vertmatch_openvitals_busy">Health Connect が OpenVitals の読み取りを制限しています。数分後にもう一度お試しください。</string>
+    <string name="openvitals_background_read_missing">OpenVitals は、閉じているときに Health Connect を読み取れません。OpenVitals の共有設定でバックグラウンドでの読み取りを許可してください。</string>
+    <string name="openvitals_busy">Health Connect が OpenVitals の読み取りを制限しています。数分後にもう一度お試しください。</string>
     <string name="vertmatch_workout_gone">このワークアウトは OpenVitals にもうありません。</string>
     <string name="vertmatch_too_large">このワークアウトのファイルは、VertMatch の上限サイズを超えています。</string>
     <string name="vertmatch_openvitals_failed">OpenVitals はこのワークアウトのファイルを作成できませんでした。もう一度お試しください。</string>

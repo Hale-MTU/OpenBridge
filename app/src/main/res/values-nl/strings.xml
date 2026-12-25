@@ -6,6 +6,7 @@
     <string name="action_delete">Verwijderen</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Opnieuw proberen</string>
+
     <string name="group_activity">Activiteit</string>
     <string name="group_workouts">Trainingen</string>
     <string name="group_routes">Trainingsroutes</string>
@@ -17,36 +18,68 @@
     <string name="group_recovery">Herstel</string>
     <string name="group_cycle">Cyclus</string>
     <string name="group_sexual_activity">Seksuele activiteit</string>
-    <string name="bridge_no_openvitals">Er is geen OpenVitals met de API voor het delen van gegevens geïnstalleerd. Installeer of update OpenVitals en kom dan terug.</string>
-    <string name="bridge_reading_from">Leest uit %1$s</string>
-    <string name="bridge_sharing_status">Status van delen: %1$s · API-versie %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals heeft niet geantwoord.</string>
+    <string name="openvitals_not_answering_reason">OpenVitals heeft niet geantwoord: %1$s</string>
     <string name="bridge_sharing_off">Delen staat uit in OpenVitals. Zet het eerst daar aan.</string>
-    <string name="bridge_ask_all">Alle groepen vragen</string>
-    <string name="bridge_read_all">Alles lezen</string>
     <string name="bridge_open_sharing_settings">Deelinstellingen van OpenVitals openen</string>
     <string name="bridge_no_sharing_settings">Deze OpenVitals heeft geen deelinstellingen.</string>
-    <string name="bridge_services">Diensten</string>
-    <string name="bridge_maps_body">Kaarten voor OpenVitals: download de kaart van een regio en de bijbehorende hoogtetegels, en geef ze door aan OpenVitals.</string>
-    <string name="bridge_open_maps">Kaarten openen</string>
-    <string name="bridge_vertmatch_body">VertMatch: stuur een training naar je trainingsschema en bekijk je trainingsoverzicht.</string>
-    <string name="bridge_open_vertmatch">VertMatch openen</string>
-    <string name="group_allowed">toegestaan</string>
-    <string name="group_not_allowed">niet toegestaan</string>
-    <string name="group_ask">Vragen</string>
-    <string name="group_read">Lezen</string>
-    <string name="table_daily">Dagwaarden</string>
-    <string name="table_samples">Metingen</string>
-    <string name="table_sessions">Sessies</string>
-    <string name="table_route">Route %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d rij, %3$s</item>
-        <item quantity="other">%2$s: %1$d rijen, %3$s</item>
+    <string name="details_technical">Technische details</string>
+    <string name="details_open">Geopend</string>
+    <string name="details_closed">Gesloten</string>
+
+    <string name="home_openvitals_missing">OpenVitals is niet geïnstalleerd of is te oud om met OpenBridge te werken. Installeer of update het om kaarten en gedeelde gegevens te gebruiken.</string>
+    <string name="home_get_openvitals">OpenVitals downloaden</string>
+    <string name="home_openvitals_sharing_off">Geïnstalleerd. Het deelt je gezondheidsgegevens niet, en kaarten werken ook zonder dat.</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">Delen staat aan. OpenBridge mag %1$d van de %2$d gegevensgroepen lezen.</item>
+        <item quantity="other">Delen staat aan. OpenBridge mag %1$d van de %2$d gegevensgroepen lezen.</item>
     </plurals>
-    <string name="read_history">%1$s, geschiedenis vanaf %2$s</string>
-    <string name="read_no_status">geen status</string>
-    <string name="read_denied">geweigerd (%1$s)</string>
-    <string name="read_failed">mislukt (%1$s)</string>
-    <string name="read_unavailable">niet beschikbaar</string>
+    <string name="home_for_openvitals">Voor OpenVitals</string>
+    <string name="home_for_openwatch">Voor OpenWatch</string>
+    <string name="home_online_services">Online diensten</string>
+    <string name="home_maps">Offline kaarten</string>
+    <string name="home_maps_body">Download de kaart en de hoogtegegevens van een regio en geef ze door aan OpenVitals.</string>
+    <string name="home_maps_downloading">%1$s downloaden, %2$d%%</string>
+    <string name="home_maps_stopped">%1$s: de download is halverwege gestopt.</string>
+    <string name="home_maps_waiting">Gedownload, nog niet in OpenVitals: %1$s</string>
+    <string name="home_shared_body">Bekijk en kies wat OpenBridge mag lezen.</string>
+    <string name="home_satellites_off">Uit. Helpt de gps van een Huawei-horloge de positie sneller te vinden.</string>
+    <string name="home_satellites_none_made">Aan. Het eerste bestand wordt gemaakt als een horloge erom vraagt.</string>
+    <string name="home_satellites_made">Aan. Laatste bestand gemaakt: %1$s</string>
+    <string name="home_predicted_failed">Voorspelde banen mislukt: %1$s</string>
+    <string name="home_vertmatch_body">Stuur een training naar VertMatch en bekijk je trainingsoverzicht.</string>
+
+    <string name="shared_title">Gedeelde gegevens</string>
+    <string name="shared_intro">OpenVitals deelt je gezondheidsgegevens in groepen. OpenBridge leest alleen de groepen die je toestaat, en wat je hier bekijkt wordt nergens naartoe gestuurd.</string>
+    <string name="shared_not_used">In deze versie gebruikt geen enkele online dienst deze groepen, dus je hoeft er geen toe te staan.</string>
+    <string name="shared_used_by_vertmatch">VertMatch gebruikt “Trainingen” en, als je het toestaat, “Trainingsroutes”. De andere groepen worden nog niet gebruikt.</string>
+    <string name="shared_refused">Android heeft het niet toegestaan. Als je niets is gevraagd, sta de groep dan toe in de Android-instellingen voor OpenBridge.</string>
+    <string name="shared_take_back">Je kunt een toestemming weer intrekken in de Android-instellingen, of het delen helemaal uitzetten in OpenVitals.</string>
+    <string name="shared_open_app_settings">Android-instellingen voor OpenBridge openen</string>
+    <string name="group_allowed">Toegestaan</string>
+    <string name="group_allow">Toestaan</string>
+    <string name="group_allow_named">%1$s toestaan</string>
+    <string name="bridge_reading_from">Leest uit %1$s</string>
+    <string name="bridge_sharing_status">Status van delen: %1$s · API-versie %2$s</string>
+
+    <string name="preview_intro">Dit krijgt OpenBridge uit deze groep. Het blijft op dit scherm.</string>
+    <string name="preview_daily">Laatste 7 dagen, telkens de nieuwste waarde</string>
+    <string name="preview_samples">Laatste 24 uur, telkens de nieuwste waarde</string>
+    <string name="preview_sessions">Laatste 30 dagen</string>
+    <string name="preview_routes">Nieuwste trainingsroutes</string>
+    <string name="preview_empty">Niets in deze periode.</string>
+    <string name="preview_minutes">%1$d min</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d punt</item>
+        <item quantity="other">%1$d punten</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="one">en nog %1$d</item>
+        <item quantity="other">en nog %1$d</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals kon niet alles lezen (%1$s). Er ontbreekt misschien iets.</string>
+
     <string name="satellites_title">Satellietgegevens voor horloges</string>
     <string name="satellites_body">Als een Huawei-horloge dat met OpenWatch is verbonden om GPS-hulpgegevens vraagt, vraagt OpenWatch die hier, en downloadt OpenBridge de nieuwste openbare uitgezonden efemeriden van het BKG, het Duitse federale agentschap voor cartografie en geodesie (igs.bkg.bund.de), en maakt er het bestand van dat het horloge aanneemt. Alleen het downloadverzoek wordt verstuurd. Er wordt hooguit elke 15 minuten een bestand gemaakt, van ongeveer 2 MB per stuk. Elke satelliet erin wordt vergeleken met zijn vorige uitzending: één die niet op zijn plaats staat wordt weggelaten, en bij meerdere krijgt het horloge geen bestand.</string>
     <string name="satellites_none_made">Nog geen bestand gemaakt: dat gebeurt als OpenWatch erom vraagt.</string>
@@ -62,6 +95,7 @@
         <item quantity="one">Laatste set gemaakt: %2$s, uit Huawei\'s bestand %3$s, %1$d byte.</item>
         <item quantity="other">Laatste set gemaakt: %2$s, uit Huawei\'s bestand %3$s, %1$d bytes.</item>
     </plurals>
+
     <string name="maps_title">Kaarten voor OpenVitals</string>
     <string name="maps_intro">Download de kaart van een regio, met de hoogtetegels die erbij horen, en geef hem door aan OpenVitals. OpenVitals heeft geen internettoegang en kan ze dus niet zelf downloaden.</string>
     <string name="maps_no_target">Geen enkele OpenVitals op deze telefoon neemt al kaarten aan. Je kunt wel downloaden; installeer of update OpenVitals om ze door te geven.</string>
@@ -128,6 +162,7 @@
     <string name="maps_error_space">Niet genoeg vrije ruimte: de kaart heeft %1$s nodig.</string>
     <string name="maps_error_gone">De server heeft deze kaart niet meer.</string>
     <string name="maps_error_stopped">Gestopt.</string>
+
     <string name="vertmatch_about">Wat dit doet</string>
     <string name="vertmatch_about_body">Stuur een training uit OpenVitals naar je VertMatch-trainingsschema en bekijk hier je VertMatch-trainingsoverzicht. Als je een verstuurde training in OpenVitals verwijdert, wordt die ook op VertMatch verwijderd, de volgende keer dat je dit scherm opent.</string>
     <string name="vertmatch_about_privacy">Naar VertMatch gestuurd: de training die je kiest, als FIT-bestand met de tijd, hartslag, snelheid, cadans en, als je trainingsroutes toestaat, de route. Van VertMatch ontvangen: je doelwedstrijd en je trainingsbelasting van de laatste zeven dagen. Er wordt niets anders verstuurd, en er wordt niets verstuurd tot je op Sturen tikt. Als je de verbinding verbreekt, worden de aanmeldgegevens van deze telefoon verwijderd.</string>
@@ -178,8 +213,8 @@
     <string name="vertmatch_app_stopped">VertMatch heeft de toegang voor OpenBridge uitgeschakeld.</string>
     <string name="vertmatch_try_later">VertMatch was niet bereikbaar. Probeer het later opnieuw.</string>
     <string name="vertmatch_not_allowed">Sta eerst toe dat OpenBridge trainingen uit OpenVitals leest.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals mag Health Connect niet lezen terwijl het gesloten is. Sta lezen op de achtergrond toe in de deelinstellingen.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect vraagt OpenVitals het rustiger aan te doen. Probeer het over een paar minuten opnieuw.</string>
+    <string name="openvitals_background_read_missing">OpenVitals mag Health Connect niet lezen terwijl het gesloten is. Sta lezen op de achtergrond toe in de deelinstellingen.</string>
+    <string name="openvitals_busy">Health Connect vraagt OpenVitals het rustiger aan te doen. Probeer het over een paar minuten opnieuw.</string>
     <string name="vertmatch_workout_gone">OpenVitals heeft deze training niet meer.</string>
     <string name="vertmatch_too_large">Het bestand van deze training is groter dan VertMatch accepteert.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals kon het bestand van deze training niet maken. Probeer het opnieuw.</string>

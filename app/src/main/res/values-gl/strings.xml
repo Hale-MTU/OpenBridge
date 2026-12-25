@@ -6,6 +6,7 @@
     <string name="action_delete">Eliminar</string>
     <string name="action_ok">Aceptar</string>
     <string name="action_try_again">Tentar de novo</string>
+
     <string name="group_activity">Actividade</string>
     <string name="group_workouts">Adestramentos</string>
     <string name="group_routes">Rutas de adestramento</string>
@@ -17,36 +18,68 @@
     <string name="group_recovery">Recuperación</string>
     <string name="group_cycle">Ciclo</string>
     <string name="group_sexual_activity">Actividade sexual</string>
-    <string name="bridge_no_openvitals">Non hai ningún OpenVitals coa API para compartir datos. Instala ou actualiza OpenVitals e volve aquí.</string>
-    <string name="bridge_reading_from">Lendo de %1$s</string>
-    <string name="bridge_sharing_status">Estado do uso compartido: %1$s · versión da API %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals non respondeu.</string>
+    <string name="openvitals_not_answering_reason">OpenVitals non respondeu: %1$s</string>
     <string name="bridge_sharing_off">OpenVitals non está a compartir datos. Actívao alí primeiro.</string>
-    <string name="bridge_ask_all">Pedir todos os grupos</string>
-    <string name="bridge_read_all">Ler todo</string>
     <string name="bridge_open_sharing_settings">Abrir os axustes para compartir de OpenVitals</string>
     <string name="bridge_no_sharing_settings">Este OpenVitals non ten axustes para compartir.</string>
-    <string name="bridge_services">Servizos</string>
-    <string name="bridge_maps_body">Mapas para OpenVitals: descarga o mapa dunha rexión e as súas teselas de elevación, e pásaos a OpenVitals.</string>
-    <string name="bridge_open_maps">Abrir mapas</string>
-    <string name="bridge_vertmatch_body">VertMatch: envía un adestramento ao teu plan e consulta o teu resumo de adestramento.</string>
-    <string name="bridge_open_vertmatch">Abrir VertMatch</string>
-    <string name="group_allowed">permitido</string>
-    <string name="group_not_allowed">non permitido</string>
-    <string name="group_ask">Pedir</string>
-    <string name="group_read">Ler</string>
-    <string name="table_daily">Valores diarios</string>
-    <string name="table_samples">Mostras</string>
-    <string name="table_sessions">Sesións</string>
-    <string name="table_route">Ruta %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d fila, %3$s</item>
-        <item quantity="other">%2$s: %1$d filas, %3$s</item>
+    <string name="details_technical">Detalles técnicos</string>
+    <string name="details_open">Aberto</string>
+    <string name="details_closed">Pechado</string>
+
+    <string name="home_openvitals_missing">OpenVitals non está instalado ou é antigo de máis para funcionar con OpenBridge. Instálao ou actualízao para usar os mapas e os datos compartidos.</string>
+    <string name="home_get_openvitals">Obter OpenVitals</string>
+    <string name="home_openvitals_sharing_off">Instalado. Non comparte os teus datos de saúde, pero os mapas funcionan igualmente.</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">O uso compartido está activado. OpenBridge pode ler %1$d de %2$d grupos de datos.</item>
+        <item quantity="other">O uso compartido está activado. OpenBridge pode ler %1$d de %2$d grupos de datos.</item>
     </plurals>
-    <string name="read_history">%1$s, historial desde %2$s</string>
-    <string name="read_no_status">sen estado</string>
-    <string name="read_denied">denegado (%1$s)</string>
-    <string name="read_failed">fallou (%1$s)</string>
-    <string name="read_unavailable">non dispoñible</string>
+    <string name="home_for_openvitals">Para OpenVitals</string>
+    <string name="home_for_openwatch">Para OpenWatch</string>
+    <string name="home_online_services">Servizos en liña</string>
+    <string name="home_maps">Mapas sen conexión</string>
+    <string name="home_maps_body">Descarga o mapa dunha rexión e a súa elevación, e pásaos a OpenVitals.</string>
+    <string name="home_maps_downloading">Descargando %1$s, %2$d%%</string>
+    <string name="home_maps_stopped">%1$s: a descarga detívose a medias.</string>
+    <string name="home_maps_waiting">Descargado, aínda sen pasar a OpenVitals: %1$s</string>
+    <string name="home_shared_body">Consulta e escolle o que pode ler OpenBridge.</string>
+    <string name="home_satellites_off">Desactivado. Axuda o GPS dun reloxo Huawei a atopar antes a súa posición.</string>
+    <string name="home_satellites_none_made">Activado. O primeiro ficheiro créase cando un reloxo o pide.</string>
+    <string name="home_satellites_made">Activado. Último ficheiro creado: %1$s</string>
+    <string name="home_predicted_failed">As órbitas previstas fallaron: %1$s</string>
+    <string name="home_vertmatch_body">Envía un adestramento a VertMatch e consulta o teu resumo de adestramento.</string>
+
+    <string name="shared_title">Datos compartidos</string>
+    <string name="shared_intro">OpenVitals comparte os teus datos de saúde por grupos. OpenBridge só le os grupos que permitas, e o que consultas aquí non se envía a ningún sitio.</string>
+    <string name="shared_not_used">Ningún servizo en liña usa estes grupos nesta versión, así que non cómpre permitir ningún.</string>
+    <string name="shared_used_by_vertmatch">VertMatch usa Adestramentos e, se o permites, Rutas de adestramento. Os demais aínda non se usan para nada.</string>
+    <string name="shared_refused">Android non o permitiu. Se non che preguntou, permite o grupo nos axustes de Android para OpenBridge.</string>
+    <string name="shared_take_back">Podes retirar un permiso nos axustes de Android ou desactivar todo o uso compartido en OpenVitals.</string>
+    <string name="shared_open_app_settings">Abrir os axustes de Android para OpenBridge</string>
+    <string name="group_allowed">Permitido</string>
+    <string name="group_allow">Permitir</string>
+    <string name="group_allow_named">Permitir %1$s</string>
+    <string name="bridge_reading_from">Lendo de %1$s</string>
+    <string name="bridge_sharing_status">Estado do uso compartido: %1$s · versión da API %2$s</string>
+
+    <string name="preview_intro">Isto é o que OpenBridge recibe deste grupo. Non sae desta pantalla.</string>
+    <string name="preview_daily">Últimos 7 días, valor máis recente de cada dato</string>
+    <string name="preview_samples">Últimas 24 horas, valor máis recente de cada dato</string>
+    <string name="preview_sessions">Últimos 30 días</string>
+    <string name="preview_routes">Rutas de adestramento máis recentes</string>
+    <string name="preview_empty">Nada neste período.</string>
+    <string name="preview_minutes">%1$d min</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d punto</item>
+        <item quantity="other">%1$d puntos</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="one">e %1$d máis</item>
+        <item quantity="other">e %1$d máis</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals non puido lelo todo (%1$s). Pode que falten datos.</string>
+
     <string name="satellites_title">Datos de satélites para reloxos</string>
     <string name="satellites_body">Cando un reloxo Huawei conectado a OpenWatch pide datos de asistencia GPS, OpenWatch pídeos aquí e OpenBridge descarga as últimas efemérides públicas de difusión do BKG, a axencia federal alemá de cartografía e xeodesia (igs.bkg.bund.de), e convérteas no ficheiro que acepta o reloxo. Só se envía a petición de descarga. Créase un ficheiro cada 15 minutos como moito, duns 2 MB cada un. Cada satélite compróbase coa súa difusión anterior: se un está fóra de lugar descártase, e se hai varios fóra de lugar o reloxo non recibe ningún ficheiro.</string>
     <string name="satellites_none_made">Aínda non se creou ningún ficheiro: créase cando OpenWatch o pide.</string>
@@ -62,6 +95,7 @@
         <item quantity="one">Último conxunto creado: %2$s, do ficheiro %3$s de Huawei, %1$d byte.</item>
         <item quantity="other">Último conxunto creado: %2$s, do ficheiro %3$s de Huawei, %1$d bytes.</item>
     </plurals>
+
     <string name="maps_title">Mapas para OpenVitals</string>
     <string name="maps_intro">Descarga o mapa dunha rexión, coas teselas de elevación que cobre, e pásao a OpenVitals. OpenVitals non ten acceso a internet, así que non os pode descargar por si mesmo.</string>
     <string name="maps_no_target">Ningún OpenVitals deste teléfono acepta mapas aínda. Podes descargalos igualmente; instala ou actualiza OpenVitals para pasarllos.</string>
@@ -128,6 +162,7 @@
     <string name="maps_error_space">Non hai espazo libre abondo: o mapa precisa %1$s.</string>
     <string name="maps_error_gone">O servidor xa non ten este mapa.</string>
     <string name="maps_error_stopped">Detida.</string>
+
     <string name="vertmatch_about">Que fai isto</string>
     <string name="vertmatch_about_body">Envía un adestramento de OpenVitals ao teu plan de VertMatch e consulta aquí o teu resumo de adestramento de VertMatch. Se eliminas en OpenVitals un adestramento enviado, tamén se elimina en VertMatch a próxima vez que abras esta pantalla.</string>
     <string name="vertmatch_about_privacy">Envíase a VertMatch: o adestramento que escollas, como ficheiro FIT coa súa hora, frecuencia cardíaca, velocidade, cadencia e, se permites as rutas de adestramento, a súa ruta. Recíbese de VertMatch: a túa carreira obxectivo e a túa carga de adestramento dos últimos sete días. Non se envía nada máis, e non se envía nada ata que tocas Enviar. Ao desconectar elimínase o inicio de sesión deste teléfono.</string>
@@ -178,8 +213,8 @@
     <string name="vertmatch_app_stopped">VertMatch desactivou o acceso de OpenBridge.</string>
     <string name="vertmatch_try_later">Non se puido contactar con VertMatch. Téntao máis tarde.</string>
     <string name="vertmatch_not_allowed">Permite primeiro que OpenBridge lea os adestramentos de OpenVitals.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals non pode ler Health Connect mentres está pechado. Permite a lectura en segundo plano nos seus axustes para compartir.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect pídelle a OpenVitals que vaia máis amodo. Téntao de novo nuns minutos.</string>
+    <string name="openvitals_background_read_missing">OpenVitals non pode ler Health Connect mentres está pechado. Permite a lectura en segundo plano nos seus axustes para compartir.</string>
+    <string name="openvitals_busy">Health Connect pídelle a OpenVitals que vaia máis amodo. Téntao de novo nuns minutos.</string>
     <string name="vertmatch_workout_gone">OpenVitals xa non ten este adestramento.</string>
     <string name="vertmatch_too_large">O ficheiro deste adestramento é máis grande do que acepta VertMatch.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals non puido crear o ficheiro deste adestramento. Téntao de novo.</string>

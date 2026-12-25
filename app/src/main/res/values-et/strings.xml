@@ -6,6 +6,7 @@
     <string name="action_delete">Kustuta</string>
     <string name="action_ok">OK</string>
     <string name="action_try_again">Proovi uuesti</string>
+
     <string name="group_activity">Aktiivsus</string>
     <string name="group_workouts">Treeningud</string>
     <string name="group_routes">Treeningumarsruudid</string>
@@ -17,36 +18,68 @@
     <string name="group_recovery">Taastumine</string>
     <string name="group_cycle">Tsükkel</string>
     <string name="group_sexual_activity">Seksuaalne aktiivsus</string>
-    <string name="bridge_no_openvitals">Andmete jagamise liidesega OpenVitalsit pole paigaldatud. Paigalda või uuenda OpenVitals ja tule siis tagasi.</string>
-    <string name="bridge_reading_from">Loeb rakendusest %1$s</string>
-    <string name="bridge_sharing_status">Jagamise olek: %1$s · API versioon %2$s</string>
+
+    <string name="openvitals_not_answering">OpenVitals ei vastanud.</string>
+    <string name="openvitals_not_answering_reason">OpenVitals ei vastanud: %1$s</string>
     <string name="bridge_sharing_off">Jagamine on OpenVitalsis välja lülitatud. Lülita see esmalt seal sisse.</string>
-    <string name="bridge_ask_all">Küsi kõiki rühmi</string>
-    <string name="bridge_read_all">Loe kõik</string>
     <string name="bridge_open_sharing_settings">Ava OpenVitalsi jagamisseaded</string>
     <string name="bridge_no_sharing_settings">Sellel OpenVitalsil pole jagamisseadeid.</string>
-    <string name="bridge_services">Teenused</string>
-    <string name="bridge_maps_body">Kaardid OpenVitalsile: laadi alla piirkonna kaart ja selle kõrguspaanid ning anna need OpenVitalsile.</string>
-    <string name="bridge_open_maps">Ava kaardid</string>
-    <string name="bridge_vertmatch_body">VertMatch: saada treening oma treeningkavasse ja vaata oma treeningute kokkuvõtet.</string>
-    <string name="bridge_open_vertmatch">Ava VertMatch</string>
-    <string name="group_allowed">lubatud</string>
-    <string name="group_not_allowed">pole lubatud</string>
-    <string name="group_ask">Küsi</string>
-    <string name="group_read">Loe</string>
-    <string name="table_daily">Päevased väärtused</string>
-    <string name="table_samples">Mõõtmised</string>
-    <string name="table_sessions">Sessioonid</string>
-    <string name="table_route">Marsruut %1$s</string>
-    <plurals name="read_rows">
-        <item quantity="one">%2$s: %1$d rida, %3$s</item>
-        <item quantity="other">%2$s: %1$d rida, %3$s</item>
+    <string name="details_technical">Tehnilised üksikasjad</string>
+    <string name="details_open">Avatud</string>
+    <string name="details_closed">Suletud</string>
+
+    <string name="home_openvitals_missing">OpenVitals pole paigaldatud või on OpenBridge\'iga töötamiseks liiga vana. Kaartide ja jagatud andmete kasutamiseks paigalda või uuenda see.</string>
+    <string name="home_get_openvitals">Hangi OpenVitals</string>
+    <string name="home_openvitals_sharing_off">Paigaldatud. See ei jaga sinu terviseandmeid ja kaardid töötavad ka ilma selleta.</string>
+    <plurals name="home_openvitals_sharing">
+        <item quantity="one">Jagamine on sisse lülitatud. OpenBridge tohib lugeda %1$d andmerühma %2$d-st.</item>
+        <item quantity="other">Jagamine on sisse lülitatud. OpenBridge tohib lugeda %1$d andmerühma %2$d-st.</item>
     </plurals>
-    <string name="read_history">%1$s, ajalugu alates %2$s</string>
-    <string name="read_no_status">olek puudub</string>
-    <string name="read_denied">keelatud (%1$s)</string>
-    <string name="read_failed">ebaõnnestus (%1$s)</string>
-    <string name="read_unavailable">pole saadaval</string>
+    <string name="home_for_openvitals">OpenVitalsi jaoks</string>
+    <string name="home_for_openwatch">OpenWatchi jaoks</string>
+    <string name="home_online_services">Võrguteenused</string>
+    <string name="home_maps">Võrguühenduseta kaardid</string>
+    <string name="home_maps_body">Laadi alla piirkonna kaart ja kõrgusandmed ning anna need OpenVitalsile.</string>
+    <string name="home_maps_downloading">Allalaadimine: %1$s, %2$d%%</string>
+    <string name="home_maps_stopped">%1$s: allalaadimine peatus poole peal.</string>
+    <string name="home_maps_waiting">Alla laaditud, kuid pole veel OpenVitalsis: %1$s</string>
+    <string name="home_shared_body">Vaata ja vali, mida OpenBridge tohib lugeda.</string>
+    <string name="home_satellites_off">Väljas. Aitab Huawei kella GPS-il asukoha kiiremini leida.</string>
+    <string name="home_satellites_none_made">Sees. Esimene fail tehakse, kui kell küsib.</string>
+    <string name="home_satellites_made">Sees. Viimane fail tehtud: %1$s</string>
+    <string name="home_predicted_failed">Ennustatud orbiidid ebaõnnestusid: %1$s</string>
+    <string name="home_vertmatch_body">Saada treening VertMatchile ja vaata oma treeningute kokkuvõtet.</string>
+
+    <string name="shared_title">Jagatud andmed</string>
+    <string name="shared_intro">OpenVitals jagab sinu terviseandmeid rühmadena. OpenBridge loeb ainult neid rühmi, mida sina lubad, ja seda, mida siin vaatad, ei saadeta kuhugi.</string>
+    <string name="shared_not_used">Selles versioonis ei kasuta ükski võrguteenus neid rühmi, seega pole vaja ühtegi lubada.</string>
+    <string name="shared_used_by_vertmatch">VertMatch kasutab rühma „Treeningud“ ja, kui sa seda lubad, rühma „Treeningumarsruudid“. Ülejäänuid ei kasuta veel miski.</string>
+    <string name="shared_refused">Android ei lubanud seda. Kui sinult ei küsitud, luba rühm Androidi seadetes OpenBridge\'i jaoks.</string>
+    <string name="shared_take_back">Võta luba tagasi Androidi seadetes või lülita kogu jagamine OpenVitalsis välja.</string>
+    <string name="shared_open_app_settings">Ava Androidi seaded OpenBridge\'i jaoks</string>
+    <string name="group_allowed">Lubatud</string>
+    <string name="group_allow">Luba</string>
+    <string name="group_allow_named">Luba: %1$s</string>
+    <string name="bridge_reading_from">Loeb rakendusest %1$s</string>
+    <string name="bridge_sharing_status">Jagamise olek: %1$s · API versioon %2$s</string>
+
+    <string name="preview_intro">Need andmed saab OpenBridge sellest rühmast. Need jäävad sellele ekraanile.</string>
+    <string name="preview_daily">Viimased 7 päeva, iga näitaja viimane väärtus</string>
+    <string name="preview_samples">Viimased 24 tundi, iga näitaja viimane väärtus</string>
+    <string name="preview_sessions">Viimased 30 päeva</string>
+    <string name="preview_routes">Viimased treeningumarsruudid</string>
+    <string name="preview_empty">Selles ajavahemikus pole midagi.</string>
+    <string name="preview_minutes">%1$d min</string>
+    <plurals name="preview_points">
+        <item quantity="one">%1$d punkt</item>
+        <item quantity="other">%1$d punkti</item>
+    </plurals>
+    <plurals name="preview_more">
+        <item quantity="one">ja veel %1$d</item>
+        <item quantity="other">ja veel %1$d</item>
+    </plurals>
+    <string name="preview_not_whole">OpenVitals ei saanud kõike lugeda (%1$s). Midagi võib puududa.</string>
+
     <string name="satellites_title">Satelliidiandmed kelladele</string>
     <string name="satellites_body">Kui OpenWatchiga ühendatud Huawei kell küsib GPS-i abiandmeid, küsib OpenWatch neid siit ning OpenBridge laadib alla uusimad avalikud edastatud efemeriidid Saksamaa föderaalselt kartograafia- ja geodeesiaametilt BKG (igs.bkg.bund.de) ja teeb neist faili, mille kell vastu võtab. Saadetakse ainult allalaadimispäring. Fail tehakse kõige rohkem iga 15 minuti järel ja see on umbes 2 MB. Iga satelliiti võrreldakse selle eelmise edastusega: üks, mis pole omal kohal, jäetakse välja, ja kui neid on mitu, ei saa kell faili.</string>
     <string name="satellites_none_made">Faili pole veel tehtud: see tehakse, kui OpenWatch küsib.</string>
@@ -62,6 +95,7 @@
         <item quantity="one">Viimane komplekt tehtud: %2$s, Huawei failist %3$s, %1$d bait.</item>
         <item quantity="other">Viimane komplekt tehtud: %2$s, Huawei failist %3$s, %1$d baiti.</item>
     </plurals>
+
     <string name="maps_title">Kaardid OpenVitalsile</string>
     <string name="maps_intro">Laadi alla piirkonna kaart koos kõrguspaanidega, mida see katab, ja anna see OpenVitalsile. OpenVitalsil pole internetiühendust, seega ei saa see neid ise alla laadida.</string>
     <string name="maps_no_target">Ükski selle telefoni OpenVitals ei võta veel kaarte vastu. Saad neid siiski alla laadida; paigalda või uuenda OpenVitals, et need üle anda.</string>
@@ -128,6 +162,7 @@
     <string name="maps_error_space">Vaba ruumi pole piisavalt: kaart vajab %1$s.</string>
     <string name="maps_error_gone">Serveris pole seda kaarti enam.</string>
     <string name="maps_error_stopped">Peatatud.</string>
+
     <string name="vertmatch_about">Mida see teeb</string>
     <string name="vertmatch_about_body">Saada treening OpenVitalsist oma VertMatchi treeningkavasse ja vaata siin oma VertMatchi treeningute kokkuvõtet. Kui kustutad saadetud treeningu OpenVitalsist, kustutatakse see ka VertMatchist, kui järgmine kord selle ekraani avad.</string>
     <string name="vertmatch_about_privacy">VertMatchile saadetakse: sinu valitud treening FIT-failina koos aja, pulsi, kiiruse, kadentsi ja, kui lubad treeningumarsruudid, marsruudiga. VertMatchilt saadakse: sinu eesmärkvõistlus ja viimase seitsme päeva treeningkoormus. Midagi muud ei saadeta ja midagi ei saadeta enne, kui puudutad nuppu Saada. Ühenduse katkestamine kustutab sisselogimise sellest telefonist.</string>
@@ -178,8 +213,8 @@
     <string name="vertmatch_app_stopped">VertMatch on OpenBridge\'i juurdepääsu välja lülitanud.</string>
     <string name="vertmatch_try_later">VertMatchiga ei saanud ühendust. Proovi hiljem uuesti.</string>
     <string name="vertmatch_not_allowed">Luba esmalt OpenBridge\'il lugeda treeninguid OpenVitalsist.</string>
-    <string name="vertmatch_background_read_missing">OpenVitals ei tohi suletuna Health Connecti lugeda. Luba taustal lugemine selle jagamisseadetes.</string>
-    <string name="vertmatch_openvitals_busy">Health Connect palub OpenVitalsil aeglustada. Proovi mõne minuti pärast uuesti.</string>
+    <string name="openvitals_background_read_missing">OpenVitals ei tohi suletuna Health Connecti lugeda. Luba taustal lugemine selle jagamisseadetes.</string>
+    <string name="openvitals_busy">Health Connect palub OpenVitalsil aeglustada. Proovi mõne minuti pärast uuesti.</string>
     <string name="vertmatch_workout_gone">OpenVitalsil pole seda treeningut enam.</string>
     <string name="vertmatch_too_large">Selle treeningu fail on suurem, kui VertMatch vastu võtab.</string>
     <string name="vertmatch_openvitals_failed">OpenVitals ei saanud selle treeningu faili luua. Proovi uuesti.</string>

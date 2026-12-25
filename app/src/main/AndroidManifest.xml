@@ -90,6 +90,14 @@
             </intent-filter>
         </activity>
 
+        <!-- The screens behind the first one's cards. -->
+        <activity
+            android:name=".shared.SharedDataActivity"
+            android:exported="false" />
+        <activity
+            android:name=".satellites.SatellitesActivity"
+            android:exported="false" />
+
         <!--
             The VertMatch screen, and where its sign-in comes back: the browser returns to
             <applicationId>://vertmatch/callback. singleTask, so the redirect reaches the

@@ -322,8 +322,8 @@ internal class VertMatchConnection(
     @StringRes
     private fun messageForOpenVitals(status: String?): Int = when (status) {
         "sharing_off" -> R.string.bridge_sharing_off
-        "background_read_missing" -> R.string.vertmatch_background_read_missing
-        "rate_limited" -> R.string.vertmatch_openvitals_busy
+        "background_read_missing" -> R.string.openvitals_background_read_missing
+        "rate_limited" -> R.string.openvitals_busy
         OpenVitalsApi.STATUS_NOT_FOUND -> R.string.vertmatch_workout_gone
         "file_too_large" -> R.string.vertmatch_too_large
         else -> R.string.vertmatch_openvitals_failed
