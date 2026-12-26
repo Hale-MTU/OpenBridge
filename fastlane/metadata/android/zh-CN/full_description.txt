@@ -1,0 +1,33 @@
+OpenBridge 代替 OpenVitals 访问互联网。OpenVitals 是离线应用，没有互联网权限。OpenBridge 是拥有该权限的独立应用，因此 OpenVitals 永远不需要联网。
+
+OpenVitals 的地图
+
+选择一个地区、一个国家或其中一部分，OpenBridge 会下载对应的地图及其覆盖的高程图块，然后交给 OpenVitals。OpenVitals 会在导入前询问，在地图上绘制你的路线，并用图块校正海拔。OpenBridge 会记住 OpenVitals 已有的地图，只有镜像上有更新的地图时才会再次提供同一地区，也不会下载 OpenVitals 已有的高程图块。重新下载同一地区的新地图会替换旧地图。
+
+地图为 Hochschule Esslingen 镜像上的 Mapsforge 地图；地图数据 © OpenStreetMap 贡献者。镜像能看到你的手机下载了哪些文件。
+
+手表卫星数据（实验性）
+
+在 OpenWatch 中配对的华为手表从手机获得卫星轨道后，能更快确定位置。OpenWatch 也是离线应用，因此会向 OpenBridge 请求这些数据。此功能默认关闭，由你决定是否开启。
+
+- 当前轨道由德国联邦测绘局 (BKG) 的公开数据生成。
+- 预测轨道有单独的开关，来自华为的服务器，无需账号。
+- 每颗卫星都会经过检查，如有疑问，手表不会收到任何数据。
+
+OpenVitals 共享的数据
+
+- 在 OpenVitals 的设置中开启“与其他应用共享”。
+- 在 OpenBridge 中打开“共享数据”，允许它读取你选择的数据类型。Android 会逐一询问：活动、锻炼、锻炼路线、睡眠、心脏、生命体征、身体、营养、恢复、周期和性活动。
+- 点按已允许的类型即可查看最新数值。OpenBridge 不会将其发送到任何地方。
+
+OpenBridge 没有账号、广告或分析工具。
+
+隐私
+
+OpenBridge 只读取你允许的数据组，不保留你的健康数据副本。发送和接收的内容列于 https://hale.ngo/docs/openbridge/privacy/
+
+OpenBridge 需要 OpenVitals；卫星数据则需要 OpenWatch。它是采用 AGPL-3.0-or-later 许可证的自由软件，由爱沙尼亚的非营利协会 Hale 发布。源代码：https://github.com/Hale-MTU/OpenBridge
+
+健康免责声明
+
+OpenBridge 仅用于一般健康和信息目的。它不是医疗器械，不诊断、治疗、治愈或预防任何疾病。医疗建议、诊断或治疗请始终咨询合格的医疗专业人士。

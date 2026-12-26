@@ -1,0 +1,1 @@
+Downloadt kaarten voor OpenVitals, dat offline blijft, en leest wat het deelt.

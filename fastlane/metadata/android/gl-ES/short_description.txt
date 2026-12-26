@@ -1,0 +1,1 @@
+Descarga mapas para OpenVitals, que segue sen conexión, e le o que comparte.

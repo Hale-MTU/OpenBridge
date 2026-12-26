@@ -1,0 +1,1 @@
+Télécharge des cartes pour OpenVitals, qui reste hors ligne, et lit ses données.

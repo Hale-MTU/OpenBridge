@@ -1,0 +1,1 @@
+Pobiera mapy dla OpenVitals, które pozostaje offline, i czyta, co udostępnia.

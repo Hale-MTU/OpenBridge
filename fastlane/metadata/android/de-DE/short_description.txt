@@ -1,0 +1,1 @@
+Lädt Karten für OpenVitals, das offline bleibt, und liest, was es teilt.
