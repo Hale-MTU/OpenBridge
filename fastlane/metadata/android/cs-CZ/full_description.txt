@@ -1,0 +1,33 @@
+OpenBridge se připojuje k internetu za OpenVitals. OpenVitals je offline: nemá oprávnění k internetu. OpenBridge je samostatná aplikace, která ho má, takže ho OpenVitals nikdy nepotřebuje.
+
+Mapy pro OpenVitals
+
+Vyberte oblast, zemi nebo její část a OpenBridge stáhne její mapu a výškové dlaždice, které pokrývá, a předá je OpenVitals. OpenVitals se před importem zeptá, kreslí vaše trasy do mapy a pomocí dlaždic opravuje jejich nadmořskou výšku. OpenBridge si pamatuje, které mapy OpenVitals má, oblast nabídne znovu, až když má zrcadlový server novější mapu, a nikdy nestahuje výškovou dlaždici, kterou OpenVitals už má. Novější stažení stejné oblasti nahradí starou mapu.
+
+Mapy jsou mapy Mapsforge ze zrcadlového serveru Hochschule Esslingen; mapová data © přispěvatelé OpenStreetMap. Server vidí, které soubory váš telefon stahuje.
+
+Satelitní data pro hodinky (experimentální)
+
+Hodinky Huawei spárované v OpenWatch najdou svou polohu dříve, když jim telefon předá dráhy satelitů. OpenWatch je také offline, a proto o ně žádá OpenBridge. Funkce je vypnutá, dokud ji nezapnete.
+
+- Aktuální dráhy vznikají z veřejných dat BKG, německého spolkového úřadu pro kartografii a geodézii.
+- Předpovězené dráhy mají vlastní přepínač a pocházejí ze serverů Huawei, bez účtu.
+- Každý satelit se kontroluje a v případě pochybností hodinky nedostanou nic.
+
+Co OpenVitals sdílí
+
+- V nastavení OpenVitals zapněte „Sdílení s jinými aplikacemi“.
+- V OpenBridge otevřete „Sdílená data“ a povolte druhy dat, které smí číst. Android se na každý zeptá zvlášť: aktivita, tréninky, trasy tréninků, spánek, srdce, životní funkce, tělo, výživa, regenerace, cyklus a sexuální aktivita.
+- Klepnutím na povolený druh zobrazíte jeho poslední hodnoty. OpenBridge je nikam neodesílá.
+
+OpenBridge nemá žádný účet, reklamy ani analytiku.
+
+Soukromí
+
+OpenBridge čte jen skupiny dat, které povolíte, a neuchovává žádnou kopii vašich zdravotních údajů. Co se odesílá a přijímá, najdete na https://hale.ngo/docs/openbridge/privacy/
+
+OpenBridge potřebuje OpenVitals, nebo pro satelitní data OpenWatch. Je to svobodný software s licencí AGPL-3.0-or-later, který vydává Hale, nezisková organizace v Estonsku. Zdrojový kód: https://github.com/Hale-MTU/OpenBridge
+
+Zdravotní upozornění
+
+OpenBridge slouží jen k obecné péči o zdraví a k informačním účelům. Není zdravotnickým prostředkem a není určen k diagnostice, léčbě, vyléčení ani prevenci žádné zdravotní potíže. O lékařskou radu, diagnózu či léčbu vždy požádejte kvalifikovaného zdravotníka.

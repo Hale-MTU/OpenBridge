@@ -1,0 +1,33 @@
+O OpenBridge acessa a internet pelo OpenVitals. O OpenVitals é offline: não tem permissão de internet. O OpenBridge é o app separado que tem, para que o OpenVitals nunca precise dela.
+
+Mapas para o OpenVitals
+
+Escolha uma região, um país ou parte dele, e o OpenBridge baixa o mapa e os blocos de elevação que ele cobre e os entrega ao OpenVitals. O OpenVitals pergunta antes de importá-los, desenha suas rotas no mapa e corrige a altitude com os blocos. O OpenBridge lembra quais mapas o OpenVitals tem, só oferece uma região de novo quando o servidor espelho tem um mapa mais recente e nunca baixa um bloco de elevação que o OpenVitals já tem. Um download mais recente da mesma região substitui o mapa antigo.
+
+Os mapas são mapas Mapsforge do servidor espelho da Hochschule Esslingen; dados dos mapas © colaboradores do OpenStreetMap. O servidor vê quais arquivos seu celular baixa.
+
+Dados de satélites para relógios (experimental)
+
+Um relógio Huawei pareado no OpenWatch encontra sua posição mais rápido quando o celular lhe dá as órbitas dos satélites. O OpenWatch também é offline, então ele as pede ao OpenBridge. Fica desativado até você ativar.
+
+- As órbitas atuais são feitas com dados públicos do BKG, a agência federal alemã de cartografia e geodésia.
+- As órbitas previstas, com um botão próprio, vêm dos servidores da Huawei, sem conta.
+- Cada satélite é verificado e, em caso de dúvida, o relógio não recebe nada.
+
+O que o OpenVitals compartilha
+
+- No OpenVitals, abra as configurações e ative o compartilhamento com outros apps.
+- No OpenBridge, abra "Dados compartilhados" e permita os tipos de dados que você quer que ele leia. O Android pergunta sobre cada um: atividade, treinos, rotas de treinos, sono, coração, sinais vitais, corpo, nutrição, recuperação, ciclo e atividade sexual.
+- Toque em um tipo que você permitiu para ver os valores mais recentes. O OpenBridge não os envia para lugar nenhum.
+
+Não há conta do OpenBridge, anúncios nem ferramentas de análise.
+
+Privacidade
+
+O OpenBridge lê apenas os grupos de dados que você permite e não guarda nenhuma cópia dos seus dados de saúde. O que é enviado e recebido está em https://hale.ngo/docs/openbridge/privacy/
+
+O OpenBridge precisa do OpenVitals, ou do OpenWatch para os dados de satélites. É software livre sob a licença AGPL-3.0-or-later, publicado pela Hale, uma associação sem fins lucrativos da Estônia. Código-fonte: https://github.com/Hale-MTU/OpenBridge
+
+Aviso de saúde
+
+O OpenBridge é destinado apenas ao bem-estar geral e à informação. Não é um dispositivo médico e não diagnostica, trata, cura nem previne qualquer condição médica. Consulte sempre um profissional de saúde qualificado para aconselhamento médico, diagnóstico ou tratamento.

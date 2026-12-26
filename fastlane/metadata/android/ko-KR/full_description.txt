@@ -1,0 +1,33 @@
+OpenBridge는 OpenVitals를 대신해 인터넷에 연결합니다. OpenVitals는 오프라인 앱으로 인터넷 권한이 없습니다. OpenBridge는 그 권한을 가진 별도의 앱이므로 OpenVitals에는 권한이 필요하지 않습니다.
+
+OpenVitals용 지도
+
+지역, 국가 또는 그 일부를 선택하면 OpenBridge가 해당 지도와 그 범위의 고도 타일을 내려받아 OpenVitals에 전달합니다. OpenVitals는 가져오기 전에 확인을 요청하고, 지도에 경로를 그리며, 타일로 고도를 보정합니다. OpenBridge는 OpenVitals에 있는 지도를 기억하고, 미러에 더 새로운 지도가 있을 때만 같은 지역을 다시 제안하며, OpenVitals에 이미 있는 고도 타일은 내려받지 않습니다. 같은 지역을 새로 내려받으면 이전 지도를 대체합니다.
+
+지도는 Hochschule Esslingen 미러의 Mapsforge 지도입니다. 지도 데이터 © OpenStreetMap 기여자. 미러는 휴대전화가 어떤 파일을 내려받는지 볼 수 있습니다.
+
+워치용 위성 데이터(실험적)
+
+OpenWatch에 페어링된 Huawei 워치는 휴대전화에서 위성 궤도를 받으면 위치를 더 빨리 찾습니다. OpenWatch도 오프라인이므로 OpenBridge에 요청합니다. 직접 켜기 전까지는 꺼져 있습니다.
+
+- 현재 궤도는 독일 연방 지도측지청(BKG)의 공개 데이터로 만듭니다.
+- 예측 궤도는 별도의 스위치가 있으며 계정 없이 Huawei 서버에서 받습니다.
+- 모든 위성을 확인하며, 의심스러우면 워치에 아무것도 전달하지 않습니다.
+
+OpenVitals가 공유하는 데이터
+
+- OpenVitals 설정에서 '다른 앱과 공유'를 켜세요.
+- OpenBridge에서 '공유 데이터'를 열고 읽도록 허용할 데이터 종류를 선택하세요. Android가 종류마다 따로 묻습니다: 활동, 운동, 운동 경로, 수면, 심장, 활력 징후, 신체, 영양, 회복, 주기, 성생활.
+- 허용한 종류를 탭하면 최신 값을 볼 수 있습니다. OpenBridge는 이를 어디에도 보내지 않습니다.
+
+OpenBridge에는 계정, 광고, 분석 도구가 없습니다.
+
+개인정보 보호
+
+OpenBridge는 허용한 데이터 그룹만 읽으며 건강 데이터의 사본을 보관하지 않습니다. 주고받는 내용은 https://hale.ngo/docs/openbridge/privacy/ 에 정리되어 있습니다.
+
+OpenBridge에는 OpenVitals가 필요하며, 위성 데이터에는 OpenWatch가 필요합니다. AGPL-3.0-or-later 라이선스의 자유 소프트웨어로, 에스토니아의 비영리 단체 Hale이 배포합니다. 소스 코드: https://github.com/Hale-MTU/OpenBridge
+
+건강 관련 고지
+
+OpenBridge는 일반적인 웰니스와 정보 제공만을 목적으로 합니다. 의료 기기가 아니며 어떠한 질환도 진단, 치료, 완치 또는 예방하지 않습니다. 의학적 조언, 진단 또는 치료가 필요하면 항상 자격을 갖춘 의료 전문가와 상담하세요.

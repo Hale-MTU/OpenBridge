@@ -1,0 +1,1 @@
+Lataa karttoja offline-tilassa pysyvälle OpenVitalsille ja lukee sen jakamat.

@@ -49,10 +49,11 @@
     <string name="home_satellites_made">Päällä. Viimeisin tiedosto tehty: %1$s</string>
     <string name="home_predicted_failed">Ennustetut radat epäonnistuivat: %1$s</string>
     <string name="home_vertmatch_body">Lähetä treeni osaksi harjoitteluasi ja katso harjoittelusi yhteenveto.</string>
+    <string name="home_privacy_policy">Tietosuojakäytäntö</string>
 
     <string name="shared_title">Jaetut tiedot</string>
     <string name="shared_intro">OpenVitals jakaa terveystietosi ryhminä. OpenBridge lukee vain sallimasi ryhmät, eikä täällä katsomiasi tietoja lähetetä minnekään.</string>
-    <string name="shared_not_used">Mikään verkkopalvelu ei käytä ryhmiä tässä versiossa, joten sinun ei tarvitse sallia niistä yhtäkään.</string>
+    <string name="shared_not_used">OpenBridge vain näyttää ne sinulle tässä, joten salli vain ryhmät, joita haluat katsella.</string>
     <string name="shared_used_by_vertmatch">VertMatch käyttää ryhmää ”Treenit” ja, jos sallit sen, ryhmää ”Treenien reitit”. Muita ei vielä käytä mikään.</string>
     <string name="shared_refused">Android ei sallinut sitä. Jos sinulta ei kysytty, salli ryhmä OpenBridgen Android-asetuksissa.</string>
     <string name="shared_take_back">Peru lupa Androidin asetuksissa tai kytke kaikki jakaminen pois päältä OpenVitalsissa.</string>

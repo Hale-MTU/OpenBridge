@@ -1,0 +1,1 @@
+Stahuje mapy pro OpenVitals, které zůstává offline, a čte, co sdílí.

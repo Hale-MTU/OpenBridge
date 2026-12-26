@@ -63,6 +63,7 @@ base64 -w0 openbridge-release.p12
   and VertMatch stays off. `OPENBRIDGE_VERTMATCH_REFRESH_TOKENS=true` once VertMatch agreed
   refresh tokens.
 - `OPENBRIDGE_PLAY_ENABLED=true`: turns the Google Play uploads on. See below.
+- `OPENBRIDGE_PLAY_INTERNAL_ONLY=true`: keeps them on internal testing. See below.
 
 **Environment**
 
@@ -76,6 +77,9 @@ would only fail. With it on, a nightly and a version's first build go to open te
 approved version is promoted to production with the store text in `fastlane/metadata/android/`.
 Set the variable back to anything else to hold the uploads while a release sits in Play review.
 
-Before turning it on: create the listing for `tech.mmarca.openvitals.bridge` in Play Console,
-upload a first bundle by hand (Play's API cannot create an app), and give the service account
-access to it.
+Until Google has approved the app, set `OPENBRIDGE_PLAY_INTERNAL_ONLY=true` beside it: every upload
+then goes to internal testing, the one track Play serves without a review, and the production job
+uploads nothing.
+
+What to do before turning it on, and the answers for Play Console's forms, are in
+[Google Play](google-play.md).

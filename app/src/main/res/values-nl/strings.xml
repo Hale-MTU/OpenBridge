@@ -49,10 +49,11 @@
     <string name="home_satellites_made">Aan. Laatste bestand gemaakt: %1$s</string>
     <string name="home_predicted_failed">Voorspelde banen mislukt: %1$s</string>
     <string name="home_vertmatch_body">Stuur een training naar VertMatch en bekijk je trainingsoverzicht.</string>
+    <string name="home_privacy_policy">Privacybeleid</string>
 
     <string name="shared_title">Gedeelde gegevens</string>
     <string name="shared_intro">OpenVitals deelt je gezondheidsgegevens in groepen. OpenBridge leest alleen de groepen die je toestaat, en wat je hier bekijkt wordt nergens naartoe gestuurd.</string>
-    <string name="shared_not_used">In deze versie gebruikt geen enkele online dienst deze groepen, dus je hoeft er geen toe te staan.</string>
+    <string name="shared_not_used">OpenBridge laat ze je hier alleen zien, dus sta alleen de groepen toe die je wilt bekijken.</string>
     <string name="shared_used_by_vertmatch">VertMatch gebruikt “Trainingen” en, als je het toestaat, “Trainingsroutes”. De andere groepen worden nog niet gebruikt.</string>
     <string name="shared_refused">Android heeft het niet toegestaan. Als je niets is gevraagd, sta de groep dan toe in de Android-instellingen voor OpenBridge.</string>
     <string name="shared_take_back">Je kunt een toestemming weer intrekken in de Android-instellingen, of het delen helemaal uitzetten in OpenVitals.</string>

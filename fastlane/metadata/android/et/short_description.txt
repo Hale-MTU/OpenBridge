@@ -1,0 +1,1 @@
+Laadib alla kaarte OpenVitalsile, mis jääb võrguta, ja loeb, mida see jagab.

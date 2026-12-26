@@ -51,10 +51,11 @@
     <string name="home_satellites_made">Zapnuto. Poslední soubor vytvořen: %1$s</string>
     <string name="home_predicted_failed">Předpovězené dráhy se nepodařilo připravit: %1$s</string>
     <string name="home_vertmatch_body">Odešlete trénink do VertMatch a podívejte se na souhrn tréninku.</string>
+    <string name="home_privacy_policy">Zásady ochrany soukromí</string>
 
     <string name="shared_title">Sdílená data</string>
     <string name="shared_intro">OpenVitals sdílí vaše zdravotní data po skupinách. OpenBridge čte jen skupiny, které povolíte, a co si zde prohlížíte, se nikam neodesílá.</string>
-    <string name="shared_not_used">V této verzi tyto skupiny nepoužívá žádná online služba, takže je povolovat nemusíte.</string>
+    <string name="shared_not_used">OpenBridge vám je tu jen zobrazuje, takže povolte jen skupiny, které si chcete prohlížet.</string>
     <string name="shared_used_by_vertmatch">VertMatch používá skupinu „Tréninky“ a, pokud to povolíte, i „Trasy tréninků“. Ostatní zatím nic nepoužívá.</string>
     <string name="shared_refused">Android to nepovolil. Pokud se vás nezeptal, povolte skupinu v nastavení Androidu pro OpenBridge.</string>
     <string name="shared_take_back">Povolení můžete odebrat v nastavení Androidu, nebo v OpenVitals vypnout veškeré sdílení.</string>

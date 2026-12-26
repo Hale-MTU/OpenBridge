@@ -5,7 +5,7 @@ description: >-
   repository and downloaded the release-build artifact.
 inputs:
   lane:
-    description: open_testing or production
+    description: internal_testing, open_testing or production
     required: true
   service-account-json-base64:
     description: the GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_BASE64 secret

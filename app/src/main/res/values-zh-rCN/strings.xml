@@ -48,10 +48,11 @@
     <string name="home_satellites_made">已开启。上次生成文件：%1$s</string>
     <string name="home_predicted_failed">未能生成预测轨道：%1$s</string>
     <string name="home_vertmatch_body">将锻炼发送到你的训练中，并查看训练摘要。</string>
+    <string name="home_privacy_policy">隐私政策</string>
 
     <string name="shared_title">共享数据</string>
     <string name="shared_intro">OpenVitals 按数据组共享你的健康数据。OpenBridge 只读取你允许的数据组，你在此处查看的内容不会发送到任何地方。</string>
-    <string name="shared_not_used">此版本中没有在线服务使用这些数据组，因此无需允许任何一个。</string>
+    <string name="shared_not_used">OpenBridge 只会在这里向你显示这些数据，因此只需允许你想查看的数据组。</string>
     <string name="shared_used_by_vertmatch">VertMatch 会使用“锻炼”；如果你允许，还会使用“锻炼路线”。其他数据组目前还没有任何用途。</string>
     <string name="shared_refused">Android 未允许此操作。如果它没有询问你，请在 Android 的 OpenBridge 设置中允许该数据组。</string>
     <string name="shared_take_back">你可以在 Android 设置中收回权限，也可以在 OpenVitals 中关闭全部共享。</string>

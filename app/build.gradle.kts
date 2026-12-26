@@ -113,7 +113,10 @@ android {
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            isMinifyEnabled = false
+            // R8 takes the unused code and resources out: the APK is a fifth of its size.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         // The nightly: the release build under a version name that says so. It has the
         // release's application id, so it updates in place and shares its VertMatch redirect.

@@ -1,0 +1,1 @@
+Transfere mapas para o OpenVitals, que fica offline, e lê o que ele partilha.

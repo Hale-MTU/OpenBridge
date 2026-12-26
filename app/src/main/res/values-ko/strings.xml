@@ -48,10 +48,11 @@
     <string name="home_satellites_made">켜짐. 마지막으로 파일을 만든 시각: %1$s</string>
     <string name="home_predicted_failed">예측 궤도를 만들지 못했습니다: %1$s</string>
     <string name="home_vertmatch_body">운동을 내 훈련으로 보내고 훈련 요약을 확인하세요.</string>
+    <string name="home_privacy_policy">개인정보처리방침</string>
 
     <string name="shared_title">공유 데이터</string>
     <string name="shared_intro">OpenVitals는 건강 데이터를 그룹별로 공유합니다. OpenBridge는 허용한 그룹만 읽으며, 여기에서 보는 내용은 어디로도 전송되지 않습니다.</string>
-    <string name="shared_not_used">이 버전에는 이 그룹들을 사용하는 온라인 서비스가 없으므로 허용할 필요가 없습니다.</string>
+    <string name="shared_not_used">OpenBridge는 여기에 표시하기만 합니다. 보고 싶은 그룹만 허용하세요.</string>
     <string name="shared_used_by_vertmatch">VertMatch는 ‘운동’을 사용하고, 허용한 경우 ‘운동 경로’도 사용합니다. 나머지 그룹은 아직 어디에도 사용되지 않습니다.</string>
     <string name="shared_refused">Android에서 허용되지 않았습니다. 허용할지 묻는 창이 나타나지 않았다면 Android의 OpenBridge 설정에서 이 그룹을 허용하세요.</string>
     <string name="shared_take_back">권한은 Android 설정에서 취소할 수 있습니다. OpenVitals에서 모든 공유를 끌 수도 있습니다.</string>

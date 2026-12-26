@@ -50,10 +50,11 @@
     <string name="home_satellites_made">Ativado. Último ficheiro criado: %1$s</string>
     <string name="home_predicted_failed">As órbitas previstas falharam: %1$s</string>
     <string name="home_vertmatch_body">Envie um treino para o VertMatch e veja o seu resumo de treino.</string>
+    <string name="home_privacy_policy">Política de privacidade</string>
 
     <string name="shared_title">Dados partilhados</string>
     <string name="shared_intro">O OpenVitals partilha os seus dados de saúde por grupos. O OpenBridge só lê os grupos que permitir, e o que consulta aqui não é enviado para lado nenhum.</string>
-    <string name="shared_not_used">Nenhum serviço online usa estes grupos nesta versão, por isso não é preciso permitir nenhum.</string>
+    <string name="shared_not_used">O OpenBridge apenas lhe mostra esses dados aqui, por isso permita só os grupos que quer consultar.</string>
     <string name="shared_used_by_vertmatch">O VertMatch usa Treinos e, se o permitir, Percursos de treino. Os outros ainda não são usados para nada.</string>
     <string name="shared_refused">O Android não o permitiu. Se não lhe perguntou, permita o grupo nas definições do Android para o OpenBridge.</string>
     <string name="shared_take_back">Pode retirar uma permissão nas definições do Android ou desativar toda a partilha no OpenVitals.</string>

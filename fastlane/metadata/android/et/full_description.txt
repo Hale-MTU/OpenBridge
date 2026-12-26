@@ -1,0 +1,33 @@
+OpenBridge käib OpenVitalsi eest internetis. OpenVitals töötab võrguta: tal pole internetiluba. OpenBridge on eraldi rakendus, millel see on, nii et OpenVitals seda kunagi ei vaja.
+
+Kaardid OpenVitalsile
+
+Vali piirkond, riik või selle osa ning OpenBridge laadib alla selle kaardi ja kõrgusruudud, mida see katab, ja annab need OpenVitalsile. OpenVitals küsib enne importimist luba, joonistab su marsruudid kaardile ja parandab ruutude abil nende kõrgust. OpenBridge jätab meelde, millised kaardid OpenVitalsil on, pakub piirkonda uuesti alles siis, kui peegelserveris on uuem kaart, ega laadi kunagi alla kõrgusruutu, mis OpenVitalsil juba on. Sama piirkonna uuem allalaadimine asendab vana kaardi.
+
+Kaardid on Mapsforge'i kaardid Hochschule Esslingeni peegelserverist; kaardiandmed © OpenStreetMapi kaastöölised. Peegelserver näeb, milliseid faile su telefon alla laadib.
+
+Satelliidiandmed kelladele (katseline)
+
+OpenWatchis seotud Huawei kell leiab oma asukoha kiiremini, kui telefon annab talle satelliitide orbiidid. Ka OpenWatch töötab võrguta, seega küsib ta neid OpenBridge'ilt. See on väljas, kuni sa selle sisse lülitad.
+
+- Praegused orbiidid tehakse Saksamaa föderaalse kartograafia- ja geodeesiaameti BKG avalikest andmetest.
+- Ennustatud orbiidid, millel on oma lüliti, tulevad Huawei serveritest ilma kontota.
+- Iga satelliiti kontrollitakse ja kahtluse korral ei saa kell midagi.
+
+Mida OpenVitals jagab
+
+- Lülita OpenVitalsi seadetes sisse „Jagamine teiste rakendustega“.
+- Ava OpenBridge'is „Jagatud andmed“ ja luba andmeliigid, mida ta tohib lugeda. Android küsib igaühe kohta eraldi: aktiivsus, treeningud, treeningumarsruudid, uni, süda, elulised näitajad, keha, toitumine, taastumine, tsükkel ja seksuaalne aktiivsus.
+- Puuduta lubatud liiki, et näha selle viimaseid väärtusi. OpenBridge ei saada neid kuhugi.
+
+OpenBridge'il pole kontot, reklaame ega analüütikat.
+
+Privaatsus
+
+OpenBridge loeb ainult neid andmerühmi, mida sa lubad, ega säilita su terviseandmetest koopiat. Mida saadetakse ja vastu võetakse, on kirjas aadressil https://hale.ngo/docs/openbridge/privacy/
+
+OpenBridge vajab OpenVitalsit või satelliidiandmete jaoks OpenWatchi. See on vaba tarkvara litsentsiga AGPL-3.0-or-later, mille annab välja Eesti mittetulundusühing Hale. Lähtekood: https://github.com/Hale-MTU/OpenBridge
+
+Terviseteatis
+
+OpenBridge on mõeldud ainult üldiseks heaoluks ja teabe saamiseks. See ei ole meditsiiniseade ega diagnoosi, ravi, tervenda ega enneta ühtegi terviseseisundit. Meditsiinilise nõu, diagnoosi või ravi saamiseks pöördu alati kvalifitseeritud tervishoiutöötaja poole.

@@ -5,6 +5,15 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 
 ## Unreleased
 
+- **A fifth of the size:** the app is about 2 MB instead of 10. The build now takes out the code and
+  resources OpenBridge does not use (R8).
+- **Privacy policy:** a link at the end of the first screen.
+- **Shared data** says what the groups are for: OpenBridge only shows them to you.
+- **Store texts in every language OpenBridge speaks**, with a health notice.
+- **Google Play:** the release workflow can keep uploads on internal testing until Google has
+  approved the app, and `docs/google-play.md` has the setup and the answers for its forms. There is
+  no listing yet.
+
 ## 0.4.0 - 2026-12-26
 
 - **A first screen that says what to do next:** one card for OpenVitals, then Offline maps, Shared

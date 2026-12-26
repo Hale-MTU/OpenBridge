@@ -8,7 +8,7 @@ OpenVitals shares data through a read-only content provider, split into 11 group
 
 1. In OpenVitals, turn on Settings, Share with other apps. It starts off.
 2. In the bridge, open **Shared data** and tap **Allow** on a group. Android shows its own dialog for each group. Take a permission back in Android's settings for the bridge, which the same screen opens.
-3. Tap a group you allowed to see what it gives: the latest values, the workouts and nights by name and length, and for a route only how many points it has. What is read stays on that screen. Nothing uses the groups until a service does, so there is no need to allow any before that.
+3. Tap a group you allowed to see what it gives: the latest values, the workouts and nights by name and length, and for a route only how many points it has. What is read stays on that screen. No service uses the groups yet, so allow just the ones you want to look at.
 
 The bridge reads, when you open a group:
 

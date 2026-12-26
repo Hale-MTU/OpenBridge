@@ -49,10 +49,11 @@
     <string name="home_satellites_made">Sees. Viimane fail tehtud: %1$s</string>
     <string name="home_predicted_failed">Ennustatud orbiidid ebaõnnestusid: %1$s</string>
     <string name="home_vertmatch_body">Saada treening VertMatchile ja vaata oma treeningute kokkuvõtet.</string>
+    <string name="home_privacy_policy">Privaatsuspoliitika</string>
 
     <string name="shared_title">Jagatud andmed</string>
     <string name="shared_intro">OpenVitals jagab sinu terviseandmeid rühmadena. OpenBridge loeb ainult neid rühmi, mida sina lubad, ja seda, mida siin vaatad, ei saadeta kuhugi.</string>
-    <string name="shared_not_used">Selles versioonis ei kasuta ükski võrguteenus neid rühmi, seega pole vaja ühtegi lubada.</string>
+    <string name="shared_not_used">OpenBridge ainult näitab neid sulle siin, seega luba vaid need rühmad, mida soovid vaadata.</string>
     <string name="shared_used_by_vertmatch">VertMatch kasutab rühma „Treeningud“ ja, kui sa seda lubad, rühma „Treeningumarsruudid“. Ülejäänuid ei kasuta veel miski.</string>
     <string name="shared_refused">Android ei lubanud seda. Kui sinult ei küsitud, luba rühm Androidi seadetes OpenBridge\'i jaoks.</string>
     <string name="shared_take_back">Võta luba tagasi Androidi seadetes või lülita kogu jagamine OpenVitalsis välja.</string>

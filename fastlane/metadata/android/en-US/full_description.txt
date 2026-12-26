@@ -8,7 +8,7 @@ The maps are Mapsforge maps from the mirror of Hochschule Esslingen; map data ©
 
 Satellite data for watches (experimental)
 
-A Huawei watch paired in OpenWatch finds its position in seconds when the phone gives it the satellites' orbits. OpenWatch is offline too, so it asks OpenBridge. This is off until you turn it on.
+A Huawei watch paired in OpenWatch finds its position sooner when the phone gives it the satellites' orbits. OpenWatch is offline too, so it asks OpenBridge. This is off until you turn it on.
 
 - The current orbits are made from public data of BKG, Germany's federal agency for cartography and geodesy.
 - The predicted orbits, on a switch of their own, come from Huawei's servers, without an account.
@@ -24,6 +24,10 @@ There is no OpenBridge account, no ads and no analytics.
 
 Privacy
 
-OpenBridge reads only the data groups you allow and keeps no copy of your health data. Your sign-in to a service is encrypted on your phone. What is sent and received is listed at https://hale.ngo/docs/openbridge/privacy/
+OpenBridge reads only the data groups you allow and keeps no copy of your health data. What is sent and received is listed at https://hale.ngo/docs/openbridge/privacy/
 
 OpenBridge needs OpenVitals, or OpenWatch for the satellite data. It is free software under the AGPL-3.0-or-later licence, published by Hale, a non-profit association in Estonia. Source code: https://github.com/Hale-MTU/OpenBridge
+
+Health notice
+
+OpenBridge is for general wellness and information only. It is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Always consult a qualified healthcare professional for medical advice, diagnosis or treatment.

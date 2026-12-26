@@ -1,0 +1,33 @@
+OpenBridge käyttää internetiä OpenVitalsin puolesta. OpenVitals toimii offline-tilassa: sillä ei ole internetin käyttöoikeutta. OpenBridge on erillinen sovellus, jolla se on, joten OpenVitals ei tarvitse sitä koskaan.
+
+Kartat OpenVitalsille
+
+Valitse alue, maa tai sen osa, niin OpenBridge lataa sen kartan ja sen kattamat korkeusruudut ja antaa ne OpenVitalsille. OpenVitals kysyy ennen tuontia, piirtää reittisi kartalle ja korjaa niiden korkeuden ruutujen avulla. OpenBridge muistaa, mitkä kartat OpenVitalsilla on, tarjoaa aluetta uudelleen vasta, kun peilipalvelimella on uudempi kartta, eikä koskaan lataa korkeusruutua, joka OpenVitalsilla jo on. Saman alueen uudempi lataus korvaa vanhan kartan.
+
+Kartat ovat Mapsforge-karttoja Hochschule Esslingenin peilipalvelimelta; karttatiedot © OpenStreetMapin tekijät. Peilipalvelin näkee, mitkä tiedostot puhelimesi lataa.
+
+Satelliittitiedot kelloille (kokeellinen)
+
+OpenWatchiin yhdistetty Huawei-kello löytää sijaintinsa nopeammin, kun puhelin antaa sille satelliittien radat. Myös OpenWatch toimii offline-tilassa, joten se pyytää ne OpenBridgeltä. Toiminto on pois päältä, kunnes otat sen käyttöön.
+
+- Nykyiset radat tehdään Saksan liittovaltion kartografia- ja geodesiaviraston BKG:n julkisista tiedoista.
+- Ennustetut radat, joilla on oma kytkin, tulevat Huawein palvelimilta ilman tiliä.
+- Jokainen satelliitti tarkistetaan, ja epäselvissä tapauksissa kello ei saa mitään.
+
+Mitä OpenVitals jakaa
+
+- Ota OpenVitalsin asetuksissa käyttöön "Jakaminen muille sovelluksille".
+- Avaa OpenBridgessä "Jaetut tiedot" ja salli tietolajit, joita se saa lukea. Android kysyy jokaisesta erikseen: aktiivisuus, treenit, treenien reitit, uni, sydän, elintoiminnot, keho, ravinto, palautuminen, kierto ja seksuaalinen aktiivisuus.
+- Napauta sallimaasi lajia nähdäksesi sen uusimmat arvot. OpenBridge ei lähetä niitä minnekään.
+
+OpenBridgessä ei ole tiliä, mainoksia eikä analytiikkaa.
+
+Yksityisyys
+
+OpenBridge lukee vain sallimasi tietoryhmät eikä säilytä kopiota terveystiedoistasi. Mitä lähetetään ja vastaanotetaan, on lueteltu osoitteessa https://hale.ngo/docs/openbridge/privacy/
+
+OpenBridge tarvitsee OpenVitalsin tai satelliittitietoja varten OpenWatchin. Se on vapaa ohjelmisto lisenssillä AGPL-3.0-or-later, ja sen julkaisee Hale, voittoa tavoittelematon yhdistys Virossa. Lähdekoodi: https://github.com/Hale-MTU/OpenBridge
+
+Terveysvastuuvapauslauseke
+
+OpenBridge on tarkoitettu vain yleiseen hyvinvointiin ja tiedoksi. Se ei ole lääkinnällinen laite eikä diagnosoi, hoida, paranna tai ehkäise mitään terveydentilaa. Käänny aina pätevän terveydenhuollon ammattilaisen puoleen, kun tarvitset lääketieteellistä neuvoa, diagnoosia tai hoitoa.
