@@ -64,11 +64,13 @@
     <!-- %1$s: the reason, in English -->
     <string name="home_predicted_failed">The predicted orbits failed: %1$s</string>
     <string name="home_vertmatch_body">Send a workout to your training, and see your training summary.</string>
+    <!-- First screen: the link at its end, to OpenBridge's privacy policy on the web, in English -->
+    <string name="home_privacy_policy">Privacy policy</string>
 
     <!-- Shared data -->
     <string name="shared_title">Shared data</string>
     <string name="shared_intro">OpenVitals shares your health data in groups. OpenBridge reads only the groups you allow, and what you look at here is not sent anywhere.</string>
-    <string name="shared_not_used">No online service uses them in this version, so there is no need to allow any.</string>
+    <string name="shared_not_used">OpenBridge only shows them to you here, so allow just the groups you want to look at.</string>
     <string name="shared_used_by_vertmatch">VertMatch uses Workouts and, if you allow it, Workout routes. Nothing uses the others yet.</string>
     <string name="shared_refused">Android did not allow it. If it did not ask you, allow the group in Android\'s settings for OpenBridge.</string>
     <string name="shared_take_back">Take a permission back in Android\'s settings, or turn all sharing off in OpenVitals.</string>

@@ -49,10 +49,11 @@
     <string name="home_satellites_made">Ενεργά. Δημιουργία τελευταίου αρχείου: %1$s</string>
     <string name="home_predicted_failed">Οι προβλεπόμενες τροχιές απέτυχαν: %1$s</string>
     <string name="home_vertmatch_body">Στείλτε μια προπόνηση στο VertMatch και δείτε τη σύνοψη προπόνησής σας.</string>
+    <string name="home_privacy_policy">Πολιτική απορρήτου</string>
 
     <string name="shared_title">Κοινόχρηστα δεδομένα</string>
     <string name="shared_intro">Το OpenVitals κοινοποιεί τα δεδομένα υγείας σας σε ομάδες. Το OpenBridge διαβάζει μόνο τις ομάδες που επιτρέπετε, και όσα βλέπετε εδώ δεν στέλνονται πουθενά.</string>
-    <string name="shared_not_used">Σε αυτή την έκδοση καμία διαδικτυακή υπηρεσία δεν χρησιμοποιεί τις ομάδες, οπότε δεν χρειάζεται να επιτρέψετε κάποια.</string>
+    <string name="shared_not_used">Το OpenBridge απλώς σας τα δείχνει εδώ, οπότε επιτρέψτε μόνο τις ομάδες που θέλετε να βλέπετε.</string>
     <string name="shared_used_by_vertmatch">Το VertMatch χρησιμοποιεί την ομάδα «Προπονήσεις» και, αν το επιτρέψετε, την ομάδα «Διαδρομές προπονήσεων». Τις υπόλοιπες δεν τις χρησιμοποιεί ακόμη τίποτα.</string>
     <string name="shared_refused">Το Android δεν το επέτρεψε. Αν δεν σας ρώτησε, επιτρέψτε την ομάδα στις ρυθμίσεις του Android για το OpenBridge.</string>
     <string name="shared_take_back">Ανακαλέστε μια άδεια στις ρυθμίσεις του Android ή απενεργοποιήστε όλη την κοινή χρήση στο OpenVitals.</string>

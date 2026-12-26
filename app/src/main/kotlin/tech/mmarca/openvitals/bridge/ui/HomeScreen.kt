@@ -9,6 +9,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,6 +28,7 @@ class HomeActions(
     val onOpenSatellites: () -> Unit,
     /** Null in a build without VertMatch (no client id): the screen then leaves it out. */
     val onOpenVertMatch: (() -> Unit)?,
+    val onOpenPrivacyPolicy: () -> Unit,
 )
 
 /** What OpenBridge does, by the app it does it for, each with how it stands now. The rest is a tap away. */
@@ -76,6 +78,9 @@ fun HomeScreen(state: HomeUiState, satellites: SatellitesSummary, actions: HomeA
                     onClick = openVertMatch,
                 )
             }
+        }
+        item {
+            TextButton(onClick = actions.onOpenPrivacyPolicy) { Text(stringResource(R.string.home_privacy_policy)) }
         }
     }
 }

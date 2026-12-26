@@ -48,10 +48,11 @@
     <string name="home_satellites_made">オン。前回のファイル作成: %1$s</string>
     <string name="home_predicted_failed">予測軌道を作成できませんでした: %1$s</string>
     <string name="home_vertmatch_body">ワークアウトをトレーニングに送信し、トレーニングの概要を確認できます。</string>
+    <string name="home_privacy_policy">プライバシーポリシー</string>
 
     <string name="shared_title">共有データ</string>
     <string name="shared_intro">OpenVitals は健康データをグループに分けて共有します。OpenBridge が読み取るのは許可したグループだけです。ここで見る内容は、どこにも送信されません。</string>
-    <string name="shared_not_used">このバージョンには、これらのグループを使うオンラインサービスがないため、許可する必要はありません。</string>
+    <string name="shared_not_used">OpenBridge はここに表示するだけです。見たいグループだけを許可してください。</string>
     <string name="shared_used_by_vertmatch">VertMatch は「ワークアウト」を使い、許可した場合は「ワークアウトのルート」も使います。ほかのグループはまだ何にも使われていません。</string>
     <string name="shared_refused">Android で許可されませんでした。確認の画面が表示されなかった場合は、Android の OpenBridge の設定でこのグループを許可してください。</string>
     <string name="shared_take_back">許可は Android の設定で取り消せます。OpenVitals ですべての共有をオフにすることもできます。</string>

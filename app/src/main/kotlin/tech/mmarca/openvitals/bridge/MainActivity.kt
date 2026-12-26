@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
                         state = state,
                         satellites = SatellitesSummary.of(satellites, predicted),
                         actions = HomeActions(
-                            onGetOpenVitals = ::openOpenVitalsPage,
+                            onGetOpenVitals = { openPage(OPENVITALS_PAGE) },
                             onOpenSharingSettings = { openSharingSettings(viewModel.build) },
                             onTryAgain = viewModel::refresh,
                             onOpenMaps = { open(MapsActivity::class.java) },
@@ -57,6 +57,7 @@ class MainActivity : ComponentActivity() {
                             } else {
                                 null
                             },
+                            onOpenPrivacyPolicy = { openPage(PRIVACY_POLICY) },
                         ),
                     )
                 }
@@ -66,16 +67,20 @@ class MainActivity : ComponentActivity() {
 
     private fun open(screen: Class<out Activity>) = startActivity(Intent(this, screen))
 
-    /** Hale's page, which lists every place OpenVitals can be installed from. */
-    private fun openOpenVitalsPage() {
+    /** Opens [page] in the browser, or shows its address on a phone without one. */
+    private fun openPage(page: String) {
         try {
-            startActivity(Intent(Intent.ACTION_VIEW, OPENVITALS_PAGE.toUri()))
+            startActivity(Intent(Intent.ACTION_VIEW, page.toUri()))
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, OPENVITALS_PAGE, Toast.LENGTH_LONG).show()
+            Toast.makeText(this, page, Toast.LENGTH_LONG).show()
         }
     }
 
     private companion object {
+        /** Hale's page, which lists every place OpenVitals can be installed from. */
         const val OPENVITALS_PAGE = "https://hale.ngo/en/openvitals/"
+
+        /** The same page the store listings name. */
+        const val PRIVACY_POLICY = "https://hale.ngo/docs/openbridge/privacy/"
     }
 }
