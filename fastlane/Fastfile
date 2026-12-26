@@ -2,6 +2,7 @@ opt_out_usage
 
 default_platform(:android)
 
+require "digest"
 require "pathname"
 
 OPENBRIDGE_PACKAGE_NAME = "tech.mmarca.openvitals.bridge"
@@ -16,67 +17,161 @@ def openbridge_project_path(path)
   pathname.absolute? ? value : File.expand_path(value, OPENBRIDGE_PROJECT_ROOT)
 end
 
-platform :android do
-  desc "Upload the signed nightly Android App Bundle to Google Play open testing"
-  lane :open_testing do |options|
-    json_key = options[:json_key] || ENV["GOOGLE_PLAY_JSON_KEY"]
-    aab = options[:aab] || ENV["OPENBRIDGE_NIGHTLY_AAB"]
-    version_code = options[:version_code] || ENV["OPENBRIDGE_VERSION_CODE"]
+# What Google Play holds for the app, read in one edit: the versionCodes on
+# each track this pipeline uses, and the bundles of its App
+# Bundle Explorer as versionCode => sha256 of the uploaded file. A code Play
+# refuses with "Version code N has already been used" is among the bundles, on
+# a track or not: a bundle uploaded by hand and left as a draft, say.
+# One edit, not one per question: Play caps the edits an app may open in a
+# day ("Daily edit creation quota exceeded"), and supply needs one of its own.
+def openbridge_play_state(json_key)
+  require "supply"
 
-    UI.user_error!("json_key is required") if json_key.to_s.empty?
-    UI.user_error!("aab is required") if aab.to_s.empty?
+  tracks = %w[internal beta production]
+  client = Supply::Client.make_from_config(params: { json_key: json_key, package_name: OPENBRIDGE_PACKAGE_NAME, timeout: 600 })
+  client.begin_edit(package_name: OPENBRIDGE_PACKAGE_NAME)
+  begin
+    # The API returns the codes as strings.
+    track_codes = tracks.to_h { |track| [track, client.track_version_codes(track).compact.map(&:to_i)] }
+    bundles = Array(client.client.list_edit_bundles(OPENBRIDGE_PACKAGE_NAME, client.current_edit.id).bundles)
+  ensure
+    client.abort_current_edit
+  end
 
-    json_key = openbridge_project_path(json_key)
-    aab = openbridge_project_path(aab)
+  track_codes.each do |track, codes|
+    UI.message(codes.empty? ? "No version codes on Google Play track '#{track}'." : "Google Play track '#{track}' holds version codes #{codes.join(', ')}.")
+  end
+  { tracks: track_codes, bundles: bundles.to_h { |bundle| [bundle.version_code.to_i, bundle.sha256.to_s] } }
+end
 
-    UI.user_error!("aab does not exist: #{aab}") unless File.file?(aab)
+# Releases a bundle Play already holds to a track, with no new upload: supply
+# builds the release from version_codes_to_retain when it uploads nothing.
+# Refuses a bundle whose bytes are not this run's, so a stray upload under
+# the same code never ships. Returns false when Play holds no such bundle,
+# going by the bundles openbridge_play_state read.
+def openbridge_release_held_bundle(aab, version_code, track, json_key, bundles, **supply_options)
+  held_sha256 = bundles[version_code.to_i]
+  return false if held_sha256.nil?
 
-    if version_code.to_s.length > 0
-      existing_codes = google_play_track_version_codes(
-        package_name: OPENBRIDGE_PACKAGE_NAME,
-        json_key: json_key,
-        track: "beta"
-      ).map(&:to_i)
-
-      if existing_codes.include?(version_code.to_i)
-        UI.message("Version code #{version_code} is already on Google Play open testing; skipping upload.")
-        next
-      end
-
-      # Play refuses a rollout no existing user can upgrade to. Codes that only
-      # ever went to Play carry no release marker, so the versionCode counter
-      # cannot see them; fail here with the fix instead of letting supply
-      # surface a cryptic Google API error.
-      max_existing = existing_codes.max
-      if max_existing && max_existing >= version_code.to_i
-        UI.user_error!(
-          "Google Play track 'beta' already serves versionCode #{max_existing} >= incoming #{version_code}; " \
-          "no existing user could upgrade, so supply would be rejected. " \
-          "Bump baseVersionCode in app/build.gradle.kts past #{max_existing}."
-        )
-      end
-    end
-
-    supply(
-      package_name: OPENBRIDGE_PACKAGE_NAME,
-      json_key: json_key,
-      aab: aab,
-      track: "beta",
-      release_status: "completed",
-      skip_upload_metadata: true,
-      skip_upload_changelogs: true,
-      skip_upload_images: true,
-      skip_upload_screenshots: true,
-      changes_not_sent_for_review: ENV["OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW"] == "true",
-      timeout: 600
+  local_sha256 = Digest::SHA256.file(aab).hexdigest
+  unless held_sha256.casecmp?(local_sha256)
+    UI.user_error!(
+      "Google Play already holds a bundle with versionCode #{version_code} that is not #{File.basename(aab)} " \
+      "(sha256 #{held_sha256} on Play, #{local_sha256} here); refusing to release it. " \
+      "Bump baseVersionCode in app/build.gradle.kts."
     )
   end
 
-  desc "Promote the version from open testing to Google Play production with store metadata, or upload it there when open testing never had it"
+  UI.message("Google Play already holds the bundle for versionCode #{version_code}; releasing it to '#{track}' without a new upload.")
+  # supply wants a metadata path or an upload to have something to do; with
+  # every skip_upload_* set the metadata is left alone.
+  supply(
+    package_name: OPENBRIDGE_PACKAGE_NAME,
+    json_key: json_key,
+    track: track,
+    release_status: "completed",
+    skip_upload_aab: true,
+    skip_upload_apk: true,
+    version_codes_to_retain: [version_code.to_i],
+    version_code: version_code.to_i,
+    changes_not_sent_for_review: ENV["OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW"] == "true",
+    timeout: 600,
+    **{ metadata_path: OPENBRIDGE_METADATA_PATH }.merge(supply_options)
+  )
+  true
+end
+
+# The testing upload the internal_testing and open_testing lanes share: the
+# bundle goes to one testing track, with no store metadata, after the
+# versionCode guards.
+def openbridge_upload_to_testing(options, testing_track)
+  json_key = options[:json_key] || ENV["GOOGLE_PLAY_JSON_KEY"]
+  aab = options[:aab] || ENV["OPENBRIDGE_NIGHTLY_AAB"]
+  version_code = options[:version_code] || ENV["OPENBRIDGE_VERSION_CODE"]
+
+  UI.user_error!("json_key is required") if json_key.to_s.empty?
+  UI.user_error!("aab is required") if aab.to_s.empty?
+
+  json_key = openbridge_project_path(json_key)
+  aab = openbridge_project_path(aab)
+
+  UI.user_error!("aab does not exist: #{aab}") unless File.file?(aab)
+
+  if version_code.to_s.length > 0
+    play = openbridge_play_state(json_key)
+    existing_codes = play[:tracks].fetch(testing_track)
+
+    if existing_codes.include?(version_code.to_i)
+      UI.message("Version code #{version_code} is already on Google Play track '#{testing_track}'; skipping upload.")
+      return
+    end
+
+    # Play refuses a code it has seen on any track ("Version code N has
+    # already been used"): a bundle uploaded by hand to another track, say.
+    # Nothing to upload then; the production lane promotes from wherever the
+    # code sits.
+    elsewhere = play[:tracks].select { |_, codes| codes.include?(version_code.to_i) }.keys - [testing_track]
+    unless elsewhere.empty?
+      UI.message("Version code #{version_code} is already on Google Play track(s) #{elsewhere.join(', ')}; skipping the '#{testing_track}' upload.")
+      return
+    end
+
+    # Play refuses a rollout no existing user can upgrade to. Codes that only
+    # ever went to Play carry no release marker, so the versionCode counter
+    # cannot see them; fail here with the fix instead of letting supply
+    # surface a cryptic Google API error.
+    max_existing = existing_codes.max
+    if max_existing && max_existing >= version_code.to_i
+      UI.user_error!(
+        "Google Play track '#{testing_track}' already serves versionCode #{max_existing} >= incoming #{version_code}; " \
+        "no existing user could upgrade, so supply would be rejected. " \
+        "Bump baseVersionCode in app/build.gradle.kts past #{max_existing}."
+      )
+    end
+  end
+
+  testing_metadata_options = { skip_upload_metadata: true, skip_upload_changelogs: true, skip_upload_images: true, skip_upload_screenshots: true }
+  if version_code.to_s.length > 0 && openbridge_release_held_bundle(aab, version_code, testing_track, json_key, play[:bundles], **testing_metadata_options)
+    return
+  end
+
+  supply(
+    package_name: OPENBRIDGE_PACKAGE_NAME,
+    json_key: json_key,
+    aab: aab,
+    track: testing_track,
+    release_status: "completed",
+    skip_upload_metadata: true,
+    skip_upload_changelogs: true,
+    skip_upload_images: true,
+    skip_upload_screenshots: true,
+    changes_not_sent_for_review: ENV["OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW"] == "true",
+    timeout: 600
+  )
+end
+
+platform :android do
+  desc "Upload the signed Android App Bundle to Google Play internal testing, the one track Play serves without a review: where every build goes while OPENBRIDGE_PLAY_INTERNAL_ONLY holds"
+  lane :internal_testing do |options|
+    openbridge_upload_to_testing(options, "internal")
+  end
+
+  desc "Upload the signed Android App Bundle to Google Play open testing"
+  lane :open_testing do |options|
+    openbridge_upload_to_testing(options, "beta")
+  end
+
+  desc "Promote the version from open testing, or from internal testing, to Google Play production with the store metadata, or upload it there when no testing track had it"
   lane :production do |options|
     json_key = options[:json_key] || ENV["GOOGLE_PLAY_JSON_KEY"]
     aab = options[:aab] || ENV["OPENBRIDGE_RELEASE_AAB"]
     version_code = options[:version_code] || ENV["OPENBRIDGE_VERSION_CODE"]
+    # The testing tracks the version may be on, in the order they are looked
+    # at: open testing is where a release normally comes from, internal
+    # testing where it went while OPENBRIDGE_PLAY_INTERNAL_ONLY held.
+    testing_tracks = %w[beta internal]
+    production_track = "production"
+    metadata_options = { metadata_path: OPENBRIDGE_METADATA_PATH, sync_image_upload: true }
 
     UI.user_error!("json_key is required") if json_key.to_s.empty?
     UI.user_error!("aab is required") if aab.to_s.empty?
@@ -87,14 +182,11 @@ platform :android do
     UI.user_error!("aab does not exist: #{aab}") unless File.file?(aab)
 
     if version_code.to_s.length > 0
-      existing_codes = google_play_track_version_codes(
-        package_name: OPENBRIDGE_PACKAGE_NAME,
-        json_key: json_key,
-        track: "production"
-      ).map(&:to_i)
+      play = openbridge_play_state(json_key)
+      existing_codes = play[:tracks].fetch(production_track)
 
       if existing_codes.include?(version_code.to_i)
-        UI.message("Version code #{version_code} is already on Google Play production; skipping production upload.")
+        UI.message("Version code #{version_code} is already on Google Play track '#{production_track}'; skipping production upload.")
         next
       end
 
@@ -103,52 +195,49 @@ platform :android do
       max_existing = existing_codes.max
       if max_existing && max_existing >= version_code.to_i
         UI.user_error!(
-          "Google Play track 'production' already serves versionCode #{max_existing} >= incoming #{version_code}; " \
+          "Google Play track '#{production_track}' already serves versionCode #{max_existing} >= incoming #{version_code}; " \
           "no existing user could upgrade, so supply would be rejected. " \
           "Bump baseVersionCode in app/build.gradle.kts past #{max_existing}."
         )
       end
 
-      # The pipeline's stage 2 put this version on open testing; production is
-      # then a promotion of that same release, with the store metadata, not a
-      # second upload. A version open testing never had (Play was paused at the
+      # The pipeline's stage 2 put this version on a testing track; production
+      # is then a promotion of that same release, with the store metadata, not
+      # a second upload. A version no testing track had (Play was paused at the
       # time) falls through to the upload below.
-      beta_codes = google_play_track_version_codes(
-        package_name: OPENBRIDGE_PACKAGE_NAME,
-        json_key: json_key,
-        track: "beta"
-      ).map(&:to_i)
-      if beta_codes.include?(version_code.to_i)
-        UI.message("Promoting version code #{version_code} from open testing to production.")
+      source_track = testing_tracks.find { |track| play[:tracks].fetch(track).include?(version_code.to_i) }
+      if source_track
+        UI.message("Promoting version code #{version_code} from '#{source_track}' to '#{production_track}'.")
         supply(
           package_name: OPENBRIDGE_PACKAGE_NAME,
           json_key: json_key,
-          track: "beta",
-          track_promote_to: "production",
+          track: source_track,
+          track_promote_to: production_track,
           track_promote_release_status: "completed",
           version_code: version_code.to_i,
           skip_upload_aab: true,
           skip_upload_apk: true,
-          metadata_path: OPENBRIDGE_METADATA_PATH,
-          sync_image_upload: true,
           changes_not_sent_for_review: ENV["OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW"] == "true",
-          timeout: 600
+          timeout: 600,
+          **metadata_options
         )
         next
       end
-      UI.message("Version code #{version_code} is not on open testing; uploading the bundle to production.")
+      # On no track, but maybe in Play's bundle library already (a hand upload
+      # left as a draft): then the release is made from that bundle.
+      next if openbridge_release_held_bundle(aab, version_code, production_track, json_key, play[:bundles], **metadata_options)
+      UI.message("Version code #{version_code} is on no testing track (#{testing_tracks.join(', ')}) and not on Google Play; uploading the bundle to '#{production_track}'.")
     end
 
     supply(
       package_name: OPENBRIDGE_PACKAGE_NAME,
       json_key: json_key,
       aab: aab,
-      track: "production",
+      track: production_track,
       release_status: "completed",
-      metadata_path: OPENBRIDGE_METADATA_PATH,
-      sync_image_upload: true,
       changes_not_sent_for_review: ENV["OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW"] == "true",
-      timeout: 600
+      timeout: 600,
+      **metadata_options
     )
   end
 end

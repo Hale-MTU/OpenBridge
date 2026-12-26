@@ -14,8 +14,8 @@
 #   build: signs the APK, the debug APK and the AAB once; they are the run's
 #     release-build artifact, which every job after it ships as it is.
 #   nightly: moves the `nightly` tag, then updates the nightly GitHub
-#     prerelease beside the Play open-testing upload, then prunes old releases.
-#   version: publishes the GitHub prerelease beside the open-testing upload,
+#     prerelease beside the Play testing upload, then prunes old releases.
+#   version: publishes the GitHub prerelease beside the Play testing upload,
 #     waits for the `production` environment's approval, then promotes the
 #     version to the production track and the prerelease to stable, in
 #     parallel, and announces on Zulip. Nothing is rebuilt or re-signed.
@@ -27,6 +27,11 @@
 # (a new upload would restart it). The GitHub releases and the announcement go
 # on either way. (OpenVitals and OpenWatch have the opposite switch,
 # *_PLAY_PAUSED, since their listings came first.)
+#
+# OPENBRIDGE_PLAY_INTERNAL_ONLY=true is for before Google has approved the app:
+# the uploads go to internal testing, the one track Play serves without a
+# review, and the production job uploads nothing. Open testing and production
+# are not touched until the variable is deleted.
 #
 # The VertMatch client id is the repository variable
 # OPENBRIDGE_VERTMATCH_CLIENT_ID; without it VertMatch is left out of the
@@ -329,8 +334,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
 
   # Beside the prerelease, not after it: a Play refusal must not hold the
-  # download page back.
-  nightly-play-open-testing:
+  # download page back. Open testing, or internal testing while
+  # OPENBRIDGE_PLAY_INTERNAL_ONLY holds.
+  nightly-play-testing:
     needs: [context, nightly-tag]
     if: ${{ !cancelled() && needs.nightly-tag.result == 'success' && vars.OPENBRIDGE_PLAY_ENABLED == 'true' }}
     runs-on: ubuntu-26.04
@@ -342,7 +348,7 @@ jobs:
           path: build/release-ci
       - uses: ./.github/actions/play-upload
         with:
-          lane: open_testing
+          lane: ${{ vars.OPENBRIDGE_PLAY_INTERNAL_ONLY == 'true' && 'internal_testing' || 'open_testing' }}
           service-account-json-base64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_BASE64 }}
           changes-not-sent-for-review: ${{ vars.OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW }}
 
@@ -380,8 +386,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
-  # The version goes to open testing now; stage 3 promotes it from there.
-  version-play-open-testing:
+  # The version goes to open testing now, or to internal testing while
+  # OPENBRIDGE_PLAY_INTERNAL_ONLY holds; stage 3 promotes it from there.
+  version-play-testing:
     needs: [context, build]
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.context.outputs.kind == 'tag' && vars.OPENBRIDGE_PLAY_ENABLED == 'true' }}
     runs-on: ubuntu-26.04
@@ -393,23 +400,23 @@ jobs:
           path: build/release-ci
       - uses: ./.github/actions/play-upload
         with:
-          lane: open_testing
+          lane: ${{ vars.OPENBRIDGE_PLAY_INTERNAL_ONLY == 'true' && 'internal_testing' || 'open_testing' }}
           service-account-json-base64: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON_BASE64 }}
           changes-not-sent-for-review: ${{ vars.OPENBRIDGE_PLAY_CHANGES_NOT_SENT_FOR_REVIEW }}
 
   # The gate: this job holds the `production` environment, so the run waits here
   # for its required reviewers. A tag run reaches it from its prerelease (the
-  # open-testing upload may be paused); a manual production run straight from
+  # testing upload may be paused); a manual production run straight from
   # the artifacts its build job fetched.
   production-approval:
-    needs: [context, build, version-github-prerelease, version-play-open-testing]
+    needs: [context, build, version-github-prerelease, version-play-testing]
     if: >-
       !cancelled()
       && (
         (
           needs.context.outputs.kind == 'tag'
           && needs.version-github-prerelease.result == 'success'
-          && (needs.version-play-open-testing.result == 'success' || needs.version-play-open-testing.result == 'skipped')
+          && (needs.version-play-testing.result == 'success' || needs.version-play-testing.result == 'skipped')
         )
         || (needs.context.outputs.kind == 'promote' && needs.build.result == 'success')
       )
@@ -433,10 +440,10 @@ jobs:
           RELEASE_TAG: ${{ needs.context.outputs.tag }}
         run: gh release edit "$RELEASE_TAG" --prerelease=false --draft=false --latest
 
-  # Promotes the version from the open-testing track to production, with the
-  # store metadata; a version that never reached open testing (Play was paused)
-  # is uploaded instead. While Play is paused the job runs and does nothing, so
-  # the announcement still follows.
+  # Promotes the version from its testing track to production, with the store
+  # metadata; a version that never reached one (Play was paused) is uploaded
+  # instead. While Play is paused, or internal-only before Google's approval,
+  # the job runs and does nothing, so the announcement still follows.
   play-production:
     needs: [context, production-approval]
     if: ${{ !cancelled() && needs.production-approval.result == 'success' }}
@@ -450,7 +457,10 @@ jobs:
       - if: vars.OPENBRIDGE_PLAY_ENABLED != 'true'
         run: |
           echo "::notice::Google Play is off (OPENBRIDGE_PLAY_ENABLED is not true): no upload. The AAB is on the GitHub release."
-      - if: vars.OPENBRIDGE_PLAY_ENABLED == 'true'
+      - if: vars.OPENBRIDGE_PLAY_ENABLED == 'true' && vars.OPENBRIDGE_PLAY_INTERNAL_ONLY == 'true'
+        run: |
+          echo "::notice::Google Play is internal-only (OPENBRIDGE_PLAY_INTERNAL_ONLY=true): the version stays on internal testing, no production upload. Delete the variable once Google has approved the app, then run the workflow from the tag with target production."
+      - if: vars.OPENBRIDGE_PLAY_ENABLED == 'true' && vars.OPENBRIDGE_PLAY_INTERNAL_ONLY != 'true'
         uses: ./.github/actions/play-upload
         with:
           lane: production
@@ -473,7 +483,7 @@ jobs:
       - env:
           ZULIP_BOT_EMAIL: ${{ secrets.ZULIP_BOT_EMAIL }}
           ZULIP_BOT_API_KEY: ${{ secrets.ZULIP_BOT_API_KEY }}
-          OPENBRIDGE_PLAY_ENABLED: ${{ vars.OPENBRIDGE_PLAY_ENABLED }}
+          OPENBRIDGE_PLAY_LISTED: ${{ vars.OPENBRIDGE_PLAY_ENABLED == 'true' && vars.OPENBRIDGE_PLAY_INTERNAL_ONLY != 'true' }}
         run: |
           set -eu
           . build/release-ci/release-context.env

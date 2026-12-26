@@ -59,8 +59,9 @@ release_url="${GITHUB_SERVER_URL%/}/${GITHUB_REPOSITORY}/releases/tag/${release_
 play_url="https://play.google.com/store/apps/details?id=tech.mmarca.openvitals.bridge"
 links="**Downloads**
 - GitHub release (signed APK, AAB, checksums): $release_url"
-# The Play link only once there is a listing to open (OPENBRIDGE_PLAY_ENABLED).
-if [ "${OPENBRIDGE_PLAY_ENABLED:-}" = "true" ]; then
+# The Play link only once there is a public listing to open: the workflow sets
+# this when Play is on and no longer internal-only.
+if [ "${OPENBRIDGE_PLAY_LISTED:-}" = "true" ]; then
     links="$links
 - Google Play: $play_url"
 fi
