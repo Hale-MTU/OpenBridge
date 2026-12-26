@@ -5,6 +5,8 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-26
+
 - **A first screen that says what to do next:** one card for OpenVitals, then Offline maps, Shared
   data and Satellite data, each with how it stands: a download under way, a map OpenVitals does not
   have yet, when the last satellite file was made, or what went wrong.
@@ -22,6 +24,7 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
   before connecting, and how a send ended is said at the bottom of the screen.
 - **Four more languages:** Arabic, Brazilian Portuguese, Hebrew and Korean, so OpenBridge has every
   language OpenVitals has.
+- **TalkBack** says the name of each screen as it opens, and can move from title to title.
 - **Fixes:** on a phone in Arabic, OpenBridge could not find BKG's daily file, which it uses when the
   latest satellite data cannot be downloaded: it wrote the day in Arabic digits. The APK and the
   bundle no longer carry the list of dependencies that the Android build tools encrypt for Google,
