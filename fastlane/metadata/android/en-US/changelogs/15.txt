@@ -1,0 +1,1 @@
+The same OpenBridge in a fifth of the size: 2 MB instead of 10. The first screen has a link to the privacy policy. Shared data now says what the groups are for: OpenBridge only shows them to you, so allow just the ones you want to look at.

@@ -5,6 +5,8 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 
 ## Unreleased
 
+## 0.4.1 - 2026-12-26
+
 - **A fifth of the size:** the app is about 2 MB instead of 10. The build now takes out the code and
   resources OpenBridge does not use (R8).
 - **Privacy policy:** a link at the end of the first screen.
