@@ -81,5 +81,6 @@ Until Google has approved the app, set `OPENBRIDGE_PLAY_INTERNAL_ONLY=true` besi
 then goes to internal testing, the one track Play serves without a review, and the production job
 uploads nothing.
 
-What to do before turning it on, and the answers for Play Console's forms, are in
-[Google Play](google-play.md).
+Before turning it on, give the service account access to `tech.mmarca.openvitals.bridge` in Play
+Console. The first bundle has to be uploaded there by hand: Play's API cannot make an app's first
+release.

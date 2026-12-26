@@ -13,8 +13,7 @@ What changed in each OpenBridge release, newest first. The full notes of a relea
 - **Shared data** says what the groups are for: OpenBridge only shows them to you.
 - **Store texts in every language OpenBridge speaks**, with a health notice.
 - **Google Play:** the release workflow can keep uploads on internal testing until Google has
-  approved the app, and `docs/google-play.md` has the setup and the answers for its forms. There is
-  no listing yet.
+  approved the app. There is no listing yet.
 
 ## 0.4.0 - 2026-12-26
 
